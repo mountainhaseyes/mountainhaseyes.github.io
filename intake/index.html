@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harassment incident intake — Mountain Has Eyes</title><meta name="author" content="Mountain Has Eyes">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="../style.css">
+<style>
+form{margin-top:8px}
+fieldset{border:0;padding:0;margin:0 0 8px}
+label{display:block;font:700 12px/1.3 Helvetica,Arial,sans-serif;margin:14px 0 4px}
+label .o{font-weight:400;color:var(--gray)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],select,textarea{width:100%;padding:9px 10px;border:1px solid var(--hair);border-radius:3px;font:15px Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-top:4px}
+.checks label,.one label{font:400 14px/1.35 Helvetica,Arial,sans-serif;margin:4px 0;display:flex;gap:8px;align-items:flex-start}
+.checks input,.one input{margin-top:3px;flex:none}
+.note{background:var(--band);border-left:3px solid var(--red);padding:10px 14px;font:13px/1.5 Helvetica,Arial,sans-serif;margin:0 0 14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+button{padding:10px 14px;border:1px solid var(--red);border-radius:3px;font:600 13px Helvetica,Arial,sans-serif;cursor:pointer;background:#fff;color:var(--red)}
+button.p{background:var(--red);color:#fff}
+#out{display:none;white-space:pre-wrap;font:12px/1.5 Menlo,Consolas,monospace;background:var(--band);padding:14px;border:1px solid var(--hair);margin-top:12px;max-height:380px;overflow:auto}
+#msg{font:13px Helvetica,Arial,sans-serif;color:var(--red);min-height:18px;margin-top:6px}
+@media(max-width:560px){.row,.checks{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap"><div class="kicker">MOUNTAIN HAS EYES</div>
+<h1>Harassment incident intake</h1>
+<div class="meta">Confidential | One form per incident | Contact: mountainhaseyes@gmail.com</div>
+
+<div class="note"><b>If you are in danger, call 911.</b> This form is not a police report and Mountain Has Eyes is not a law firm or a law enforcement agency. For anything involving a threat, trespass or stalking, also report it to the San Diego County Sheriff and write the report number below.</div>
+<div class="note">Nothing you type here is sent anywhere until you choose. The form builds a written report on your own device. You then email it, copy it, or save it. Stick to what you saw and heard yourself: dates, names, exact words.</div>
+
+<form id="f" novalidate>
+<h2>1. You</h2>
+<div class="row">
+<div><label for="name">Your name <span class="o">(optional)</span></label><input type="text" id="name" autocomplete="name"></div>
+<div><label for="community">Community</label><input type="text" id="community" placeholder="Boulevard, Jacumba, Campo..."></div>
+</div>
+<div class="row">
+<div><label for="email">Email <span class="o">(optional)</span></label><input type="email" id="email" autocomplete="email"></div>
+<div><label for="phone">Phone <span class="o">(optional)</span></label><input type="tel" id="phone" autocomplete="tel"></div>
+</div>
+<label for="target">Who was this directed at?</label>
+<select id="target"><option>Me</option><option>A member of my household</option><option>A neighbor or other community member</option><option>A group or meeting</option></select>
+
+<h2>2. The incident</h2>
+<div class="row">
+<div><label for="date">Date</label><input type="date" id="date"></div>
+<div><label for="time">Time <span class="o">(approximate is fine)</span></label><input type="time" id="time"></div>
+</div>
+<label for="place">Where did it happen?</label><input type="text" id="place" placeholder="Address, road, meeting, phone, website...">
+<label>How did it reach you?</label>
+<div class="checks" data-g="medium">
+<label><input type="checkbox" value="In person">In person</label>
+<label><input type="checkbox" value="Phone call or voicemail">Phone call or voicemail</label>
+<label><input type="checkbox" value="Text message">Text message</label>
+<label><input type="checkbox" value="Email">Email</label>
+<label><input type="checkbox" value="Social media or website">Social media or website</label>
+<label><input type="checkbox" value="Letter or legal notice">Letter or legal notice</label>
+</div>
+<label>What kind of conduct?</label>
+<div class="checks" data-g="conduct">
+<label><input type="checkbox" value="Threat of violence">Threat of violence</label>
+<label><input type="checkbox" value="Following or watching">Following or watching</label>
+<label><input type="checkbox" value="Entering property without permission">Entering property without permission</label>
+<label><input type="checkbox" value="Drone or camera over or at property">Drone or camera over or at property</label>
+<label><input type="checkbox" value="Repeated unwanted contact">Repeated unwanted contact</label>
+<label><input type="checkbox" value="Property damage">Property damage</label>
+<label><input type="checkbox" value="Threat of a lawsuit">Threat of a lawsuit</label>
+<label><input type="checkbox" value="Personal information posted or exposed">Personal information posted or exposed</label>
+<label><input type="checkbox" value="False statements about me">False statements about me</label>
+<label><input type="checkbox" value="Pressure to stop speaking, signing or attending">Pressure to stop speaking, signing or attending</label>
+<label><input type="checkbox" value="Offer of money or benefit to stop">Offer of money or benefit to stop</label>
+<label><input type="checkbox" value="Other">Other</label>
+</div>
+<label for="what">What happened, in order</label><textarea id="what" placeholder="Facts only. What you saw and heard yourself."></textarea>
+<label for="words">Exact words used <span class="o">(as close as you remember)</span></label><textarea id="words" style="min-height:70px"></textarea>
+
+<h2>3. Who did it</h2>
+<div class="row">
+<div><label for="who">Person's name <span class="o">(if known)</span></label><input type="text" id="who"></div>
+<div><label for="company">Company or project</label><input type="text" id="company"></div>
+</div>
+<label for="desc">Description <span class="o">(role, appearance, vehicle, plate, phone number, account name)</span></label><textarea id="desc" style="min-height:70px"></textarea>
+<div class="row">
+<div><label for="prior">Has this person or company done this before?</label>
+<select id="prior"><option>No, first time</option><option>Yes, once before</option><option>Yes, several times</option><option>Not sure</option></select></div>
+<div><label for="away">Was the contact from outside California or online?</label>
+<select id="away"><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+</div>
+
+<h2>4. Proof and reports</h2>
+<label>What do you have?</label>
+<div class="checks" data-g="evidence">
+<label><input type="checkbox" value="Photos">Photos</label>
+<label><input type="checkbox" value="Video or camera footage">Video or camera footage</label>
+<label><input type="checkbox" value="Voicemail or recording">Voicemail or recording</label>
+<label><input type="checkbox" value="Screenshots">Screenshots</label>
+<label><input type="checkbox" value="Emails or texts">Emails or texts</label>
+<label><input type="checkbox" value="Letters or documents">Letters or documents</label>
+</div>
+<label for="witness">Witnesses <span class="o">(names, and how to reach them if they agree)</span></label><input type="text" id="witness">
+<div class="row">
+<div><label for="reported">Reported to law enforcement?</label>
+<select id="reported"><option>No</option><option>Yes, Sheriff</option><option>Yes, other agency</option></select></div>
+<div><label for="rnum">Report or incident number</label><input type="text" id="rnum"></div>
+</div>
+<label for="effect">How has this affected you? <span class="o">(optional)</span></label><textarea id="effect" style="min-height:70px" placeholder="For example: stopped attending meetings, changed routine, lost sleep, added cameras."></textarea>
+
+<h2>5. Permission</h2>
+<div class="one">
+<label><input type="checkbox" id="c_conf" checked>Keep my name confidential unless I say otherwise.</label>
+<label><input type="checkbox" id="c_atty">This report may be shared with an attorney reviewing these incidents.</label>
+<label><input type="checkbox" id="c_le">This report may be shared with law enforcement.</label>
+<label><input type="checkbox" id="c_decl">I am willing to sign a written declaration about this incident.</label>
+<label><input type="checkbox" id="c_true">What I wrote is true to the best of my knowledge.</label>
+</div>
+
+<div class="btns">
+<button type="button" class="p" id="b_mail">Email the report</button>
+<button type="button" id="b_copy">Copy the report</button>
+<button type="button" id="b_save">Save as a file</button>
+</div>
+<div id="msg" role="status"></div>
+<pre id="out"></pre>
+<p style="font:13px Helvetica,Arial,sans-serif;color:var(--gray);margin-top:14px">Send the report to mountainhaseyes@gmail.com and attach your photos, screenshots or recordings to the same email. Keep the originals. Do not delete messages or voicemails.</p>
+</form>
+<div class="foot">Mountain Has Eyes · mountainhaseyes@gmail.com</div></div>
+<script>
+(function(){
+var TO='mountainhaseyes@gmail.com',$=function(i){return document.getElementById(i)};
+function v(i){return ($(i).value||'').trim()||'-'}
+function g(n){var a=[];document.querySelectorAll('[data-g="'+n+'"] input:checked').forEach(function(c){a.push(c.value)});return a.length?a.join('; '):'-'}
+function yn(i){return $(i).checked?'Yes':'No'}
+function build(){
+return ['HARASSMENT INCIDENT REPORT','Prepared '+new Date().toLocaleString(),'',
+'1. REPORTING PERSON','Name: '+v('name'),'Community: '+v('community'),'Email: '+v('email'),'Phone: '+v('phone'),'Directed at: '+v('target'),'',
+'2. INCIDENT','Date: '+v('date'),'Time: '+v('time'),'Location: '+v('place'),'How it arrived: '+g('medium'),'Conduct: '+g('conduct'),'','What happened:',v('what'),'','Exact words:',v('words'),'',
+'3. WHO','Person: '+v('who'),'Company or project: '+v('company'),'Description: '+v('desc'),'Prior incidents: '+v('prior'),'From outside California or online: '+v('away'),'',
+'4. PROOF AND REPORTS','Evidence held: '+g('evidence'),'Witnesses: '+v('witness'),'Reported to law enforcement: '+v('reported'),'Report number: '+v('rnum'),'Effect: '+v('effect'),'',
+'5. PERMISSION','Keep name confidential: '+yn('c_conf'),'May share with attorney: '+yn('c_atty'),'May share with law enforcement: '+yn('c_le'),'Willing to sign declaration: '+yn('c_decl'),'Stated true to best of knowledge: '+yn('c_true')].join('\n')}
+function ok(){
+if(v('what')==='-'){say('Describe what happened in section 2 first.');$('what').focus();return false}
+if(!$('c_true').checked){say('Tick the last box in section 5 to confirm the report is true.');$('c_true').focus();return false}
+return true}
+function say(t){$('msg').textContent=t}
+function show(t){var o=$('out');o.textContent=t;o.style.display='block'}
+$('b_mail').onclick=function(){if(!ok())return;var t=build();show(t);
+var s='Harassment incident report '+(v('date')==='-'?'':v('date'));
+if(t.length>1800){say('This report is long. Use Copy, then paste it into an email to '+TO+'.');return}
+say('Opening your email app. If nothing opens, use Copy and email it to '+TO+'.');
+location.href='mailto:'+TO+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(t)};
+$('b_copy').onclick=function(){if(!ok())return;var t=build();show(t);
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say('Copied. Paste it into an email to '+TO+'.')},function(){say('Could not copy. Select the text below and copy it by hand.')})}
+else{say('Select the text below and copy it by hand.')}};
+$('b_save').onclick=function(){if(!ok())return;var t=build();show(t);
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));
+a.download='incident-report-'+(v('date')==='-'?'undated':v('date'))+'.txt';document.body.appendChild(a);a.click();a.remove();
+say('Saved. Attach the file to an email to '+TO+'.')};
+})();
+</script>
+</body></html>
