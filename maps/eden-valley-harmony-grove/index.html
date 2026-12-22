@@ -38,15 +38,24 @@ a{color:#7cc7ff}
 .it b{display:block;font-weight:600}.it small{font-size:13px;color:var(--dim)}
 .fl{color:var(--sub)!important;display:block}
 </style>
-<div class="b"><h2>Show on map</h2><div class="lay" id="lay"></div></div>
-<div class="b" style="padding-bottom:9px"><h2 style="margin:0">Ranked sites held by companies and organizations</h2></div>
+<div class="b"><h2>View</h2><div class="lay" id="vw"></div><p id="vd" style="margin-top:9px"></p></div>
+<div class="b"><h2 id="fh">Show on map</h2><div class="lay" id="lay"></div></div>
+<div class="b" style="padding-bottom:9px"><h2 style="margin:0" id="lh"></h2></div>
 <div id="list"></div>
-<div class="b"><h2>How the score works</h2>
+<div class="b hw" data-v="R"><h2>How the predicted score works</h2>
 <p><b>Size</b> 14 under 10 acres, 18 for 10 to 125, 22 above. <b>Substation</b> 25 within 1.5 miles, 12 within 5. <b>Bare land</b> 10 if 80% or more has no assessed building. <b>Solar neighbor</b> up to 18; none here, so the practical top score is 72. <b>Splitting</b> 8 for four to seven lots of an acre or more, 15 for eight or more.</p>
 <p><b>Eligible acres</b> leave out residential zones and mapped conserved land. The draft allows batteries in A70, A72, S80 and S82, among others. Up to 12 MWh on 5 acres or less needs only a Site Plan. Up to 80 MWh on 10 acres or less needs a Minor Use Permit. Anything larger needs a Major Use Permit.</p></div>
+<div class="b hw" data-v="A" hidden><h2>How the appeasability score works</h2>
+<p>It rates how easily a parcel could be drawn into an energy project, out of 100. <b>Proximity</b> up to 35, by distance to the nearest energy site: the Seguro site, Escondido Substation, Palomar Energy Center or the SDG&amp;E Escondido battery. <b>Size</b> up to 25, on eligible acres. <b>Zoning</b> up to 15. <b>Unimproved</b> up to 10, from assessed building value. <b>Owner</b> up to 10: companies highest, then trusts, then individuals, and less for a local mailing address. <b>Assemblage</b> up to 5 when the owner holds several parcels here.</p>
+<p>No parcel here reaches 80, mostly because parcels are small.</p></div>
+<div class="b hw" data-v="P" hidden><h2>How the signals work</h2>
+<p><b>Tier 1</b>: a County filing opened on the parcel since 2024, or an earlier pre-application still in review. <b>Tier 2</b>: a lot adjusted or legalised since 2022; none stood alone here. <b>Tier 3</b>: a company that recorded a deed since 2023 or uses an out-of-state mailing address.</p>
+<p><b>Signal score</b>: 60, 45 or 30 by tier, plus up to 20 for distance to the Seguro site, up to 10 for size and 10 for bare land.</p>
+<p>A signal is not a battery application. Most filings here are ordinary land work, so the record type is shown for you to judge.</p></div>
 <div class="b"><h2>What this does not show</h2>
 <p>A score is a prediction, not evidence that an owner plans anything. No battery application was found on any ranked site.</p>
 <p>Named: company or organization owners with 5 or more eligible acres, or 2.5 or more if bare. Public agencies, utilities and land conservancies are left out. Individuals and family trusts are drawn without names. State of formation has not been checked.</p>
+<p>The appeasability and signal views cover parcels with 2 or more eligible acres.</p>
 <p>Home counts use parcel centers and assessor records, so treat them as close estimates. Slope, access roads, easements and grid capacity are not scored. Distances are to Escondido Substation only.</p></div>
 <div class="b"><h2>Sources</h2>
 <p><a href="https://gis-public.sandiegocounty.gov/arcgis/rest/services/PDS/PDS_Layers/MapServer">County parcels, zoning, conserved land and permits</a><br><a href="https://engage.sandiegocounty.gov/battery-energy-storage-systems">County battery ordinance page</a> (Planning Commission hearing Jan 15, 2027)<br><a href="https://eastcountymagazine.org/county-battery-energy-storage-ordinance-leaves-many-neighborhoods-open-to-large-projects/">Town Council analysis, East County Magazine, Dec 17, 2026</a><br><a href="https://www.openstreetmap.org/copyright">Substation and roads: OpenStreetMap contributors</a></p></div>
@@ -252,6 +261,137 @@ Elfin Forest Road West|45 759,105 716,150 704,167 691
 Questhaven Road|375 807,391 718,434 682,515 674,566 700,620 699,651 711,668 655,692 628,694 612,716 603,721 591,769 586,782 552,803 531
 Questhaven Road|787 359,786 344,816 303,805 256,840 216
 Del Dios Highway|1612 -5,1622 66,1653 115,1705 408,1722 435,1806 519,1814 548,1808 609,1821 630,1853 657`.split('\n');
+// key|owner class|appeasability|six parts|nearest energy site|miles|signal tier|signal score|miles to Seguro|signals
+const SC=`n1:2284001600|C|78|32,8,13,10,10,5|0|0.06|0|0|0.06|
+n1:2320301500|C|75|32,5,13,10,10,5|0|0.1|0|0|0.1|
+o12|T|71|28,12,13,10,8,0|0|0.86|0|0|0.86|
+n7:2350311400|C|67|22,12,13,7,10,3|0|1.39|0|0|1.39|
+o13|T|67|28,8,13,10,8,0|0|0.87|0|0|0.87|
+o5|T|67|35,1,13,10,8,0|0|0|0|0|0|
+n2:2320301400|C|66|32,1,13,10,10,0|0|0.13|3|60|0.13|Company owner; last recorded deed 2025;Company with an out-of-state mailing address
+o7|I|65|32,1,13,10,6,3|0|0.29|0|0|0.29|
+o0|T|64|28,5,13,10,8,0|2|0.85|0|0|0.95|
+o17|T|64|32,1,13,10,5,3|0|0.03|0|0|0.03|
+o10|T|61|32,1,13,10,5,0|0|0.38|0|0|0.38|
+n3:2350326900|C|61|22,5,11,10,10,3|2|1.19|3|58|1.29|Company owner; last recorded deed 2024
+o53|I|60|22,12,13,7,6,0|0|1.43|0|0|1.43|
+o6|T|60|28,1,13,10,8,0|2|0.81|0|0|0.82|
+o52|T|59|22,12,13,4,8,0|0|1.01|0|0|1.01|
+n7:2350213300|C|59|22,1,13,10,10,3|0|1.51|0|0|1.51|
+n7:2350311800|C|59|22,1,13,10,10,3|0|1.46|0|0|1.46|
+o20|I|59|32,1,13,7,6,0|0|0.17|0|0|0.17|
+n3:2350326700|C|59|22,1,13,10,10,3|2|1.14|3|48|1.22|Company owner; last recorded deed 2024
+n3:2350327100|C|59|22,1,13,10,10,3|2|1.39|3|53|1.44|Company owner; last recorded deed 2024
+o11|T|59|32,8,13,1,5,0|0|0.13|0|0|0.13|
+o30|I|59|35,1,13,4,6,0|0|0|0|0|0|
+o8|I|58|28,1,13,10,6,0|0|0.87|0|0|0.87|
+o51|T|57|22,1,13,10,8,3|0|1.8|0|0|1.8|
+o9|T|57|28,1,13,10,5,0|2|0.76|0|0|0.77|
+o2|I|57|28,1,13,10,2,3|0|0.97|0|0|0.97|
+o43|C|57|32,1,13,4,7,0|0|0.17|0|0|0.17|
+n9:2350327200|C|57|22,5,13,4,10,3|2|1.17|1|78|1.21|2023 Major Pre-Application, In Review (PDS2023-MPA-23-012: Harmony Grove Change Of Use)
+n4:2324910200|C|57|32,1,13,1,10,0|0|0.03|0|0|0.03|
+n5:2221310200|C|56|22,1,13,10,10,0|0|1.07|0|0|1.07|
+o54|T|55|22,8,13,7,5,0|2|1.72|0|0|1.75|
+o16|I|55|32,1,13,4,2,3|0|0.29|0|0|0.29|
+o36|T|55|32,1,13,4,5,0|0|0.38|0|0|0.38|
+o18|I|55|32,1,13,7,2,0|0|0.25|0|0|0.25|
+o44|T|55|32,1,13,4,5,0|0|0.17|0|0|0.17|
+o39|C|53|28,1,13,1,10,0|0|0.53|3|45|0.53|Company owner; last recorded deed 2023
+o26|I|53|32,1,13,1,6,0|0|0.42|0|0|0.42|
+n9:2350327300|C|53|22,1,13,4,10,3|2|1.22|1|68|1.28|2023 Major Pre-Application, In Review (PDS2023-MPA-23-012: Harmony Grove Change Of Use)
+o31|I|53|32,1,13,1,6,0|0|0.03|0|0|0.03|
+o46|I|53|32,1,13,1,6,0|0|0.25|0|0|0.25|
+o47|I|52|22,1,13,10,6,0|0|1.09|0|0|1.09|
+o48|T|52|22,1,11,10,5,3|0|2|0|0|2|
+o41|I|52|32,1,13,4,2,0|0|0.3|0|0|0.3|
+o40|I|52|32,1,13,4,2,0|0|0.25|0|0|0.25|
+o14|I|52|32,1,13,4,2,0|0|0.13|0|0|0.13|
+o29|T|52|32,1,13,1,5,0|0|0.03|0|0|0.03|
+o23|I|52|35,1,13,1,2,0|0|0|0|0|0|
+o19|I|52|32,1,13,1,2,3|0|0.06|0|0|0.06|
+o32|I|52|35,1,13,1,2,0|0|0|0|0|0|
+o67|T|51|22,1,13,7,8,0|0|1.35|0|0|1.35|
+o38|I|51|28,1,13,7,2,0|2|0.75|0|0|0.85|
+o35|T|51|28,1,13,4,5,0|2|0.89|0|0|0.95|
+o37|T|51|28,1,13,1,8,0|0|0.63|0|0|0.63|
+o49|T|51|22,1,13,10,5,0|2|1.6|0|0|1.63|
+o27|T|51|28,1,13,1,8,0|0|0.54|0|0|0.54|
+n8:2641306100|C|49|8,8,13,7,10,3|0|3.79|0|0|3.79|
+o34|I|49|28,1,13,1,6,0|0|0.82|0|0|0.82|
+o21|I|49|28,1,13,1,6,0|0|0.87|0|0|0.87|
+o71|T|48|22,1,13,4,5,3|0|1.76|0|0|1.76|
+o33|T|48|28,1,13,1,5,0|0|0.76|0|0|0.76|
+o1|I|48|28,1,13,1,2,3|0|0.94|0|0|0.94|
+o15|T|48|28,1,13,1,5,0|0|0.82|0|0|0.82|
+o25|I|48|28,1,13,4,2,0|2|0.96|0|0|1.02|
+o42|T|48|28,1,13,1,5,0|0|0.64|0|0|0.64|
+n11:2646800800|C|45|8,1,11,10,10,5|0|4.47|3|40|4.47|Company owner; last recorded deed 2023
+o78|T|45|22,1,13,1,8,0|2|1.66|0|0|1.69|
+n10:2350224800|N|45|22,1,13,4,2,3|0|1.57|0|0|1.57|
+o79|T|45|22,1,13,1,8,0|2|1.69|0|0|1.69|
+o102|T|45|22,1,13,4,5,0|0|1.9|0|0|1.9|
+o22|I|45|28,1,13,1,2,0|0|0.88|0|0|0.88|
+o24|I|45|28,1,13,1,2,0|2|0.8|0|0|0.87|
+o28|I|45|28,1,13,1,2,0|2|0.85|0|0|0.89|
+o92|T|45|22,1,13,4,5,0|0|1.63|0|0|1.63|
+n10:2350314300|N|45|22,1,13,4,2,3|0|1.61|0|0|1.61|
+o3|I|45|22,1,13,4,2,3|0|1|0|0|1|
+o4|I|45|22,1,13,4,2,3|0|1.06|0|0|1.06|
+o59|I|43|22,5,13,1,2,0|0|1.32|0|0|1.32|
+o55|I|43|22,5,13,1,2,0|0|1.02|0|0|1.02|
+o61|I|43|22,5,13,1,2,0|0|1.17|0|0|1.17|
+o60|I|43|22,5,13,1,2,0|0|1.37|1|78|1.37|2025 Certificate of Compliance, DIR Approved (PDS2025-CC-25-0032)
+o65|T|42|22,1,13,1,5,0|0|1.18|0|0|1.18|
+o69|T|42|22,1,13,1,5,0|0|1.09|0|0|1.09|
+o99|I|42|22,1,13,4,2,0|0|1.95|0|0|1.95|
+o87|I|42|22,1,13,4,2,0|0|1.81|0|0|1.81|
+o91|T|42|22,1,13,1,5,0|0|1.91|0|0|1.91|
+o63|T|42|22,1,13,1,5,0|2|1.48|0|0|1.51|
+o68|T|42|22,1,13,1,5,0|0|1.07|0|0|1.07|
+n6:2383601400|N|41|15,1,13,10,2,0|2|2.64|0|0|3.09|
+o90|T|41|15,1,13,7,5,0|2|2.94|0|0|3.37|
+o80|T|40|22,1,11,1,5,0|0|1.97|0|0|1.97|
+o62|T|40|15,5,11,4,5,0|2|2.86|0|0|3.13|
+o70|I|39|22,1,13,1,2,0|0|1.12|0|0|1.12|
+o64|I|39|22,1,13,1,2,0|0|1.27|0|0|1.27|
+o110|T|38|8,1,11,10,8,0|0|4.59|0|0|4.59|
+o50|T|38|8,1,11,10,8,0|2|3.11|1|75|3.34|2024 Landscape Plan, Out to Applicant (PDS2024-LP-24-040);2025 CEQA, Open (PDS2025-ER-25-08-012);2025 Site Plan, Out to Applicant (PDS2025-STP-25-018)
+o56|T|37|8,1,13,7,5,3|0|3.48|0|0|3.48|
+o57|T|37|8,1,13,7,5,3|0|3.41|0|0|3.41|
+o58|T|37|8,1,13,7,5,3|0|3.4|0|0|3.4|
+o89|I|37|22,1,11,1,2,0|0|1.29|0|0|1.29|
+n8:2641303800|C|36|8,1,13,1,10,3|0|3.96|0|0|3.96|
+o84|I|35|8,1,13,7,6,0|0|4.06|1|60|4.06|2025 Grading Permit Maj, Open (PDS2025-LDGRMJ-30562)
+o97|T|35|15,1,13,1,5,0|2|2.8|0|0|3.24|
+o83|T|35|15,1,13,1,5,0|2|2.83|0|0|3.27|
+o76|T|34|8,1,13,7,5,0|0|3.58|0|0|3.58|
+o101|I|34|15,1,11,1,6,0|0|2.04|0|0|2.04|
+o82|C|33|8,1,13,4,7,0|2|3.87|1|60|3.9|2025 Administrative Permit, Out to Applicant (PDS2025-AD-25-010));2025 CEQA, Open (PDS2025-ER-25-08-007));Company owner; last recorded deed 2025
+o103|T|33|15,1,11,1,5,0|0|2.05|0|0|2.05|
+o66|T|33|15,1,11,1,5,0|2|2.82|0|0|3.09|
+o107|I|32|15,1,13,1,2,0|2|2.79|0|0|3.21|
+o72|I|31|8,1,13,7,2,0|0|3.92|0|0|3.92|
+o75|I|31|8,1,13,7,2,0|0|3.64|0|0|3.64|
+o94|T|31|8,1,13,4,5,0|2|3.67|0|0|3.96|
+o105|T|31|8,1,13,1,5,3|2|3.83|0|0|4.11|
+o106|T|31|8,1,13,1,5,3|2|3.69|0|0|4|
+o100|I|29|8,1,13,1,6,0|2|3.63|0|0|3.94|
+o81|T|28|8,1,13,1,5,0|0|3.98|0|0|3.98|
+o85|T|28|8,1,13,1,5,0|0|3.86|0|0|3.86|
+o111|T|28|8,1,13,1,5,0|0|4.12|0|0|4.12|
+o77|T|28|8,1,13,1,5,0|0|3.74|0|0|3.74|
+o88|T|28|8,1,13,1,5,0|2|3.63|0|0|3.94|
+o98|T|28|8,1,13,1,5,0|2|3.79|0|0|4.07|
+o93|T|28|8,1,13,1,5,0|2|3.5|0|0|3.82|
+o95|T|28|8,1,13,1,5,0|2|3.44|0|0|3.75|
+o86|I|28|8,1,13,4,2,0|2|3.75|0|0|4.03|
+o108|T|28|8,1,13,1,5,0|2|3.21|0|0|3.63|
+o109|T|28|8,1,13,1,5,0|2|3.13|0|0|3.53|
+o96|I|26|8,1,11,4,2,0|2|3.19|0|0|3.44|
+o73|I|25|8,1,13,1,2,0|0|3.8|0|0|3.8|
+o104|I|25|8,1,13,1,2,0|2|3.5|0|0|3.8|
+o74|I|25|8,1,13,1,2,0|2|3.69|0|0|3.98|`.split('\n').map(r=>{const[k,cl,sc,sub,np,d,t,ps,sm,w]=r.split('|');return{k,cl,sc:+sc,sub:sub.split(',').map(Number),np:+np,d:+d,t:+t,ps:+ps,sm:+sm,w:w?w.replace(/\)\)/g,')').split(/;(?! )/):[]}});
 // name, eligible acres, % bare, miles to substation, homes within 1,000 ft, score parts [size, substation, bare, solar, split], mailing address, notes, flag
 const S={
 n1:['Country Club Ventures LP',34.6,100,.38,135,[18,25,10,0,0],'1000 Pioneer Way, El Cajon CA',['336 feet from the withdrawn Seguro site.','Same mailing address as Rough Acres Foundation and OVL Investments LP, both large landholders around Boulevard in the back country. A shared address is not proof of common ownership.','Site 2 adjoins it. Together they are 37.8 bare acres.'],'Shares an address with two back country landholders'],
@@ -274,11 +414,11 @@ const sum=a=>a.reduce((x,y)=>x+y,0),col=s=>s>=50?'#22d3ee':s>=39?'#0ea5a4':'#4f8
 const dec=s=>s.split('/').map(r=>{let x=0,y=0;return r.split(',').map(p=>{const[a,b]=p.split(' ').map(Number);x+=a;y+=b;return[x*K,HT-y]})});
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const path=R=>R.map(r=>'M'+r.map(c=>c[0].toFixed(1)+' '+c[1].toFixed(1)).join('L')+'Z').join('');
-const L={};for(const k of['road','other','house','seg','site','lab'])L[k]=mk('g',{},g);
+const L={};const geo={};for(const k of['road','other','house','seg','site','view','lab'])L[k]=mk('g',{},g);
 ROADS.forEach(r=>{const p=r.split('|')[1].split(',').map(q=>q.split(' ').map(Number));mk('path',{class:'r',d:'M'+p.map(c=>(c[0]*K).toFixed(1)+' '+(HT-c[1])).join('L')},L.road)});
-OTHER.forEach(r=>{const[e,z,s,q]=r.split('|');const n=mk('path',{class:'p',d:path(dec(q)),fill:'#8b6fd6','fill-opacity':.32,stroke:'#8b6fd6','stroke-opacity':.75,'stroke-width':1},L.other);n.onclick=()=>card(`<h3>Privately held parcel</h3><dl><dt>Eligible acres</dt><dd>${e}</dd><dt>Zone</dt><dd>${z}</dd><dt>Site score</dt><dd>${s}</dd></dl><p>Owned by an individual or trust, or a small company holding. The draft would allow a battery application here.</p>`)});
+OTHER.forEach((r,i)=>{const[e,z,s,q]=r.split('|'),R0=dec(q);geo['o'+i]={R:R0,e,z};const n=mk('path',{class:'p',d:path(R0),fill:'#8b6fd6','fill-opacity':.32,stroke:'#8b6fd6','stroke-opacity':.75,'stroke-width':1},L.other);n.onclick=()=>card(`<h3>Privately held parcel</h3><dl><dt>Eligible acres</dt><dd>${e}</dd><dt>Zone</dt><dd>${z}</dd><dt>Site score</dt><dd>${s}</dd></dl><p>Owned by an individual or trust, or a small company holding. The draft would allow a battery application here.</p>`)});
 const B={},N={};
-NAMED.forEach(r=>{const[k,a,ac,e,z,q]=r.split('|'),R=dec(q),o=B[k]=B[k]||{b:[1e9,1e9,-1e9,-1e9],p:[]};R.flat().forEach(c=>{o.b=[Math.min(o.b[0],c[0]),Math.min(o.b[1],c[1]),Math.max(o.b[2],c[0]),Math.max(o.b[3],c[1])]});o.p.push([a,ac,z]);
+NAMED.forEach(r=>{const[k,a,ac,e,z,q]=r.split('|'),R=dec(q),o=B[k]=B[k]||{b:[1e9,1e9,-1e9,-1e9],p:[]};R.flat().forEach(c=>{o.b=[Math.min(o.b[0],c[0]),Math.min(o.b[1],c[1]),Math.max(o.b[2],c[0]),Math.max(o.b[3],c[1])]});o.p.push([a,ac,z]);geo[k+':'+a]={R,e,z,a};
 const site=k[0]==='n',f=site?col(sum(S[k][5])):k==='s'?'#ff5c8a':'#3b82f6';
 const n=mk('path',{class:'p',d:path(R),fill:f,'fill-opacity':site?.65:.4,stroke:f,'stroke-width':1.6},site?L.site:k==='s'?L.seg:L.house);(N[k]=N[k]||[]).push(n);n.onclick=()=>pick(k)});
 const sx=(-117.1167373+117.205)/5e-5*K,sy=HT-(33.1257327-33.062)/5e-5,labs=[];
@@ -287,7 +427,8 @@ const lab=(x,y,t,s,f,w)=>labs.push([mk('text',{x,y,fill:f,'font-weight':w||600,'
 lab(sx+16,sy-17,'Escondido Substation',13,'#ffd60a');
 lab(1080,HT-1155,'Eden Valley',16,'#c9d3de');lab(1010,HT-775,'Harmony Grove',16,'#c9d3de');lab(420,HT-440,'Elfin Forest',16,'#c9d3de');lab(1690,HT-300,'Del Dios',16,'#c9d3de');
 lab(1510,HT-985,'Citracado Pkwy',12,'#8c97a4',400);lab(850,HT-478,'Harmony Grove Rd',12,'#8c97a4',400);lab(300,HT-705,'San Elijo Rd',12,'#8c97a4',400);
-for(let i=1;i<=11;i++){const b=B['n'+i].b;lab((b[0]+b[2])/2,(b[1]+b[3])/2,i,14,'#fff',800)}
+const n0=labs.length;for(let i=1;i<=11;i++){const b=B['n'+i].b;lab((b[0]+b[2])/2,(b[1]+b[3])/2,i,14,'#fff',800)}
+const nums=labs.slice(n0).map(x=>x[0]);
 {const b=B.s.b;lab((b[0]+b[2])/2-10,b[3]+15,'Seguro',13,'#ff9dba',700)}
 let z=1,tx=0,ty=0,fit=1,cur=null;
 const wh=()=>[v.clientWidth||800,v.clientHeight||600];
@@ -305,15 +446,39 @@ for(const k of['pointerup','pointercancel'])addEventListener(k,e=>P.delete(e.poi
 v.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault()}},true);
 function card(h){$('c').innerHTML='<button id="x" aria-label="Close">&times;</button>'+h;$('c').hidden=false;$('c').scrollTop=0;$('x').onclick=shut}
 function mark(){for(const k in N)N[k].forEach(n=>{n.setAttribute('stroke-width',k===cur?3:1.6);n.style.stroke=k===cur?'#fff':''});document.querySelectorAll('.it').forEach(b=>b.classList.toggle('on',b.dataset.k===cur))}
-function shut(){$('c').hidden=true;cur=null;mark()}
+function shut(){$('c').hidden=true;cur=null;mark();hl(null)}
 function pick(k,go){cur=k;mark();const[n,e,bare,d,hm,pt,ad,nt]=S[k],r=k[0]==='n'?+k.slice(1)+'. ':'';
 const row=(a,b)=>b===''?'':`<dt>${a}</dt><dd>${b}</dd>`;
 card(`<h3>${r}${n}${pt?` (${sum(pt)})`:''}</h3><dl>${row('Eligible acres',e)}${row('Bare land',bare===''?'':bare+'%')}${row('Escondido Substation',d===''?'':d+' mi')}${row('Homes within 1,000 ft',hm)}${row('Mailing address',ad)}</dl>${pt?'<p>'+['Size','Substation','Bare land','Solar neighbor','Splitting'].map((t,i)=>`<span class="br">${t}<i style="--v:${pt[i]/[22,25,10,18,15][i]*100}%"></i>${pt[i]}</span>`).join('')+'</p>':''}${nt.map(t=>`<p>${t}</p>`).join('')}<p style="color:var(--dim);font-size:13px">Parcels: ${B[k].p.map(p=>`${p[0].replace(/(...)(...)(..)(..)/,'$1-$2-$3-$4')} (${p[1]} ac, ${p[2]})`).join('; ')}</p>`);
 if(go){to(B[k].b,innerWidth<800?3:4);if(innerWidth<=800)$('m').scrollIntoView({block:'start'})}}
+const CL={C:'Company',T:'Family trust',I:'Individual',N:'Organization'},NPN=['the Seguro site','Escondido Substation','Palomar Energy Center','the SDG&E Escondido battery'],TN=['','Active filing','Lot preparation','Company purchase or out-of-state company'];
+const acol=s=>s>=75?'#f85149':s>=70?'#fb8500':s>=65?'#e3b341':s>=60?'#d4cb6a':'#5d6673',tcol=t=>['','#e879f9','#a78bfa','#5eead4'][t],bnd=s=>s>=75?'75':s>=70?'70':s>=65?'65':s>=60?'60':'0';
+const who=c=>c.k[0]==='n'?S[c.k.split(':')[0]][0]:CL[c.cl],near=c=>c.d?c.d+' mi from '+NPN[c.np]:'adjoins '+NPN[c.np];
+let view='R',off=new Set(),curC=null;
+function hl(c){if(curC?.n){curC.n.style.stroke='';curC.n.setAttribute('stroke-width',1.4)}curC=c;if(c?.n){c.n.style.stroke='#fff';c.n.setAttribute('stroke-width',3);L.view.appendChild(c.n)}document.querySelectorAll('.it[data-c]').forEach(b=>b.classList.toggle('on',c&&b.dataset.c===c.k))}
+function pickP(c,go){hl(c);const G=geo[c.k],A=view==='A',row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
+card(`<h3>${who(c)} (${A?c.sc:c.ps})</h3><dl>${row('Owner type',CL[c.cl])}${row('Eligible acres',G.e)}${row('Zone',G.z)}${row('Nearest energy site',near(c).replace('adjoins','Adjoins'))}${A?'':row('Signal tier',c.t+'. '+TN[c.t])+row('Seguro site',c.sm?c.sm+' mi':'Adjoins')}${G.a?row('Parcel',G.a.replace(/(...)(...)(..)(..)/,'$1-$2-$3-$4')):''}</dl>${A?'<p>'+['Proximity','Size','Zoning','Unimproved','Owner','Assemblage'].map((t,i)=>`<span class="br">${t}<i style="--v:${c.sub[i]/[35,25,15,10,10,5][i]*100}%"></i>${c.sub[i]}</span>`).join('')+'</p>'+(c.t?`<p>Also carries a tier ${c.t} signal.</p>`:''):'<p><b>Signals on record</b></p>'+c.w.map(t=>`<p>${t}</p>`).join('')+`<p>Appeasability ${c.sc}.</p>`}${G.a?'':'<p style="color:var(--dim);font-size:13px">Owner and parcel number are not shown for land that is not company-held and ranked.</p>'}`);
+if(go){const f=G.R.flat(),b=[Math.min(...f.map(p=>p[0])),Math.min(...f.map(p=>p[1])),Math.max(...f.map(p=>p[0])),Math.max(...f.map(p=>p[1]))];to(b,innerWidth<800?4:6);if(innerWidth<=800)$('m').scrollIntoView({block:'start'})}}
+const inV=c=>view==='A'?!off.has(bnd(c.sc)):c.t&&!off.has(''+c.t);
+function chips(){const cnt=f=>SC.filter(f).length,C=view==='R'?[['site','Ranked sites','#22d3ee'],['seg','Seguro','#ff5c8a'],['other','Other private land, 2+ acres','#8b6fd6'],['house','Housing projects','#3b82f6']]:view==='A'?[['75','75 and up'],['70','70 to 74'],['65','65 to 69'],['60','60 to 64'],['0','Under 60']].map(([k,t])=>[k,`${t} (${cnt(c=>bnd(c.sc)===k)})`,acol(+k||1)]):[1,2,3].filter(t=>cnt(c=>c.t===t)).map(t=>[''+t,`${t}. ${TN[t]} (${cnt(c=>c.t===t)})`,tcol(t)]);
+$('fh').textContent=view==='R'?'Show on map':view==='A'?'Score band':'Signal tier';
+$('lay').innerHTML=C.map(([k,t,c])=>`<button data-l="${k}" aria-pressed="${view==='R'?L[k].style.display!=='none':!off.has(k)}"><i style="background:${c}"></i>${t}</button>`).join('');
+document.querySelectorAll('#lay button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true',k=b.dataset.l;b.setAttribute('aria-pressed',on);if(view==='R')L[k].style.display=on?'':'none';else{on?off.delete(k):off.add(k);SC.forEach(c=>{if(c.n)c.n.style.display=inV(c)?'':'none'});list()}})}
+function list(){if(view==='R'){$('lh').textContent='Ranked sites held by companies and organizations';
 $('list').innerHTML=Array.from({length:11},(_,i)=>{const k='n'+(i+1),s=S[k],t=sum(s[5]);return`<button class="it" data-k="${k}"><span class="n" style="background:${col(t)}">${t}</span><span><b>${i+1}. ${s[0]}</b><small>${s[1]} eligible acres, ${s[3]} mi to substation, ${s[4]} homes within 1,000 ft${s[8]?`<span class="fl">${s[8]}</span>`:''}</small></span></button>`}).join('');
-document.querySelectorAll('.it').forEach(b=>b.onclick=()=>pick(b.dataset.k,1));
-$('lay').innerHTML=[['site','Ranked sites','#22d3ee'],['seg','Seguro','#ff5c8a'],['other','Other private land, 2+ acres','#8b6fd6'],['house','Housing projects','#3b82f6']].map(([k,t,c])=>`<button data-l="${k}" aria-pressed="true"><i style="background:${c}"></i>${t}</button>`).join('');
-document.querySelectorAll('#lay button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);L[b.dataset.l].style.display=on?'':'none'});
+document.querySelectorAll('.it').forEach(b=>b.onclick=()=>pick(b.dataset.k,1));return}
+const A=view==='A',rows=SC.filter(c=>inV(c)&&(!A||c.sc>=60)).sort((a,b)=>A?b.sc-a.sc:b.ps-a.ps);
+$('lh').textContent=A?'Parcels scoring 60 or higher':'Parcels with a signal on record';
+$('list').innerHTML=rows.map(c=>`<button class="it" data-c="${c.k}"><span class="n" style="background:${A?acol(c.sc):tcol(c.t)}">${A?c.sc:c.ps}</span><span><b>${who(c)}</b><small>${geo[c.k].e} eligible acres, ${geo[c.k].z}, ${near(c)}${A?'':`<span class="fl">Tier ${c.t}: ${c.w[0]}</span>`}</small></span></button>`).join('')||'<p style="padding:12px 16px;color:var(--dim)">Nothing in the bands selected.</p>';
+document.querySelectorAll('.it[data-c]').forEach(b=>b.onclick=()=>pickP(SC.find(c=>c.k===b.dataset.c),1))}
+function setView(v){view=v;off=new Set();shut();L.site.style.display=L.other.style.display=v==='R'?'':'none';nums.forEach(t=>t.style.display=v==='R'?'':'none');L.view.replaceChildren();SC.forEach(c=>c.n=null);
+if(v!=='R')SC.filter(c=>v==='A'||c.t).sort((a,b)=>a.sc-b.sc).forEach(c=>{const f=v==='A'?acol(c.sc):tcol(c.t);c.n=mk('path',{class:'p',d:path(geo[c.k].R),fill:f,'fill-opacity':v==='A'&&c.sc<60?.35:.7,stroke:f,'stroke-width':1.4},L.view);c.n.onclick=()=>pickP(c)});
+document.querySelectorAll('#vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));document.querySelectorAll('.hw').forEach(d=>d.hidden=d.dataset.v!==v);
+const n=f=>SC.filter(f).length;$('vd').innerHTML=v==='R'?'<b>11 sites</b> held by companies and organizations, ranked by permit path, size, substation distance and bare land.':v==='A'?`<b>${SC.length} parcels</b> rated for how easily they could be drawn into an energy project. <b>${n(c=>c.sc>=65)}</b> score 65 or higher.`:`<b>${n(c=>c.t)} parcels</b> carry a public-record signal: ${n(c=>c.t===1)} with an active County filing and ${n(c=>c.t===3)} tied to a recent company purchase or an out-of-state company.`;
+chips();list()}
+$('vw').innerHTML=[['R','Predicted'],['A','Appeasability'],['P','Pre-app signals']].map(([k,t])=>`<button data-v="${k}">${t}</button>`).join('');
+document.querySelectorAll('#vw button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+setView('R');
 home();let first=1;const ro=new ResizeObserver(()=>{if(first){first=0;home()}});ro.observe(v);
 }
 </script></body></html>
