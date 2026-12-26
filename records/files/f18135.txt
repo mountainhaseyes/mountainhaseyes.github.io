@@ -1,0 +1,133 @@
+Subject: RE: PDS2026-MUP-26-011 - Desert Jewel - Fire
+From: Sibbet, David <David.Sibbet@sdcounty.ca.gov>
+To: Koutoufidis, Nicholas
+Date: Fri, Nov 13, 2026 4:30 pm PST
+
+Nick, 
+
+Here are the previous comments from MPA-25-001 with updates and fire protection plan comments:
+
+This 200 MW (800MWh) BESS project on 131 acres is in the San Diego County Fire Protection District. The following are our fire-related comments:
+
+*	Major Issue: This property is outside the County Water Authority with no nearby hydrants and hydrant water lines. Hydrants are required to support this project. Per NFPA recommendations three 10,000-gallon tanks are sufficient for fire suppression.  Additional tanks will be needed for the fire suppression system.
+*	Pursuant to California Fire Code Section 104.8.2, a technical study is required to be submitted, reviewed and accepted prior to any decision.  The technical study shall include the following: A technical study has not yet been submitted.
+
+*	A detailed project description with a site plan, including the number and specifics of the batteries proposed
+*	Compliance with the California Fire Code relevant sections
+*	Compliance with Attachment B from the December 10, 2024 Board of Supervisors Hearing
+*	A Hazardous Mitigation Analysis
+*	A Hazardous Identification Analysis
+*	Plume Modeling
+
+*	A 100-foot setback is required from the BESS structures to the property line.  This 100-foot setback is critical for ensuring adequate operational space for our firefighters and equipment, enabling effective fire suppression and minimizing the spread of fire in the event of an incident involving our units or personnel.  Please redesign and relocated any BESS structure 100 feet from the perimeter property lines and dimension on the plot plan.  The project shall be redesigned so an internal driveway shall be located around the perimeter of the project within this 100-foot setback.  It appears that this condition is meet, but an exhibit shall be added in the FPP that clearly demonstrates dimensions showing the 100' setback around all sides.  
+*	The property is within the very high fire hazard severity zone, so a full Fire Protection Plan is required to be submitted, reviewed, and accepted prior to any decision on this project.  100 feet of defensible space is required within the property and can be located within the 100' setback area. See below for comments on the FPP.
+
+*	The travel time from the nearest fire station (Boulevard #47) is approximately 3 minutes. Please fill out the top of PDS Form 399F, sign, date, and forward to David.Sibbet@sdcounty.ca.gov to process as it is required to submit with your initial submittal. Completed.
+
+*	Please label the dimensioned width of the driveway opening and internal driveways, which shall be at least 24'. There are a few dimensions in the grading plan that shows the 24' dimensioned width.  An exhibit shall be added in the FPP that clearly demonstrates the 24 feet of dimensioned width.
+
+*	Please label the driveway surfacing, which shall be an all-weather, paved surface to support the imposed weight of 75k lbs.  The labeling shows the paved roads around the perimeter, but some other surfacing on the roads going through the middle of the site.  All the roads shall be paved and labeled as paved.
+
+*	The proposed office is required to have an automatic sprinkler system. There are a few buildings shown on sheet 8 of the grading plan.  The use of these buildings shall be labeled.
+*	Now that the extent of this project is known and that there is a potentially sufficient fire services required, County Fire requires that you participate in a Fire Services Agreement or Community Facilities District in order to increase revenue for fire services.
+
+ 
+
+Fire Protection Plan (dated August 2026) Comments:
+
+*	Project Number PDS2026-MUP-26-011 shall be added to the title sheet.
+*	On page 1, last paragraph, delete the words "several agencies, with".
+*	On page 16, three 10,000-gallon tanks are required for fire suppression only.  Please revise.
+*	In Figure 4 on page 28, an additional zoomed in exhibit shall be added with more clear labels of the buildings, the BESS facilities, the inverters, the water tanks, and the 100' setback. 
+*	In Section 1.2.3.2, please add that all the BESS containers will be at minimum 100' from the property line and add an exhibit demonstrating the 100' setback.
+*	In Section 1.2.3.10, please add that all the internal roads will be paved.
+*	On page 55, last paragraph, delete the words "generally consist of volunteer departments or".  We no longer utilize volunteers.
+*	In Section 5.2.1, please add that all the internal roads will be paved and add an exhibit showing the internal roads with the dimensioned widths and surfacing.
+*	In Section 5.3 change the language that three 10,000-gallon tanks are required for fire suppression only.
+*	Section 5.5 shall include a defensible space exhibit showing the fuel modification zones that are dimensioned.
+*	In Section 10, change #6 to 3 water tanks.
+*	PDS Form 399F shall be added as an exhibit.
+
+ 
+
+For questions on the above comments, please contact David Sibbet at David.Sibbet@sdcounty.ca.gov <mailto:David.Sibbet@sdcounty.ca.gov> .
+
+ 
+
+Thanks
+
+ 
+
+ 
+
+DAVID SIBBET, Fire Services Coordinator
+
+SAN DIEGO COUNTY FIRE PROTECTION DISTRICT
+
+Community Risk Reduction Division
+
+C: (619) 672-7112
+
+5560 Overland Avenue, Suite 400
+
+San Diego, CA 92123-1234   MS O-302
+
+ 
+
+ 
+
+
+ 
+
+ 
+
+ 
+
+From: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov> 
+Sent: Monday, November 9, 2026 4:35 PM
+To: Sibbet, David <David.Sibbet@sdcounty.ca.gov>
+Subject: PDS2026-MUP-26-011 - Desert Jewel - Fire 
+
+ 
+
+Hey Sibbet,
+
+ 
+
+You have been assigned a task to review the FPP for the Desert Jewel Battery Storage project. 
+
+ 
+
+I have provided a link below to the documents for your review:
+
+ 
+
+https://drive.google.com/drive/folders/19PY5VN6xfhTeHhoqVQpL8c6Tsr-y3miC?usp=sharing
+
+ 
+
+Please make any edits and/or comments with track changes within the document itself. 
+
+ 
+
+*It is important to note that they did not submit a fire technical study yet. The plans will also need substantial revisions. 
+
+ 
+
+Let me know if you have any questions!
+
+ 
+
+Sincerely, 
+
+ 
+
+Nick Koutoufidis, MBA
+
+Land Use & Environmental Planner | He/Him/His
+
+County of San Diego | Planning & Development Services
+
+Phone: (619) 356-8348 | Email: Nicholas.Koutoufidis1@sdcounty.ca.gov <mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov> 
+
+New Number: (619) 340-5481
