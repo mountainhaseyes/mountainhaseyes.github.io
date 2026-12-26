@@ -1,0 +1,12 @@
+Subject: Low Trust Account Balance Warning - PDS2026-IC-26-029 (In Review)
+From: noreply@sdcounty.ca.gov
+To: Jacobs, Christopher
+Cc: Martin, Kimberly
+Date: Tue, Jun 23, 2026 4:53 pm PDT
+
+Jim Bennett, (PDS SP Planning Managers) charged $677.50 on 06/23/2026 to this project. This project has a low trust account balance of $89.02. Please take the appropriate steps to request additional funds from the applicant to ensure this project does not go into deficit.
+
+Record ID: PDS2026-IC-26-029<https://bcmspp.sdcounty.ca.gov/portlets/cap/capDetail.do?mode=view&fromModel=myCap&serviceProviderCode=COSD&ID1=26CAP&ID2=00000&ID3=01C5F&>
+Record Status: In Review as of 04/15/2026
+Project: Project ECO (Digital)
+Project Manager: Christopher Jacobs
