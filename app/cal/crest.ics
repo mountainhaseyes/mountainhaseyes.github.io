@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mountain Has Eyes//Planning groups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Crest/Dehesa/Granite Hills/Harbison Canyon Community Plan
+ ning Group
+BEGIN:VEVENT
+UID:crest@mountainhaseyes.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+RRULE:FREQ=MONTHLY;BYDAY=2MO
+TRANSP:TRANSPARENT
+SUMMARY:Crest/Dehesa/Granite Hills/Harbison Canyon Community Planning 
+ Group meeting
+DESCRIPTION:Usual meeting day. Holidays and special meetings move it. 
+ The County's posted agenda has the time and place: https://www.sandie
+ gocounty.gov/content/sdc/pds/gpupdate/comm/crest.html
+URL:https://mountainhaseyes.com/groups/crest.html
+END:VEVENT
+END:VCALENDAR

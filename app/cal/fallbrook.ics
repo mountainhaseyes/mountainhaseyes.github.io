@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mountain Has Eyes//Planning groups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fallbrook Community Planning Group
+BEGIN:VEVENT
+UID:fallbrook@mountainhaseyes.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+RRULE:FREQ=MONTHLY;BYDAY=3MO
+TRANSP:TRANSPARENT
+SUMMARY:Fallbrook Community Planning Group meeting
+DESCRIPTION:Usual meeting day. Holidays and special meetings move it. 
+ The County's posted agenda has the time and place: https://www.sandie
+ gocounty.gov/content/sdc/pds/gpupdate/comm/fallbrook.html
+URL:https://mountainhaseyes.com/groups/fallbrook.html
+END:VEVENT
+END:VCALENDAR

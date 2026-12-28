@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mountain Has Eyes//Planning groups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Valley Center Community Planning Group
+BEGIN:VEVENT
+UID:valley-center@mountainhaseyes.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+RRULE:FREQ=MONTHLY;BYDAY=2MO
+TRANSP:TRANSPARENT
+SUMMARY:Valley Center Community Planning Group meeting
+DESCRIPTION:Usual meeting day. Holidays and special meetings move it. 
+ The County's posted agenda has the time and place: https://www.sandie
+ gocounty.gov/content/sdc/pds/gpupdate/comm/valleyctr.html
+URL:https://mountainhaseyes.com/groups/valley-center.html
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mountain Has Eyes//Planning groups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Twin Oaks Community Sponsor Group
+BEGIN:VEVENT
+UID:twin-oaks@mountainhaseyes.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+RRULE:FREQ=MONTHLY;BYDAY=2WE
+TRANSP:TRANSPARENT
+SUMMARY:Twin Oaks Community Sponsor Group meeting
+DESCRIPTION:Usual meeting day. Holidays and special meetings move it. 
+ The County's posted agenda has the time and place: https://www.sandie
+ gocounty.gov/content/sdc/pds/gpupdate/comm/twinoaks.html
+URL:https://mountainhaseyes.com/groups/twin-oaks.html
+END:VEVENT
+END:VCALENDAR

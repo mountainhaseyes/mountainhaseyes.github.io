@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mountain Has Eyes//Planning groups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bonsall Community Sponsor Group
+BEGIN:VEVENT
+UID:bonsall@mountainhaseyes.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+RRULE:FREQ=MONTHLY;BYDAY=2TU
+TRANSP:TRANSPARENT
+SUMMARY:Bonsall Community Sponsor Group meeting
+DESCRIPTION:Usual meeting day. Holidays and special meetings move it. 
+ The County's posted agenda has the time and place: https://www.sandie
+ gocounty.gov/content/sdc/pds/gpupdate/comm/bonsall.html
+URL:https://mountainhaseyes.com/groups/bonsall.html
+END:VEVENT
+END:VCALENDAR
