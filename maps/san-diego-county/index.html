@@ -51,7 +51,7 @@ input[type=search],select{flex:1;min-width:120px;background:var(--bg);border:1px
 .dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;flex:0 0 auto}
 .setb{margin:4px 0 12px;padding:9px 11px;border:1px solid var(--line);border-radius:7px}.setb label[for]{display:flex;justify-content:space-between;gap:10px}#gl{white-space:nowrap}.setb input[type=range]{width:100%;accent-color:#b9c3cf;margin:6px 0}
 .tw{overflow-x:auto}.tw th button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:inherit}
-.k2{display:grid;grid-template-columns:1fr 1fr;column-gap:6px;font-size:11.8px}
+.k2{display:grid;grid-template-columns:1fr 1.04fr;column-gap:4px;font-size:11.5px}.k2 .kr{gap:5px}
 .pills{display:flex;flex-wrap:wrap;align-items:center}.pills .suit{margin:0 0 6px}
 .what{margin:2px 0 8px;font-size:13px;color:var(--txt);line-height:1.5}
 .in2 summary{padding:9px 16px;font-weight:500;color:var(--dim)}
@@ -73,11 +73,11 @@ details.in{border-top:1px solid #1a212b}details.in summary{padding-left:26px;fon
 .fine{color:var(--dim);font-size:11.5px}
 .flag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:4px;margin:0 4px 4px 0;background:#30363d;color:#e6edf3}
 #px{position:sticky;float:right;top:0;margin:-6px -8px 0 0;color:var(--dim);font-size:20px;line-height:1;background:#161c24;border:0;padding:4px 8px;border-radius:6px;z-index:2}
-#zoom{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:5px;z-index:30}
+#zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:5px;z-index:30}
 #zoom button{width:34px;height:34px;background:#161c24ee;border:1px solid var(--line2);border-radius:7px;font-size:16px;line-height:1}
 #tip{position:absolute;pointer-events:none;display:none;z-index:50;background:#0d1117f7;border:1px solid #3b4654;border-radius:6px;padding:5px 8px;font-size:12px;max-width:270px}
 #tip small{display:block;color:var(--dim);font-size:11.5px}
-#key{position:absolute;left:12px;bottom:12px;z-index:30;background:#0d1117ee;border:1px solid var(--line2);border-radius:8px;font-size:12px;color:#c9d1d9;width:286px;max-width:calc(100% - 24px)}
+#key{position:absolute;left:12px;bottom:12px;z-index:30;background:#0d1117ee;border:1px solid var(--line2);border-radius:8px;font-size:12px;color:#c9d1d9;width:268px;max-width:calc(100% - 24px)}
 #kb{width:100%;text-align:left;background:none;border:0;padding:8px 11px;font-weight:700;font-size:12.5px;display:flex;justify-content:space-between}
 #kb::after{content:"Hide";font-weight:500;color:var(--dim)}#key.shut #kb::after{content:"Show"}
 #kc{padding:0 11px 9px;max-height:min(62vh,560px);overflow-y:auto}#key.shut #kc{display:none}
@@ -95,8 +95,9 @@ input[type=search],select{font-size:16px}
 .chip{padding:6px 10px 6px 7px}
 #pop{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;border-radius:14px 14px 0 0;border-width:1px 0 0;background:#161c24;padding:14px 16px 20px;font-size:13.5px}#px{font-size:24px;padding:6px 12px}.what{font-size:14px}
 #key{left:8px;bottom:8px;width:auto;max-width:calc(100% - 16px)}#key:not(.shut){width:286px}#kb{gap:8px;padding:8px 10px}#kc{max-height:calc(44dvh - 60px)}
-#zoom{left:auto;right:8px;top:8px}
+#zoom{right:8px;top:8px}
 }
+@media(min-width:861px){.sheet #zoom{right:384px}}
 </style></head><body>
 <div id="wrap">
 <header><div class="brand">MOUNTAIN HAS EYES</div><h1>San Diego County energy map</h1>
@@ -573,13 +574,15 @@ $('pc').addEventListener('click',e=>{const cp=e.target.closest('a[data-cp]');if(
 
 /* ---- mouse, touch and keys ---- */
 function zoomAt(f,x,y){const k=Math.max(0.0015,Math.min(1.2,st.k*f));st.tx=x-(x-st.tx)*k/st.k;st.ty=y-(y-st.ty)*k/st.k;st.k=k;draw()}
-cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-const PT=new Map();let moved=0,pd=0,multi=false;
-cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===1){moved=0;multi=false}if(PT.size===2){multi=true;const a=[...PT.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.012:e.deltaMode?.05:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let gs=1;cv.addEventListener('gesturestart',e=>{e.preventDefault();gs=1});cv.addEventListener('gesturechange',e=>{e.preventDefault();if(PT.size)return;const r=cv.getBoundingClientRect();zoomAt(e.scale/gs,e.clientX-r.left,e.clientY-r.top);gs=e.scale});
+cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,o=hit(x,y);if(!o||AREA.includes(o.kind)){closeCard();zoomAt(2,x,y)}});
+const PT=new Map();let moved=0,pd=0,multi=false,ct=0;
+cv.addEventListener('pointerdown',e=>{clearTimeout(ct);try{cv.setPointerCapture(e.pointerId)}catch(x){}PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===1){moved=0;multi=false}if(PT.size===2){multi=true;const a=[...PT.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
 let tipT=0;
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(PT.has(e.pointerId)){const p=PT.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===1){moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){st.tx+=dx;st.ty+=dy;draw()}}else if(PT.size===2){const a=[...PT.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);st.tx+=dx/2;st.ty+=dy/2;if(pd)zoomAt(d/pd,(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top);pd=d}$('tip').style.display='none'}
   else if(e.pointerType==='mouse'){const mx=e.clientX-r.left,my=e.clientY-r.top;cancelAnimationFrame(tipT);tipT=requestAnimationFrame(()=>{const o=hit(mx,my);const t=$('tip');if(o){t.innerHTML=tipHTML(o,(mx-st.tx)/st.k,(my-st.ty)/st.k);t.style.display='block';const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(4,mx+14+w>CW?mx-w-12:mx+14)+'px';t.style.top=Math.max(4,my+14+h>CH?my-h-12:my+14)+'px';cv.style.cursor=AREA.includes(o.kind)?'grab':'pointer'}else{t.style.display='none';cv.style.cursor='grab'}})}});
-const up=e=>{if(!PT.has(e.pointerId))return;const r=cv.getBoundingClientRect(),touch=e.pointerType!=='mouse';if(PT.size===1&&!multi&&moved<(touch?10:5)){const o=hit(e.clientX-r.left,e.clientY-r.top,touch);if(o)pick(o,false);else closeCard()}PT.delete(e.pointerId);pd=0};
+const up=e=>{if(!PT.has(e.pointerId))return;const r=cv.getBoundingClientRect(),touch=e.pointerType!=='mouse';if(PT.size===1&&!multi&&moved<(touch?10:5)){const o=hit(e.clientX-r.left,e.clientY-r.top,touch);if(!o)closeCard();else if(!touch&&AREA.includes(o.kind))ct=setTimeout(()=>pick(o,false),230);else pick(o,false)}PT.delete(e.pointerId);pd=0};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);pd=0});
 cv.addEventListener('pointerleave',()=>{cancelAnimationFrame(tipT);$('tip').style.display='none'});
 cv.addEventListener('keydown',e=>{const s=60,m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(m){st.tx+=m[0];st.ty+=m[1];draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.4,CW/2,CH/2);else if(e.key==='-')zoomAt(1/1.4,CW/2,CH/2)});
@@ -592,5 +595,5 @@ const shut=v=>{$('key').classList.toggle('shut',v);$('kb').setAttribute('aria-ex
 function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const m=/^p=(.+)$/.exec(h);if(m&&PID[m[1]]){const p=PID[m[1]];if(st.sel===p)return;if(st.tab!=='projects')go('projects',true);pick(p,true)}else if(TABS.some(t=>t[0]===h)&&h!==st.tab)go(h)}
 window.addEventListener('hashchange',fromHash);
 let rz=0;window.addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(size)});
-shut(PHONE()||innerHeight<620);tabs();controls();refresh();size();if(location.hash)fromHash();setTimeout(boot,30);
+shut(PHONE()||innerHeight<620||$('stage').clientWidth<860);tabs();controls();refresh();size();if(location.hash)fromHash();setTimeout(boot,30);
 </script></body></html>
