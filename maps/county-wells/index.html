@@ -1,80 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Well depths and water levels across San Diego County | Mountain Has Eyes</title>
-<meta name="author" content="Mountain Has Eyes">
-<meta name="description" content="How deep the wells go and where the water stood, for every state well report in San Diego County. Search an address or parcel number, or tap the map.">
-<meta name="referrer" content="no-referrer">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10171b);--ink:light-dark(#15212a,#e9eff3);--dim:light-dark(#50606b,#a7b5be);--line:light-dark(#d3dbe0,#2b3941);--panel:light-dark(#e2eff6,#16242d);--blue:light-dark(#0a5a8c,#7cc7f0);--onblue:light-dark(#fff,#0c1a22);--pin:light-dark(#b83c08,#ff9a63)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.12;margin:0;font-weight:800;text-wrap:balance}h2{font-size:26px}p{margin:0}a{color:var(--blue)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}.dim{color:var(--dim)}.scroll{overflow-x:auto}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>.home{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 0;font-weight:700}.top{padding:18px 20px 14px}.top h1{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.01em}.top p{max-width:92ch;margin-top:8px;font-size:17px}</style>
-<header class="top"><a class="home" href="/">Mountain Has Eyes</a><h1>Well depths and water levels across San Diego County</h1>
-<p id="lead">Search an address or tap the map to see how deep the wells near it go and where the water stood.</p></header>
-
-<style>
-.ex{display:grid;grid-template:"find map" auto "side map" 1fr/360px minmax(0,1fr)}
-.find,.side{background:var(--panel);padding:16px 20px}.find{grid-area:find;position:relative}.side{grid-area:side;padding-top:2px;padding-bottom:20px}.map{grid-area:map;position:relative;height:max(720px,calc(100vh - 130px));background:light-dark(#dfe6e8,#0b1013);overflow:hidden}
-.t{display:block;font-size:16px;font-weight:700;margin:0 0 6px}
-#q{width:100%;height:46px;font-size:16px;padding:2px 12px 0;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg)}
-#hits{position:absolute;left:20px;right:20px;z-index:5;background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;list-style:none;margin:4px 0 0;padding:4px;max-height:330px;overflow:auto}
-#hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;min-height:44px;line-height:1.25;border-radius:4px}#hits button:hover,#hits button.on{background:var(--panel)}#hits span{display:block;font-size:14px;color:var(--dim)}#hits p{padding:9px 10px}
-.seg{border:0;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,1fr)}.seg legend{font-weight:700;padding:0;margin-bottom:6px}.seg.r{grid-template-columns:repeat(4,1fr)}
-.seg label{position:relative;text-align:center;border:1.5px solid var(--dim);margin-left:-1.5px;background:var(--bg);line-height:41px}.seg label:first-of-type{border-radius:6px 0 0 6px;margin-left:0}.seg label:last-of-type{border-radius:0 6px 6px 0}
-.seg input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}.seg label:has(:checked){background:var(--blue);border-color:var(--blue);color:var(--onblue);font-weight:700}.seg label:has(:focus-visible){outline:3px solid var(--ink);z-index:1}
-#key{list-style:none;margin:16px 0 0;padding:0;font-size:15px;line-height:1.25}#key li{display:flex;gap:10px;align-items:center;min-height:28px}#key i{flex:none;width:22px;height:16px;border-radius:2px}#key i.o{width:14px;height:14px;border-radius:50%;margin:0 4px}
-.side p.s{font-size:14px;margin-top:10px;color:var(--dim)}
-canvas#c{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
-.ctl{position:absolute;right:12px;top:12px;display:grid;gap:6px}.ctl button{width:46px;height:46px;border-radius:6px;border:1.5px solid #15212a;background:#fff;color:#15212a;font-size:24px;line-height:1;font-weight:600}.ctl{justify-items:end}.ctl button#fit{width:auto;padding:0 10px;font-size:14px;font-weight:700}
-#msg{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;text-align:center;padding:20px}
-#near h2{font-size:22px;margin-top:16px}#near .big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}#near .big b{display:block;font-size:30px;line-height:1.05;font-weight:800}#near .big span{font-size:14px;line-height:1.25;display:block}
-#near ul{list-style:none;margin:10px 0 0;padding:0}#near li{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:8px 0;font-size:15px;line-height:1.3;display:grid;grid-template-columns:78px minmax(0,1fr);gap:2px 10px}#near li b{font-size:18px}#near li .dim{font-size:14px}#near .x{float:right;border:0;background:none;text-decoration:underline;color:var(--blue);min-height:44px;margin-top:4px}
-@media(max-width:900px){.ex{grid-template:"find" auto "map" auto "side" auto/minmax(0,1fr)}.find{padding:12px 16px 14px}#hits{left:16px;right:16px}.map{height:min(66vh,600px)}.side{padding:0 16px 20px}canvas#c{touch-action:pan-y}}
-</style>
-<section class="ex" aria-label="Map of wells">
-<div class="find">
-<label class="t" for="q">Address, parcel number or town</label>
-<input id="q" type="search" autocomplete="off" placeholder="Try Ramona, or a parcel number" role="combobox" aria-expanded="false" aria-controls="hits">
-<ul id="hits" hidden></ul>
-<fieldset class="seg" id="mo"><legend>Color the map by</legend><label><input type="radio" name="mode" value="d" checked>Well depth</label><label><input type="radio" name="mode" value="w">Water level</label></fieldset>
-<fieldset class="seg r" id="ra"><legend>Look around within</legend><label><input type="radio" name="rad" value="0.5">½ mi</label><label><input type="radio" name="rad" value="1" checked>1 mi</label><label><input type="radio" name="rad" value="2">2 mi</label><label><input type="radio" name="rad" value="5">5 mi</label></fieldset>
-</div>
-<div class="map"><canvas id="c" tabindex="0" role="img" aria-label="Map of San Diego County. Each square is a square mile, colored by the typical well there. Use the search box to pick a place."></canvas><div id="msg">Loading 21,840 well reports…</div>
-<div class="ctl"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="fit">Whole county</button></div></div>
-<div class="side"><div id="near" aria-live="polite" hidden></div><ul id="key"></ul><p class="s" id="kn"></p></div>
-</section>
-
-<style>
-.list{padding:34px 0 10px}.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:14px 0 10px}.bar label{font-size:14px;font-weight:600;display:grid;gap:3px}.bar select{height:44px;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg);padding:0 8px;max-width:100%}
-table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;border-bottom:2px solid var(--ink);padding:0}th button{border:0;background:none;font-weight:700;padding:8px 8px 8px 0;text-align:left;min-height:44px;line-height:1.15}th button[data-d]::after{content:" ▲";font-size:11px}th button[data-d="-1"]::after{content:" ▼"}
-td{border-bottom:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:top;line-height:1.3}td.n,th.n{text-align:right}td.n{font-variant-numeric:tabular-nums;padding-right:18px}th.n button{text-align:right;padding-right:18px}
-.pg{display:flex;gap:10px;align-items:center;margin:14px 0}.pg button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);border-radius:6px;font-weight:600}.pg button:disabled{opacity:.35}
-@media(max-width:760px){table.w thead{display:none}table.w tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line);gap:2px 12px}table.w td{border:0;padding:0;text-align:left!important}table.w td:first-child,table.w td:nth-child(2){grid-column:1/-1}table.w td:first-child{font-weight:700}table.w td.n::before,table.w td[data-l]::before{content:attr(data-l) " ";color:var(--dim)}}
-</style>
-<section class="wrap list" id="list"><h2 id="lh">Every water well report in the county</h2>
-<p class="dim" style="margin-top:6px">To work with it yourself, <a href="wells.csv" download="san-diego-county-wells.csv">download the full list</a>. It opens in any spreadsheet program.</p>
-<div class="bar"><label>Community<select id="fc"><option value="">All</option></select></label><label>Show<select id="fd"><option value="d">Wells with a depth</option><option value="w">Wells with a water level</option><option value="p">Wells tied to a property</option><option value="">All reports</option></select></label><p id="ln" class="dim"></p></div>
-<table class="w"><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table>
-<div class="pg"><button id="pv">Previous</button><span id="pn"></span><button id="nx">Next</button></div></section>
-
-<style>.notes{padding:20px 0 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 36px}.notes h2{grid-column:1/-1}.notes h3{font-size:18px;margin-bottom:5px}.notes p{font-size:15px}</style>
-<section class="wrap notes"><h2>Before you rely on a number</h2>
-<div><h3>Most wells are placed by square mile</h3><p id="n1"></p></div>
-<div><h3>Water level is a one-time reading</h3><p>It is how far down the water stood when the driller measured it, usually the day the well was finished. Half of these readings are from before 2002. The state monitoring readings show later dates where there are any.</p></div>
-<div><h3>Not every well is here</h3><p>Older and unreported wells are missing, and a listed well may since have been destroyed or replaced. Monitoring and test wells are left out, and so are 30 reports whose map section is outside the county. A County permit with no depth found does not prove the well was drilled.</p></div>
-<div><h3>Where it comes from</h3><p><a href="https://water.ca.gov/Programs/Groundwater-Management/Wells/Well-Completion-Reports">State well completion reports</a> (Department of Water Resources, December 25, 2026), matched to SANDAG parcels and County well permits on December 28, 2026. Later water levels are from the state groundwater level database.</p></div>
-</section>
-<footer class="wrap" style="padding-bottom:30px"><a href="/">Mountain Has Eyes</a>, mountainhaseyes@gmail.com</footer>
-<script src="app.js"></script>
-</body></html>
+<title>Wells and energy projects in San Diego County | Mountain Has Eyes</title>
+<meta name="author" content="Mountain Has Eyes">
+<link rel="canonical" href="https://mountainhaseyes.com/maps/energy-projects/">
+<script>location.replace('../energy-projects/#depth')</script>
+<noscript><meta http-equiv="refresh" content="0;url=../energy-projects/#depth"></noscript>
+<style>:root{color-scheme:light dark}body{margin:0;padding:48px 24px;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}</style>
+</head><body><p>This map is now part of <a href="../energy-projects/#depth">Wells and energy projects in San Diego County</a>.</p></body></html>
