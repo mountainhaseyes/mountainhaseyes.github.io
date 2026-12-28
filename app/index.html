@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mountain Has Eyes: San Diego County</title>
+<meta name="author" content="Mountain Has Eyes">
+<meta name="description" content="Planning group meetings, energy projects and public records requests across San Diego County, from Mountain Has Eyes.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mtn Has Eyes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#151312" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#fff;--ink:#1a1a1a;--mut:#5c5954;--red:#8b1a1a;--band:#efece6;--hair:#dcd7cd;--on:#fff;
+--rev:#b36b00;--app:#8b1a1a;--con:#1f5f9e;--op:#2c6e49;--gone:#77736c;--land:#e6e1d6;--city:#d3cdc0;--road:#b3ab9b;--edge:#fff;
+--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--se:Georgia,"Times New Roman",serif;--tab:calc(54px + env(safe-area-inset-bottom))}
+@media(prefers-color-scheme:dark){:root{--bg:#151312;--ink:#f0ece5;--mut:#aaa49a;--red:#ec8b83;--band:#23201d;--hair:#38332e;--on:#1a1210;
+--rev:#e6a849;--app:#ec8b83;--con:#7fb4ea;--op:#76c398;--gone:#9b958b;--land:#2a2622;--city:#38332d;--road:#5b5348;--edge:#151312}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--ui);-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+a{color:var(--red)}:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+#view{max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) max(18px,env(safe-area-inset-right)) calc(var(--tab) + 28px) max(18px,env(safe-area-inset-left));min-height:100%}
+#view:focus{outline:0}
+h1{font:700 30px/1.12 var(--se);margin:2px 0 6px;text-wrap:balance}h2{font:700 21px/1.2 var(--se);margin:30px 0 4px}h3{font:700 17px/1.3 var(--ui);margin:0 0 4px}
+p{margin:0 0 12px}.mut{color:var(--mut);font-size:14px}.brand{font:700 12px/1 var(--ui);letter-spacing:.06em;color:var(--red);margin:4px 0 8px}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--hair);display:flex;justify-content:center;z-index:20}
+nav#tabs a{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none}
+nav#tabs a[aria-current]{color:var(--red)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rows{border-top:1px solid var(--hair);margin:8px 0 0}
+.row{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 0;border-bottom:1px solid var(--hair);color:var(--ink);text-decoration:none;min-height:48px}
+.row>span.g{flex:1;min-width:0;overflow-wrap:anywhere}.row b{display:block;font-weight:600;line-height:1.3}.row small{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:2px}
+.date{flex:0 0 46px;text-align:center;line-height:1.1}.date i{display:block;font:600 12px/1.2 var(--ui);color:var(--red)}.date em{display:block;font:700 25px/1.1 var(--se)}.date u{display:block;text-decoration:none;font-size:12px;color:var(--mut)}
+.num{flex:0 0 auto;font-size:14px;color:var(--mut);padding-top:1px;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--c,var(--mut))}.st:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.st.ring:before{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.star{flex:0 0 44px;height:44px;margin:-8px -10px -8px 0;display:grid;place-items:center;color:var(--mut)}.star svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}.star[aria-pressed=true]{color:var(--red)}.star[aria-pressed=true] svg{fill:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--red);color:var(--on)}
+.btn.q{background:var(--band);color:var(--ink)}.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.note{background:var(--band);border-radius:10px;padding:14px 16px;margin:16px 0}.note p:last-child{margin:0}.note .acts{margin-bottom:0}
+input[type=search],select{width:100%;min-height:46px;border:1px solid var(--hair);background:var(--bg);border-radius:8px;padding:9px 12px;font-size:16px;-webkit-appearance:none;appearance:none}
+select{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center/12px;padding-right:30px;text-overflow:ellipsis}
+.filt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}.filt input{grid-column:1/-1}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 0 -4px;font-weight:600;color:var(--red);text-decoration:none}.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+dl{margin:8px 0 12px;font-size:15px}dt{color:var(--mut);font-size:13px;margin-top:9px}dd{margin:0;overflow-wrap:anywhere}
+.proj{padding:16px 0;border-bottom:1px solid var(--hair)}.proj summary,details.x summary{list-style:none;cursor:pointer;min-height:44px}.proj summary::-webkit-details-marker,details.x summary::-webkit-details-marker{display:none}
+.proj summary:after,details.x summary:after{content:"Show details";display:block;font-size:14px;font-weight:600;color:var(--red);margin-top:6px}.proj[open] summary:after,details.x[open] summary:after{content:"Hide details"}
+details.x summary:after{content:"Read the request as filed";margin:0;padding:10px 0}details.x[open] summary:after{content:"Hide the request text"}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px}.rq{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;background:var(--band);border-radius:8px;padding:14px}
+.links a{display:block;padding:9px 0;overflow-wrap:anywhere}
+.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;gap:2px;margin:12px 0 4px}.bar i{display:block;min-width:4px}
+.off{font-size:14px;background:var(--band);border-radius:8px;padding:9px 12px;margin:0 0 12px}.load{padding:40px 0;color:var(--mut)}
+.seg{display:flex;background:var(--band);border-radius:9px;padding:3px}.seg button{flex:1;text-align:center;min-height:38px;padding:0 16px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mut)}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--hair);border-radius:99px;min-height:40px;padding:0 13px;background:var(--bg);white-space:nowrap}.chip[aria-pressed=false]{opacity:.55}.chip[aria-pressed=true]{border-color:var(--mut)}
+#mapbox{position:relative;margin:0 -18px;height:min(calc(100dvh - var(--tab) - env(safe-area-inset-top) - 215px),104vw);min-height:300px;background:var(--bg);overflow:hidden;border-top:1px solid var(--hair)}
+#mapbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:8px}#zoom button{width:44px;height:44px;border-radius:10px;background:var(--bg);border:1px solid var(--hair);display:grid;place-items:center;font-size:22px}
+#sheet{position:fixed;inset:auto 0 0;z-index:40;max-width:680px;margin:0 auto;max-height:76dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:16px 16px 0 0;border:1px solid var(--hair);border-bottom:0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(102%);visibility:hidden;transition:transform .24s ease-out,visibility .24s}
+#sheet.on{transform:none;visibility:visible}#dim{position:fixed;inset:0;background:#0007;z-index:30;opacity:0;pointer-events:none;transition:opacity .24s}#dim.on{opacity:1;pointer-events:auto}
+#sheet .cl{float:right;min-width:60px;min-height:44px;text-align:right;margin:-10px 0 0 10px;font-weight:600;color:var(--red)}
+#toast{position:fixed;left:18px;right:18px;bottom:calc(var(--tab) + 14px);max-width:440px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 16px;font-size:15px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="view" tabindex="-1"><p class="load">Loading…</p></main>
+<nav id="tabs" aria-label="Main">
+<a href="#/home"><svg viewBox="0 0 24 24"><path d="M2 14 8 6l3.5 4L15 5l7 9M2 14c5 6 15 6 20 0"/><circle cx="12" cy="14" r="2.3"/></svg>Today</a>
+<a href="#/groups"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.6-6.2 6-6.2s6 2.200 6 6.200M15.500 5.200a3.200 3.200 0 0 1 0 5.700M17.500 14.300c2.200.7 3.500 2.700 3.500 5.700"/></svg>Groups</a>
+<a href="#/map"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Map</a>
+<a href="#/records"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Records</a>
+<a href="#/news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.500 9h6M7.500 12.500h6M7.500 16h3.500"/></svg>News</a>
+</nav>
+<div id="dim"></div><div id="sheet" role="dialog" aria-modal="true" aria-label="Project details"></div><div id="toast" role="status"></div>
+<!--SNAP--><script src="geo.js"></script>
+<script>
+'use strict';
+const SITE='https://mountainhaseyes.com/',MAIL='mountainhaseyes@gmail.com',SNAP=window.__SNAP||null;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],view=$('#view');
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txt=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
+/* storage: stays on this phone */
+const mem={};const store={get(k,d){try{const v=localStorage.getItem('mhe.'+k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},set(k,v){mem[k]=v;try{localStorage.setItem('mhe.'+k,JSON.stringify(v))}catch(e){}}};
+/* links: only web and mail addresses, resolved against the live site */
+function href(h,base){try{const u=new URL(h,SITE+(base||''));return /^(https?|mailto):$/.test(u.protocol)?u.href:''}catch(e){return''}}
+const ext=(h,t,c)=>h?`<a ${c?`class="${c}" `:''}href="${esc(h)}"${h.startsWith('mailto:')?'':' target="_blank" rel="noopener"'}>${t}</a>`:t;
+/* data */
+let staleSince=null;const memo={};
+function get(p){return memo[p]||(memo[p]=load(p).catch(e=>{delete memo[p];throw e}))}
+async function load(p){if(SNAP){if(p in SNAP)return SNAP[p];throw Error('Not in preview')}
+ const r=await fetch('../'+p,{cache:'no-cache'});if(!r.ok)throw Error('The site answered '+r.status);const c=r.headers.get('x-mhe-saved');if(c&&(!staleSince||+c<staleSince))staleSince=+c;return r.text()}
+const doc=async p=>new DOMParser().parseFromString(await get(p),'text/html');
+const once=f=>{let v;return()=>v||(v=f().catch(e=>{v=null;throw e}))};
+const DAY=864e5,MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+function pdate(s){const m=/([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4})/.exec(s||'');if(!m)return null;const i=MO.indexOf(m[1]);return i<0?null:new Date(+m[3],i,+m[2])}
+const fdate=d=>WD[d.getDay()]+', '+MO[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'');
+function away(d){const n=Math.round((d-today())/DAY);return n===0?'Today':n===1?'Tomorrow':n<14?'In '+n+' days':'In '+Math.round(n/7)+' weeks'}
+/* "1st and 3rd Tuesday of the month" to dates, used when the site's listed dates have passed */
+function fromRule(s,n){if(/quarter|called/i.test(s))return[];const w=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].findIndex(x=>s.toLowerCase().includes(x)),k=[...s.matchAll(/([1-5])(st|nd|rd|th)/g)].map(m=>+m[1]);
+ if(w<0||!k.length)return[];const o=[],t=today();for(let i=0;o.length<n&&i<8;i++)for(const q of k){const f=new Date(t.getFullYear(),t.getMonth()+i,1),d=new Date(f.getFullYear(),f.getMonth(),1+(w-f.getDay()+7)%7+(q-1)*7);if(d>=t&&d.getMonth()===f.getMonth()&&o.length<n)o.push(d)}return o}
+const groups=once(async()=>{const d=await doc('groups/index.html');return $$('#t tbody tr',d).map(r=>{const a=$('a',r),rule=txt(r.cells[1]);let next=pdate(txt(r.cells[2]));if(!next||next<today())next=fromRule(rule,1)[0]||null;
+ return{slug:a.getAttribute('href').replace('.html',''),name:txt(a),rule,next,items:parseInt(txt(r.cells[3]))||0}})});
+const short=n=>n.replace(/ Community (Planning|Sponsor) Group$/,'');
+async function group(slug){const d=await doc('groups/'+slug+'.html'),g={name:txt($('h1',d)),dates:[],rule:'',county:'',projects:[],links:[],mail:'',other:[]};
+ for(const h of $$('main h2',d)){const sec=[];for(let e=h.nextElementSibling;e&&e.tagName!=='H2';e=e.nextElementSibling)sec.push(e);const t=txt(h);
+  if(t==='Meetings')for(const e of sec){const x=txt(e);if(x.startsWith('Usual schedule:'))g.rule=x.slice(15).trim();else if(x.startsWith('Next dates'))g.dates=x.split('·').map(pdate).filter(Boolean);else{const a=$('a',e);if(a&&/County's page/.test(x))g.county=href(a.getAttribute('href'));else if(x)g.other.push(['Meetings',e])}}
+  else if(t.startsWith('Projects'))for(const e of sec){if(!e.matches('.card'))continue;const dts=$$('dt',e);g.projects.push({name:txt($('h3',e)),tags:$$('.tag',e).map(txt),facts:dts.map(q=>[txt(q),txt(q.nextElementSibling)]),docs:$$('a',e).map(a=>[txt(a),href(a.getAttribute('href'))]),notes:$$('p:not(.tags)',e).filter(p=>!/^County documents/.test(txt(p))).map(txt)})}
+  else if(t==='County pages')g.links=sec.flatMap(e=>$$('li',e)).map(l=>{const a=$('a',l);return[txt(a),href(a.getAttribute('href')),txt(l).slice(txt(a).length).replace(/^: /,'')]});
+  else if(t.startsWith('Add or correct')){const a=sec.map(e=>$('a[href^=mailto]',e)).find(Boolean);if(a)g.mail=href(a.getAttribute('href'))}
+  else sec.forEach(e=>g.other.push([t,e]))}
+ g.dates=g.dates.filter(x=>x>=today());if(!g.dates.length)g.dates=fromRule(g.rule,3);return g}
+/* pull a JSON literal such as K=[...] out of the records page script */
+function lit(s,name){const m=new RegExp('[ ,;]'+name+'=([\\[{])').exec(s);if(!m)return null;let i=m.index+m[0].length-1,n=0,q=false;const a=i;for(;i<s.length;i++){const c=s[i];if(q){if(c==='\\')i++;else if(c==='"')q=false}else if(c==='"')q=true;else if(c==='['||c==='{')n++;else if((c===']'||c==='}')&&!--n)try{return JSON.parse(s.slice(a,i+1))}catch(e){return null}}return null}
+const records=once(async()=>{const raw=await get('records/index.html'),d=new DOMParser().parseFromString(raw,'text/html');
+ const P=lit(raw,'P')||{},J=lit(raw,'J')||{},N=lit(raw,'N')||{},K=lit(raw,'K')||[],W=lit(raw,'W')||{},U=(lit(raw,'U')||[]).map(u=>[new RegExp(u[0],'i'),u[1]]);
+ const list=$$('#t tbody tr[data-s]',d).map(r=>{const a=$('a',r),id=(/(\d+)\.html/.exec(a.getAttribute('href'))||[])[1],t=txt(a),u=U.find(x=>x[0].test(t));
+  return{id,t,d:txt($('td span',r)),ag:txt($('td i',r)),no:txt($('.n',r)),s:r.dataset.s,sl:txt($('.s',r)),k:$('.d',r).dataset.k||'',date:txt($('.d',r)),f:parseInt(txt($('.f',r)))||0,p:P[id]||'',j:J[id]===undefined?'':String(J[id]),why:W[+id]||(u?u[1]:'')}});
+ return{list,N,K,upd:(/Updated ([^.]+\d{4})/.exec(txt(d.body))||[])[1]||'',st:$$('#st option',d).filter(o=>o.value).map(o=>[o.value,o.textContent.replace(/ \(\d+\)$/,'')])}});
+const projects=once(async()=>{const s=await get('maps/san-diego-county/projects.js');return JSON.parse(s.slice(s.indexOf('=')+1).trim().replace(/;$/,''))});
+const news=once(async()=>{const d=await doc('index.html'),o=[];for(const h of $$('h2',d)){const u=h.nextElementSibling;if(!u||u.tagName!=='UL')continue;const it=$$('li',u).map(l=>{const a=$('a',l);return a?{t:txt(a),h:href(a.getAttribute('href')),d:txt($('.d',l))}:null}).filter(Boolean);if(it.length)o.push({t:txt(h),it})}return o});
+const hearings=once(async()=>{const d=await doc('bess/index.html'),o=[];for(const r of $$('table tr',d)){const c=[...r.cells].map(txt);if(c.length===3&&c[2]==='Scheduled'){const w=pdate(c[0]);if(w)o.push({d:w,t:c[1],tm:(c[0].split(/\d{4},\s*/)[1]||'')})}}return o});
+/* changes since the last visit, worked out on this phone */
+function track(R,G){const now={r:Object.fromEntries(R.list.map(x=>[x.id,[x.sl,x.f]])),g:Object.fromEntries(G.map(x=>[x.slug,x.items]))},was=store.get('base'),log=store.get('log',[]).filter(c=>Date.now()-c.at<21*DAY);
+ if(was){const add=(h,t,s)=>log.unshift({h,t,s,at:Date.now()});let nw=0;for(const x of R.list){const b=was.r[x.id];if(!b){nw++;if(nw<=8)add('#/records/'+x.id,x.t,'New request');continue}if(b[0]!==x.sl)add('#/records/'+x.id,x.t,b[0]+' is now '+x.sl);if(x.f>b[1])add('#/records/'+x.id,x.t,plural(x.f-b[1],'new file')+' posted')}
+  for(const x of G){const b=was.g[x.slug];if(b!==undefined&&x.items>b)add('#/groups/'+x.slug,short(x.name),plural(x.items-b,'project')+' added')}}
+ store.set('base',now);store.set('log',log.slice(0,40));return log}
+const fol=k=>store.get('fol.'+k,[]);function toggle(k,id){const f=fol(k),i=f.indexOf(id);i<0?f.push(id):f.splice(i,1);store.set('fol.'+k,f);return i<0}
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>';
+const star=(k,id,n)=>`<button class="star" data-fol="${k}|${esc(id)}" aria-pressed="${fol(k).includes(id)}" aria-label="Follow ${esc(n)}">${STAR}</button>`;
+const RC={filed:'gone',ack:'con',extended:'rev',partial:'op',produced:'op',closed:'mut',denied:'app'};
+const rst=x=>`<span class="st" style="--c:var(--${RC[x.s]||'mut'})">${esc(x.sl)}</span>`;
+const PS={rev:['Under review','rev'],app:['Approved, not built','app'],con:['Being built','con'],op:['Operating','op'],stop:['Stopped','gone'],closed:['Closed plant','gone']};
+const pst=s=>{const x=PS[s]||[s,'mut'];return`<span class="st${s==='stop'||s==='closed'?' ring':''}" style="--c:var(--${x[1]})">${esc(x[0])}</span>`};
+const back=(h,t)=>`<a class="back" href="${h}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>${t}</a>`;
+const dblock=d=>`<span class="date"><i>${MO[d.getMonth()]}</i><em>${d.getDate()}</em><u>${WD[d.getDay()]}</u></span>`;
+const offline=()=>staleSince?`<p class="off">You're offline. Showing the copy saved ${esc(fdate(new Date(staleSince)))}.</p>`:'';
+const recRow=x=>`<a class="row" href="#/records/${x.id}"><span class="g"><b>${esc(x.t)}</b><small>${esc(x.ag)}</small>${rst(x)}</span><span class="num">${x.f?plural(x.f,'file'):esc(x.date.replace(/, \d{4}$/,''))}</span></a>`;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
+/* screens */
+const standalone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+async function home(){const[G,R,N,H]=await Promise.all([groups(),records(),news(),hearings().catch(()=>[])]);track.log=track.log||track(R,G);
+ const f=fol('g'),mine=G.filter(g=>f.includes(g.slug)),t0=today();let ev=H.filter(h=>h.d>=t0).map(h=>({d:h.d,t:h.t.split(',')[0]+': battery ordinance',s:[h.tm,h.t.split(',').slice(1).join(',').trim()].filter(Boolean).join(', '),h:SITE+'bess/'}));
+ if(mine.length){const full=await Promise.all(mine.map(g=>group(g.slug).then(x=>x.dates.slice(0,2).map(d=>({d,g}))).catch(()=>g.next?[{d:g.next,g}]:[])));ev.push(...full.flat().map(x=>({d:x.d,t:short(x.g.name)+' group meeting',s:x.g.rule,h:'#/groups/'+x.g.slug})))}
+ else ev.push(...G.filter(g=>g.next).sort((a,b)=>a.next-b.next).slice(0,5).map(g=>({d:g.next,t:short(g.name)+' group meeting',s:g.rule,h:'#/groups/'+g.slug})));
+ ev.sort((a,b)=>a.d-b.d);const cnt=R.st.map(([k,l])=>[k,l,R.list.filter(x=>x.s===k).length]).filter(x=>x[2]),fr=R.list.filter(x=>fol('r').includes(x.id)),rel=(N.find(s=>s.t==='Releases')||{it:[]}).it[0],ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ return`<p class="brand">MOUNTAIN HAS EYES</p><h1>San Diego County</h1><p class="mut">Meetings, projects and records requests. Records checked ${esc(R.upd)}.</p>${offline()}
+ ${ios&&!standalone()&&!SNAP&&!store.get('noinst')?`<div class="note"><h3>Put this on your Home Screen</h3><p>Tap Share in Safari, then Add to Home Screen. It opens full screen and works without a signal.</p><div class="acts"><button class="btn q" data-do="noinst">Got it</button></div></div>`:''}
+ ${mine.length?'':`<div class="note"><h3>Pick your community</h3><p>Follow your planning group and its meetings show up here first.</p><div class="acts"><a class="btn" href="#/groups">Choose a group</a></div></div>`}
+ <h2>Coming up</h2>${ev.length?`<div class="rows">${ev.slice(0,8).map(e=>`<a class="row" href="${esc(e.h)}"${e.h[0]==='#'?'':' target="_blank" rel="noopener"'}>${dblock(e.d)}<span class="g"><b>${esc(e.t)}</b><small>${esc(away(e.d))}${e.s?'. '+esc(e.s):''}</small></span></a>`).join('')}</div><p class="mut" style="margin-top:8px">Group dates follow the usual schedule and can move. Check the County agenda before you go.</p>`:'<p class="mut">No dates listed right now.</p>'}
+ ${track.log.length?`<h2>Changed since you last looked</h2><div class="rows">${track.log.slice(0,8).map(c=>`<a class="row" href="${esc(c.h)}"><span class="g"><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span><span class="num">${esc(MO[new Date(c.at).getMonth()]+' '+new Date(c.at).getDate())}</span></a>`).join('')}</div>`:''}
+ ${fr.length?`<h2>Requests you follow</h2><div class="rows">${fr.map(recRow).join('')}</div>`:''}
+ <h2>Where the ${R.list.length} requests stand</h2><div class="bar" aria-hidden="true">${cnt.map(([k,,n])=>`<i style="flex:${n};background:var(--${RC[k]||'mut'})"></i>`).join('')}</div>
+ <div class="rows" style="border:0;margin:0">${cnt.map(([k,l,n])=>`<a class="row" style="min-height:44px;padding:9px 0" href="#/records?s=${k}"><span class="g"><span class="st" style="--c:var(--${RC[k]||'mut'})">${esc(l)}</span></span><span class="num">${n}</span></a>`).join('')}</div>
+ ${rel?`<h2>Latest release</h2><div class="rows"><a class="row" href="${esc(rel.h)}" target="_blank" rel="noopener"><span class="g"><b>${esc(rel.t)}</b><small>${esc(rel.d)}</small></span></a></div>`:''}`}
+let gq='';
+async function groupsV(){const G=await groups();const f=fol('g'),s=[...G].sort((a,b)=>f.includes(b.slug)-f.includes(a.slug));
+ setTimeout(()=>{const q=$('#gq');if(!q)return;const go=()=>{gq=q.value;const v=gq.toLowerCase().trim();let n=0;$$('[data-n]').forEach(r=>{const ok=r.dataset.n.includes(v);r.hidden=!ok;r.style.display=ok?'':'none';n+=ok});$('#gn').hidden=n>0};q.oninput=go;go()});
+ return`<h1>Planning groups</h1><p class="mut">All ${G.length} County community planning and sponsor groups. Tap the star to follow one.</p>${offline()}<input id="gq" type="search" placeholder="Ramona, Alpine, Boulevard" aria-label="Find your group" value="${esc(gq)}" autocomplete="off"><div class="rows" style="margin-top:14px">${s.map(g=>`<div class="row" data-n="${esc(g.name.toLowerCase())}">${g.next?dblock(g.next):'<span class="date"><u>As called</u></span>'}<a class="g" style="flex:1;color:inherit;text-decoration:none" href="#/groups/${g.slug}"><b>${esc(short(g.name))}</b><small>${esc(g.rule)}${g.items?'. '+plural(g.items,'project'):''}</small></a>${star('g',g.slug,short(g.name))}</div>`).join('')}</div><p id="gn" class="mut" hidden>No group matches. Try the community name.</p>`}
+function clean(e,base){let o='';for(const n of e.childNodes)if(n.nodeType===3)o+=esc(n.data);else if(n.nodeType===1){if(n.matches('script,style'))continue;const t=n.tagName.toLowerCase(),i=clean(n,base);o+=t==='a'?ext(href(n.getAttribute('href')||'',base),i):/^(p|b|i|ul|li|table|tbody|thead|tr|td|th|dl|dt|dd|h3|br|div)$/.test(t)?`<${t}>${i}${t==='br'?'':`</${t}>`}`:i}return o}
+async function groupV(slug){if(!/^[a-z-]+$/.test(slug))throw Error('No such group');const g=await group(slug),cal=(window.CAL||[]).includes(slug);let lt='';
+ return`${back('#/groups','Groups')}<div style="display:flex;gap:10px"><h1 style="flex:1">${esc(short(g.name))}</h1><div style="padding-top:8px">${star('g',slug,short(g.name))}</div></div><p class="mut">${esc((/(Community (?:Planning|Sponsor) Group)$/.exec(g.name)||[''])[0])}</p>${offline()}
+ <h2>Meetings</h2><p>${esc(g.rule||'See the County agenda.')}</p>${g.dates.length?`<div class="rows">${g.dates.map(d=>`<div class="row">${dblock(d)}<span class="g"><b>${esc(fdate(d))}</b><small>${esc(away(d))}</small></span></div>`).join('')}</div>`:''}
+ <div class="acts">${cal?`<a class="btn" data-do="cal" href="webcal://mountainhaseyes.com/app/cal/${slug}.ics">Add to Calendar</a>`:''}${g.county?ext(g.county,'County agenda','btn q'):''}</div><p class="mut">Holidays and special meetings move these dates. The County's posted agenda is the official notice.</p>
+ ${g.other.map(([t,e])=>{const h=t!==lt&&t!=='Meetings'?`<h2>${esc(t)}</h2>`:'';lt=t;const c=clean(e);return h+(e.tagName==='UL'?`<ul>${c}</ul>`:`<div>${c}</div>`)}).join('')}
+ <h2>Projects in this area</h2>${g.projects.length?g.projects.map(p=>`<details class="proj"><summary><h3>${esc(p.name)}</h3><span class="tags mut">${p.tags.map(esc).join(' · ')}</span></summary><dl>${p.facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${p.notes.map(n=>`<p>${esc(n)}</p>`).join('')}${p.docs.length?`<dt class="mut">County documents</dt><div class="links">${p.docs.map(([t,h])=>ext(h,esc(t))).join('')}</div>`:''}</details>`).join(''):'<p class="mut">No project is listed for this area yet.</p>'}
+ ${g.mail?`<div class="note"><h3>Missing or wrong?</h3><p>Send a project, date or stage with a County link. It is checked before anything changes.</p><div class="acts"><a class="btn q" href="${esc(g.mail)}">Send a correction</a></div></div>`:''}
+ <h2>County pages</h2><div class="rows">${g.links.map(([t,h,n])=>`<a class="row" href="${esc(h)}" target="_blank" rel="noopener"><span class="g"><b>${esc(t)}</b>${n?`<small>${esc(n)}</small>`:''}</span></a>`).join('')}</div>`}
+const rf={q:'',s:'',c:'',n:40};
+async function recordsV(qs){const R=await records();if(qs){rf.s=qs.get('s')||'';rf.q='';rf.c='';rf.n=40;history.replaceState(null,'','#/records')}
+ const cnt=f=>R.list.filter(f).length,op=(v,t,n,s)=>n?`<option value="${esc(v)}"${v===s?' selected':''}>${esc(t)} (${n})</option>`:'';
+ setTimeout(()=>{const l=$('#rl');if(!l)return;const go=()=>{const v=rf.q.toLowerCase().split(/\s+/).filter(Boolean),m=R.list.filter(x=>(!rf.s||x.s===rf.s)&&(!rf.c||(rf.c==='f'?fol('r').includes(x.id):rf.c==='w'?x.f:rf.c[0]==='p'?x.p===rf.c.slice(2):x.j===rf.c.slice(2)))&&v.every(w=>(x.t+' '+x.d+' '+x.ag+' '+x.no).toLowerCase().includes(w))).sort((a,b)=>b.k.localeCompare(a.k)||b.id-a.id);
+  l.innerHTML=`<p class="mut" style="margin:10px 0 0" role="status">${plural(m.length,'request')}</p>`+(m.length?`<div class="rows">${m.slice(0,rf.n).map(recRow).join('')}</div>${m.length>rf.n?`<div class="acts"><button class="btn q" id="mr">Show more</button></div>`:''}`:'<p>Nothing matches. Clear the search or pick another status.</p>');const b=$('#mr');if(b)b.onclick=()=>{rf.n+=60;go()}};
+  $('#rq').oninput=e=>{rf.q=e.target.value;rf.n=40;go()};$('#rs').onchange=e=>{rf.s=e.target.value;rf.n=40;go()};$('#rc').onchange=e=>{rf.c=e.target.value;rf.n=40;go()};go();if(restore)scrollTo(0,restore)});
+ return`<h1>Records requests</h1><p class="mut">Every request filed, and what the agency has done with it. Checked ${esc(R.upd)}.</p>${offline()}<div class="filt"><input id="rq" type="search" placeholder="Project, agency or number" aria-label="Search requests" value="${esc(rf.q)}" autocomplete="off"><select id="rs" aria-label="Status"><option value="">Any status</option>${R.st.map(([k,l])=>op(k,l,cnt(x=>x.s===k),rf.s)).join('')}</select>
+ <select id="rc" aria-label="Subject"><option value="">Any subject</option>${op('f','Following',fol('r').length,rf.c)}${op('w','With files',cnt(x=>x.f),rf.c)}<optgroup label="Project">${R.K.map((k,i)=>[k,i]).sort((a,b)=>a[0][1]-b[0][1]).map(([k,i])=>op('j:'+i,k[0],cnt(x=>x.j===String(i)),rf.c)).join('')}</optgroup><optgroup label="Official">${Object.entries(R.N).map(([k,v])=>op('p:'+k,v[0],cnt(x=>x.p===k),rf.c)).join('')}</optgroup></select></div><div id="rl"></div>`}
+async function recordV(id){const R=await records(),x=R.list.find(r=>r.id===id);if(!x)throw Error('No such request');let d=null;try{d=await doc('records/r/'+id+'.html')}catch(e){}
+ const fl=d?$$('ul.list li',d):[],rq=d&&$('.rq',d),sub=d?$$('p.sub',d).map(txt).filter(t=>!/^See /.test(t)):[],url=SITE+'records/r/'+id+'.html',dd=d?$$('dl dt',d).map(t=>[txt(t),txt(t.nextElementSibling)]):[['Agency',x.ag],['Agency number',x.no],['Filed',x.date]];
+ return`${back('#/records','Records')}<div style="display:flex;gap:10px"><h1 style="flex:1;font-size:26px">${esc(x.t)}</h1><div style="padding-top:4px">${star('r',id,x.t)}</div></div>${rst(x)}${offline()}<p style="margin-top:12px">${esc(x.d)}</p>
+ <dl>${dd.filter(q=>q[0]!=='Status').map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}${x.why?`<dt>Why it was asked</dt><dd>${esc(x.why)}</dd>`:''}</dl><div class="acts"><button class="btn" data-share="${esc(url)}" data-t="${esc(x.t)}">Share</button>${ext(url,'Open on the site','btn q')}</div>
+ <h2>Released files</h2>${d?(fl.length?`<div class="rows">${fl.map(l=>{const a=$$('a',l),n=txt($('.d',l));return a.length===1?`<a class="row" href="${esc(href(a[0].getAttribute('href'),'records/r/'))}" target="_blank" rel="noopener"><span class="g"><b>${esc(txt(a[0]))}</b></span><span class="num">${esc(n)}</span></a>`:`<div class="row"><span class="g">${clean(l,'records/r/')}</span></div>`}).join('')}</div>`:'<p class="mut">None yet.</p>'):'<p class="mut">This page has not been saved for offline use. Open it once with a signal.</p>'}
+ ${rq?`<h2>The request</h2><details class="x"><summary></summary><div class="rq">${esc(rq.textContent.trim())}</div></details>`:sub.map(t=>`<p class="mut" style="margin-top:18px">${esc(t)}</p>`).join('')}`}
+async function newsV(){const N=await news();return`<h1>News and documents</h1>${offline()}${N.filter(s=>s.t!=='Records').map(s=>`<h2>${esc(s.t)}</h2><div class="rows">${s.it.map(i=>`<a class="row" href="${esc(i.h)}" target="_blank" rel="noopener"><span class="g"><b>${esc(i.t)}</b>${i.d?`<small>${esc(i.d)}</small>`:''}</span></a>`).join('')}</div>`).join('')}
+ <h2>About</h2><p>Mountain Has Eyes is an ethics advisory working for efficient government and real accountability to the communities it serves. It does not name its members.</p><div class="acts"><a class="btn" href="mailto:${MAIL}?subject=Tip">Send a tip</a>${ext(SITE,'Open the website','btn q')}</div>
+ <p class="mut">Facts come from public records and County agendas and can go out of date. Confirm with the County before you rely on a date. The groups and requests you follow are kept on this phone and are not sent to anyone.</p>`}
+/* map */
+const KX=Math.cos(33*Math.PI/180),XY=(lo,la)=>[(lo+117.62)*1e5*KX,-(la-32.52)*1e5];
+const dec=s=>s.split(';').map(r=>{let x=0,y=0;return r.split(' ').map((c,i)=>{const p=c.split(',');x=i?x+ +p[0]:+p[0];y=i?y+ +p[1]:+p[1];return[x*KX,-y]})});
+const CA={Boulevard:'boulevard',Jacumba:'jacumba','Valley Center':'valley-center',Lakeside:'lakeside','Borrego Springs':'borrego',Ramona:'ramona',Alpine:'alpine',Fallbrook:'fallbrook','Pala - Pauma':'pala-pauma','San Dieguito':'san-dieguito',Sweetwater:'sweetwater','Lake Morena / Campo':'campo','Palomar Mountain':'palomar','Crest - Dehesa':'crest',Bonsall:'bonsall','Spring Valley':'spring-valley',Julian:'julian',Rainbow:'rainbow',Descanso:'descanso','Twin Oaks':'twin-oaks'};
+const ms={on:{rev:1,app:1,con:1,op:0,stop:0},list:0,v:null};let geo=null;
+const shown=P=>P.filter(p=>ms.on[p.s==='closed'?'stop':p.s]&&(!p.mi||ms.on.op>1));
+async function mapV(){const P=await projects();if(!geo&&window.GEO){geo={};for(const k in GEO)geo[k]=k==='lab'?GEO[k].map(l=>[l[0],...XY(l[1],l[2])]):GEO[k].map(dec)}
+ const n=k=>P.filter(p=>!p.mi&&(p.s===k||(k==='stop'&&p.s==='closed'))).length;setTimeout(()=>mapInit(P));
+ return`<div style="display:flex;align-items:center;gap:12px"><h1 style="flex:1;font-size:26px;margin:0">Energy projects</h1><div class="seg"><button data-ml="0" aria-pressed="${!ms.list}">Map</button><button data-ml="1" aria-pressed="${!!ms.list}">List</button></div></div>${offline()}
+ <div class="chips">${[['rev','Under review'],['app','Approved, not built'],['con','Being built'],['op','Operating'],['stop','Stopped or closed']].map(([k,l])=>`<button class="chip" data-mf="${k}" aria-pressed="${!!ms.on[k]}"><span class="st${k==='stop'?' ring':''}" style="--c:var(--${PS[k][1]})">${l} ${n(k)}</span></button>`).join('')}</div>
+ <div id="mapbox"${ms.list?' hidden':''}><canvas role="img" aria-label="Map of energy projects in San Diego County. Switch to List for the same projects as text."></canvas><div id="zoom"><button data-z="1.7" aria-label="Zoom in">+</button><button data-z=".59" aria-label="Zoom out">−</button></div></div><div id="ml"${ms.list?'':' hidden'}></div><p class="mut" style="margin-top:10px">Small plants are not shown. ${ext(SITE+'maps/san-diego-county/','Open the full map')} for those, substations and sites predicted from public records. A prediction is not evidence of any owner's plans.</p>`}
+function mapInit(P){const box=$('#mapbox');if(!box)return;const cv=$('canvas',box),g=cv.getContext('2d');let w=0,h=0,pts=[];
+ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+ const lim=()=>{const v=ms.v;v.k=Math.max(.0025,Math.min(.25,v.k));v.x=Math.max(XY(-117.62,0)[0],Math.min(XY(-116.05,0)[0],v.x));v.y=Math.max(XY(0,33.53)[1],Math.min(XY(0,32.52)[1],v.y))};
+ function size(){const r=box.getBoundingClientRect();if(!r.width)return;w=r.width;h=r.height;const d=Math.min(3,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);if(!ms.v){const a=XY(-117.6,33.51),b=XY(-116.08,32.53);ms.v={x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,k:Math.min((w-16)/(b[0]-a[0]),(h-16)/(b[1]-a[1]))}}draw()}
+ const S=(x,y)=>[(x-ms.v.x)*ms.v.k+w/2,(y-ms.v.y)*ms.v.k+h/2];
+ function path(rs,close){g.beginPath();for(const o of rs)for(const r of o){r.forEach((p,i)=>{const q=S(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});if(close)g.closePath()}}
+ function draw(){if(!w)return;g.clearRect(0,0,w,h);if(geo){path(geo.cpa,1);g.fillStyle=css('--land');g.fill('evenodd');g.strokeStyle=css('--edge');g.lineWidth=1.2;g.stroke();path(geo.muni,1);g.fillStyle=css('--city');g.fill('evenodd');path(geo.fwy);g.strokeStyle=css('--road');g.lineWidth=1.4;g.stroke()}
+  pts=shown(P).map(p=>{const q=S(...XY(p.lo,p.la));return{p,x:q[0],y:q[1],r:p.s==='op'||p.s==='stop'||p.s==='closed'?5.5:8}}).sort((a,b)=>a.r-b.r);
+  /* spread markers that share a spot */
+  for(let n=0;n<14;n++)for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];let dx=b.x-a.x,dy=b.y-a.y,m=Math.hypot(dx,dy);const t=(a.r+b.r)*.92;if(m<t){if(m<.01){dx=Math.cos(j);dy=Math.sin(j);m=1}const s=(t-m)/2/m;a.x-=dx*s;a.y-=dy*s;b.x+=dx*s;b.y+=dy*s}}
+  for(const t of pts){const c=css('--'+(PS[t.p.s]||[0,'mut'])[1]);g.beginPath();g.arc(t.x,t.y,t.r,0,7);if(t.p.s==='stop'||t.p.s==='closed'){g.fillStyle=css('--bg');g.fill();g.lineWidth=2.2;g.strokeStyle=c;g.stroke()}else{g.fillStyle=c;g.fill();g.lineWidth=1.5;g.strokeStyle=css('--bg');g.stroke()}}
+  const used=pts.map(t=>[t.x-t.r,t.y-t.r,t.x+t.r,t.y+t.r]);const lab=(s,x,y,f,c)=>{g.font=f;const l=g.measureText(s).width/2+3,b=[x-l,y-8,x+l,y+8];if(b[0]<2||b[2]>w-2||b[1]<2||b[3]>h-2||(b[2]>w-62&&b[1]<112)||used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))return false;used.push(b);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle=css('--land');g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y);return true};
+  if(ms.v.k>.014)for(const t of [...pts].reverse())if(t.r>6||ms.v.k>.03)lab(t.p.n,t.x,t.y+t.r+10,'600 12px '+css('--ui'),css('--ink'));
+  if(geo)for(const l of geo.lab){const q=S(l[1],l[2]);lab(l[0],q[0],q[1],'italic 13px '+css('--se'),css('--mut'))}}
+ const zoom=(f,cx=w/2,cy=h/2)=>{const v=ms.v,wx=(cx-w/2)/v.k+v.x,wy=(cy-h/2)/v.k+v.y;v.k*=f;lim();v.x=wx-(cx-w/2)/v.k;v.y=wy-(cy-h/2)/v.k;lim();rq()};let raf=0;const rq=()=>{raf=raf||requestAnimationFrame(()=>{raf=0;draw()})};
+ const T=new Map();let moved=0;
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);T.set(e.pointerId,[e.offsetX,e.offsetY]);if(T.size===1)moved=0};
+ cv.onpointermove=e=>{const o=T.get(e.pointerId);if(!o)return;const n=[e.offsetX,e.offsetY];if(T.size===1){moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(moved>6){ms.v.x-=(n[0]-o[0])/ms.v.k;ms.v.y-=(n[1]-o[1])/ms.v.k;lim();rq()}}else{moved=99;const q=[...T].find(t=>t[0]!==e.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(n[0]-q[0],n[1]-q[1]);if(a>8)zoom(b/a,(n[0]+q[0])/2,(n[1]+q[1])/2)}T.set(e.pointerId,n)};
+ cv.onpointerup=e=>T.delete(e.pointerId);cv.onclick=e=>{if(moved<=6){let best=null,bd=26;for(const t of pts){const m=Math.hypot(t.x-e.offsetX,t.y-e.offsetY);if(m<bd){bd=m;best=t}}if(best){e.stopPropagation();sheet(best.p)}}};cv.onpointercancel=e=>T.delete(e.pointerId);
+ cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY/300),e.offsetX,e.offsetY)};
+ $$('[data-z]').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
+ const list=()=>{const l=shown(P).sort((a,b)=>Object.keys(PS).indexOf(a.s)-Object.keys(PS).indexOf(b.s)||a.n.localeCompare(b.n));$('#ml').innerHTML=l.length?`<div class="rows">${l.map(p=>`<button class="row" data-p="${esc(p.id)}"><span class="g"><b>${esc(p.n)}</b><small>${esc([p.t,p.cm].filter(Boolean).join(', '))}</small>${pst(p.s)}</span><span class="num">${p.mw?p.mw.toLocaleString()+' MW':''}</span></button>`).join('')}</div>`:'<p>Turn on a status above to see projects.</p>';$$('[data-p]',$('#ml')).forEach(b=>b.onclick=()=>sheet(P.find(p=>p.id===b.dataset.p)))};
+ $$('[data-mf]').forEach(b=>b.onclick=()=>{ms.on[b.dataset.mf]=ms.on[b.dataset.mf]?0:1;b.setAttribute('aria-pressed',!!ms.on[b.dataset.mf]);draw();list()});
+ $$('[data-ml]').forEach(b=>b.onclick=()=>{ms.list=+b.dataset.ml;$$('[data-ml]').forEach(q=>q.setAttribute('aria-pressed',q===b));box.hidden=!!ms.list;$('#ml').hidden=!ms.list;if(!ms.list)size()});
+ list();size();window.onresize=()=>{if(document.contains(cv))size()};window.__pts=()=>pts}
+let sf=null;
+async function sheet(p){sf=document.activeElement;const e=$('#sheet');let rel=[];try{const R=await records(),i=R.K.findIndex(k=>k[0].replace(/ \(.*/,'').toLowerCase()===p.n.replace(/ \(.*/,'').toLowerCase());if(i>=0)rel=R.list.filter(x=>x.j===String(i))}catch(_){}
+ e.innerHTML=`<button class="cl">Close</button><h2 style="margin:0 0 6px">${esc(p.n)}</h2>${pst(p.s)}${p.sl?` <span class="mut">${esc(p.sl)}</span>`:''}<dl>${[['Type',p.t],['Size',p.z||(p.mw?p.mw+' MW':'')],['Company',p.co],['Where',p.cm],['Began operating',p.y],['Grid request',p.q],['County case numbers',(p.rec||[]).join(', ')]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${p.w?`<p>${esc(p.w)}</p>`:''}
+ ${(p.l||[]).length?`<h3 style="margin-top:16px">Lawsuits</h3>${p.l.map(l=>`<p><b>${esc(l.n)}</b><br><span class="mut">${esc([l.c,l.d].filter(Boolean).join('. '))}</span><br>${esc(l.r)} ${l.u?ext(href(l.u),'Source'):''}</p>`).join('')}`:''}
+ <div class="acts">${CA[p.ca]?`<a class="btn q" href="#/groups/${CA[p.ca]}">${esc(p.ca)} planning group</a>`:''}${rel.length?`<button class="btn q" data-rel="${rel[0].j}">${plural(rel.length,'records request')}</button>`:''}</div>
+ ${(p.src||[]).length?`<h3 style="margin-top:16px">Sources</h3><div class="links">${p.src.map(s=>ext(href(s[1]),esc(s[0]))).join('')}</div>`:''}`;
+ e.scrollTop=0;e.classList.add('on');$('#dim').classList.add('on');$('.cl',e).focus({preventScroll:true})}
+function unsheet(){if(!$('#sheet').classList.contains('on'))return;$('#sheet').classList.remove('on');$('#dim').classList.remove('on');if(sf&&document.contains(sf))sf.focus({preventScroll:true})}
+$('#dim').onclick=unsheet;addEventListener('keydown',e=>{if(e.key==='Escape')unsheet()});
+/* taps */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-fol],[data-do],[data-share],.cl,[data-rel],#sheet a[href^="#"]');if(!t)return;
+ if(t.dataset.fol){const[k,id]=t.dataset.fol.split('|'),on=toggle(k,id);t.setAttribute('aria-pressed',on);toast(on?(k==='g'?'Following. Its meetings now show on Today.':'Following. It now shows on Today.'):'No longer following')}
+ else if(t.dataset.do==='noinst'){store.set('noinst',1);t.closest('.note').remove()}
+ else if(t.dataset.do==='cal'&&SNAP){e.preventDefault();toast('Calendar works once the app is on mountainhaseyes.com')}
+ else if(t.dataset.share){if(navigator.share)navigator.share({title:t.dataset.t,url:t.dataset.share}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t.dataset.share).then(()=>toast('Link copied'),()=>toast('Could not copy the link'))}
+ else if(t.dataset.rel!==undefined){unsheet();Object.assign(rf,{q:'',s:'',c:'j:'+t.dataset.rel,n:40});location.hash='#/records'}
+ else unsheet()});
+/* router */
+const pos={};let cur='',restore=0,seq=0;
+async function route(){const h=location.hash||'#/home',[p,qs]=h.slice(2).split('?'),[a,b]=p.split('/'),me=++seq;if(cur)pos[cur]=scrollY;const same=cur===p;cur=p;unsheet();
+ $$('#tabs a').forEach(t=>t.getAttribute('href')==='#/'+(a||'home')?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));restore=b?0:(qs?0:pos[p]||0);
+ const wait=setTimeout(()=>{if(me===seq)view.innerHTML='<p class="load">Loading…</p>'},180);let out;
+ try{out=await(a==='groups'?(b?groupV(b):groupsV()):a==='map'?mapV():a==='records'?(b?recordV(b):recordsV(qs&&new URLSearchParams(qs))):a==='news'?newsV():home())}
+ catch(e){out=`<h1>Couldn't load this</h1><p>${navigator.onLine===false?'You are offline and this page has not been saved yet.':'The site did not answer.'}</p><p class="mut">${esc(e.message)}</p><div class="acts"><button class="btn" id="rt">Try again</button></div>`}
+ clearTimeout(wait);if(me!==seq)return;view.innerHTML=out;const r=$('#rt');if(r)r.onclick=route;scrollTo(0,restore);if(!same)view.focus({preventScroll:true})}
+addEventListener('hashchange',route);addEventListener('scroll',()=>{if(cur)pos[cur]=scrollY},{passive:true});
+/* fresh data when the app is reopened after 30 minutes */
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>18e5)location.reload()});
+if('serviceWorker'in navigator&&!SNAP&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker&&navigator.serviceWorker.register('sw.js').catch(()=>{});
+route();
+</script></body></html>
