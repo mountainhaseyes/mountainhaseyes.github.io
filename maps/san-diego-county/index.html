@@ -1,108 +1,173 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Energy siting exposure: unincorporated San Diego County | Mountain Has Eyes</title><meta name="author" content="Mountain Has Eyes"><meta name="description" content="Interactive map of energy projects, grid connections and land that fits the pattern of past energy sites across unincorporated San Diego County, from public records. A prediction, not evidence of any owner's plans.">
+<title>San Diego County energy map: projects, lawsuits and likely sites | Mountain Has Eyes</title><meta name="author" content="Mountain Has Eyes"><meta name="description" content="Operating, proposed, stopped and litigated energy projects across unincorporated San Diego County, with grid requests and land that fits the pattern of past energy sites. From public records. Likely sites are a prediction, not evidence of any owner's plans.">
 <style>
-:root{--bg:#0d1117;--panel:#11161d;--line:#222c3a;--txt:#e6edf3;--dim:#8b949e;--acc:#58a6ff}
-*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);overflow:hidden}
-#wrap{display:flex;height:100%}
-#side{width:400px;flex:0 0 400px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-#stage{flex:1;position:relative;min-width:0}
-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
-header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-h1{margin:0 0 5px;font-size:15px;line-height:1.3}
-.sub{font-size:11.5px;color:var(--dim);line-height:1.45}
-.sub b{color:var(--txt)}
-.ctl{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+:root{--bg:#0d1117;--panel:#11161d;--line:#222c3a;--line2:#2b3440;--txt:#e6edf3;--dim:#9aa4b2;--acc:#6cb2ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#wrap{display:grid;grid-template:"head stage" auto "side stage" minmax(0,1fr) / 400px minmax(0,1fr);height:100vh;height:100dvh}
+header{grid-area:head;background:var(--panel);border-right:1px solid var(--line);padding:14px 16px 10px}
+#side{grid-area:side;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#stage{grid-area:stage;position:relative;min-width:0;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.brand{font:700 11px/1 Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#ff8a8a;margin-bottom:7px}
+h1{margin:0 0 5px;font-size:17px;line-height:1.25}
+.sub{margin:0 0 7px;font-size:12px;color:var(--dim);line-height:1.45}
+.warn{margin:0;font-size:11.5px;line-height:1.45;color:var(--txt);border-left:3px solid #ff8a8a;padding-left:8px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.tab{font-size:12px;font-weight:600;padding:6px 10px;border-radius:7px;border:1px solid var(--line2);background:var(--bg);color:var(--dim);white-space:nowrap}
+.tab[aria-selected=true]{background:#e6edf3;border-color:#e6edf3;color:#0d1117}
+#ctl{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+#ctl:empty{display:none}
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.lbl{font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;color:#6e7681;font-weight:700;flex:0 0 100%}
-.chip{font:inherit;font-size:11px;padding:5px 9px;border-radius:999px;border:1px solid #2b3440;background:var(--bg);color:var(--dim);cursor:pointer}
-.chip[aria-pressed=true]{background:#1f6feb22;border-color:#1f6feb;color:#9ecbff}
-.chip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-input[type=search],select{flex:1;min-width:120px;background:var(--bg);border:1px solid #2b3440;color:var(--txt);border-radius:6px;padding:6px 9px;font-size:12px;font-family:inherit}
-#stats{padding:8px 16px;font-size:11.5px;color:var(--dim);border-bottom:1px solid var(--line)}#stats b{color:var(--txt)}
-#list{overflow-y:auto;flex:1;min-height:120px}
-.item{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #1a212b;padding:8px 16px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
-.item:hover,.item:focus-visible{background:#161c24;outline:none}.item.sel{background:#1f6feb1f;box-shadow:inset 3px 0 0 var(--acc)}
+.lead{margin:0;font-size:12px;line-height:1.45;color:#c9d1d9}
+.lbl{font-size:11px;color:var(--dim);font-weight:600;flex:0 0 100%}
+.chip{font-size:12px;padding:4px 9px 4px 6px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--dim);display:inline-flex;align-items:center;gap:5px;line-height:1.3}
+.chip.t{padding-left:9px}
+.chip[aria-pressed=true]{border-color:#5b6b7e;background:#1b232d;color:var(--txt)}
+.chip[aria-pressed=false] svg,.chip[aria-pressed=false] i{opacity:.45}
+.chip b{font-weight:600;color:inherit}
+.chip i,.kr i{display:inline-block;width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+input[type=search],select{flex:1;min-width:120px;background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:7px 9px;font-size:13px}
+#stats{padding:8px 16px;font-size:12px;color:var(--dim);border-bottom:1px solid var(--line);line-height:1.45}#stats b{color:var(--txt)}
+#body{overflow-y:auto;flex:1;min-height:120px;overscroll-behavior:contain}
+.gh{position:sticky;top:0;z-index:2;background:#161c24;border-bottom:1px solid var(--line);padding:6px 16px;font-size:12px;font-weight:700;display:flex;gap:7px;align-items:center}
+.gh span{color:var(--dim);font-weight:500}
+.item{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1a212b;padding:8px 16px;display:flex;gap:9px;align-items:flex-start}
+.item:hover{background:#161c24}.item.sel{background:#1f6feb1f;box-shadow:inset 3px 0 0 var(--acc)}
+.item svg,.item>i{flex:0 0 auto;margin-top:1px}.item>i,.gh i{display:inline-block;width:12px;height:12px;border-radius:3px;flex:0 0 auto}
 .sc{flex:0 0 34px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#0d1117}
-.m1{font-size:12.5px;font-weight:600;margin-bottom:2px}.m2{font-size:11px;color:var(--dim);line-height:1.4}
+.m1{display:block;font-size:13px;font-weight:600;margin-bottom:2px;line-height:1.35}.m2{display:block;font-size:11.5px;color:var(--dim);line-height:1.4}
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}.cks.one{grid-template-columns:1fr}
+.ck{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.25;cursor:pointer;min-height:22px}.ck input{margin:0;width:15px;height:15px;flex:0 0 auto;accent-color:#b9c3cf}.ck svg,.ck i{flex:0 0 auto}.ck i{display:inline-block;width:14px;height:14px;border-radius:3px}.ck em{font-style:normal;color:var(--dim)}
+.none{margin:0;padding:12px 16px;font-size:12px;color:var(--dim);line-height:1.5}
+.more{display:block;width:calc(100% - 32px);margin:10px 16px;padding:9px;border:1px solid var(--line2);border-radius:7px;background:var(--bg);font-size:12.5px;font-weight:600}
+.prose{padding:10px 16px;font-size:12.5px;line-height:1.55;color:#c9d1d9}.prose p{margin:0 0 8px}.prose .row{margin-bottom:9px}.prose table{margin:0 0 12px}.prose a{color:var(--acc)}
+.big{font-size:21px;font-weight:700;color:var(--txt)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;flex:0 0 auto}
+.setb{margin:4px 0 12px;padding:9px 11px;border:1px solid var(--line);border-radius:7px}.setb label[for]{display:flex;justify-content:space-between;gap:10px}#gl{white-space:nowrap}.setb input[type=range]{width:100%;accent-color:#b9c3cf;margin:6px 0}
+.tw{overflow-x:auto}.tw th button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:inherit}
+.k2{display:grid;grid-template-columns:1fr 1fr;column-gap:6px;font-size:11.8px}
+.pills{display:flex;flex-wrap:wrap;align-items:center}.pills .suit{margin:0 0 6px}
+.what{margin:2px 0 8px;font-size:13px;color:var(--txt);line-height:1.5}
+.in2 summary{padding:9px 16px;font-weight:500;color:var(--dim)}
 .meta{flex:1;min-width:0}
-details{border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.5}
-summary{padding:9px 16px;cursor:pointer;color:var(--txt);font-weight:600;font-size:12px}
-details div{padding:0 16px 10px}details p{margin:0 0 7px}details a{color:var(--acc)}
+.suit{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;border:1.5px solid #e76624;color:#ffb48a;margin-left:6px;white-space:nowrap}
+.suit.o{background:#e76624;color:#0d1117}
+details{border-top:1px solid var(--line);font-size:12px;color:var(--dim);line-height:1.5}
+summary{padding:9px 16px;cursor:pointer;color:var(--txt);font-weight:600;font-size:12.5px}
+details div{padding:0 16px 10px}details p{margin:0 0 7px}details a,#pop a,#list a{color:var(--acc)}
 details.in{border-top:1px solid #1a212b}details.in summary{padding-left:26px;font-weight:500}#about[open]{max-height:55%;overflow-y:auto}
-#pop{position:absolute;right:12px;top:12px;width:350px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow-y:auto;background:#161c24f5;border:1px solid #2b3440;border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.5;display:none;z-index:40;box-shadow:0 8px 28px #0008}
-.pt{font-size:14px;font-weight:700;margin:0 22px 6px 0}
-.pr{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:1px solid #1f2630}.pr span:first-child{color:var(--dim)}.pr span:last-child{text-align:right;font-weight:600;word-break:break-word}
-.bar{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:10.5px;color:var(--dim)}.bar .t{flex:0 0 96px}.bar .o{flex:1;height:7px;background:#1f2630;border-radius:4px;overflow:hidden}.bar .i{height:100%;background:var(--acc)}.bar .v{flex:0 0 38px;text-align:right}
-.note{margin-top:8px;color:#c9d1d9}.note p{margin:0 0 6px}
-.flag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;margin:0 4px 4px 0;background:#30363d;color:#e6edf3}
-.flag.r{background:#da3633}.flag.o{background:#9e6a03}.flag.b{background:#1f6feb}
-#px{position:absolute;top:6px;right:8px;cursor:pointer;color:var(--dim);font-size:18px;background:none;border:0;padding:2px 6px}
+#pop{position:absolute;right:12px;top:12px;width:360px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow-y:auto;background:#161c24f7;border:1px solid var(--line2);border-radius:10px;padding:13px 15px;font-size:12.5px;line-height:1.5;display:none;z-index:40;box-shadow:0 8px 28px #0008}
+.pt{font-size:16px;font-weight:700;margin:0 26px 6px 0;line-height:1.3}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin:0 6px 6px 0}
+.pr{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid #1f2630}.pr span:first-child{color:var(--dim)}.pr span:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.bar{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;color:var(--dim)}.bar .t{flex:0 0 118px}.bar .o{flex:1;height:7px;background:#1f2630;border-radius:4px;overflow:hidden}.bar .i{height:100%;background:#8b7ae6}.bar .v{flex:0 0 42px;text-align:right}
+.note{margin-top:9px;color:#c9d1d9}.note p{margin:0 0 6px}.note h3{font-size:12.5px;margin:0 0 4px;color:var(--txt)}
+.case{border-left:3px solid #e76624;padding:1px 0 1px 9px;margin:0 0 9px}.case.d{border-left-color:#7a4a30}
+.case b{display:block;color:var(--txt)}.case small{display:block;color:var(--dim);font-size:11.5px}
+.fine{color:var(--dim);font-size:11.5px}
+.flag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:4px;margin:0 4px 4px 0;background:#30363d;color:#e6edf3}
+#px{position:sticky;float:right;top:0;margin:-6px -8px 0 0;color:var(--dim);font-size:20px;line-height:1;background:#161c24;border:0;padding:4px 8px;border-radius:6px;z-index:2}
 #zoom{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:5px;z-index:30}
-#zoom button{width:32px;height:32px;background:#161c24e8;border:1px solid #2b3440;color:var(--txt);border-radius:6px;cursor:pointer;font-size:15px}
-#tip{position:absolute;pointer-events:none;display:none;z-index:50;background:#0d1117f5;border:1px solid #3b4654;border-radius:6px;padding:5px 8px;font-size:11.5px;max-width:260px}
-#tip small{display:block;color:var(--dim)}
-#leg{position:absolute;left:12px;bottom:12px;z-index:30;background:#0d1117d8;border:1px solid #222c3a;border-radius:6px;padding:7px 9px;font-size:10.5px;color:var(--dim);line-height:1.6;max-width:230px}
-#leg i{display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-table{border-collapse:collapse;width:100%;font-size:11px}th,td{padding:4px 6px;border-bottom:1px solid #1f2630;text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:600;cursor:pointer;position:sticky;top:0;background:var(--panel)}tr.cr{cursor:pointer}tr.cr:hover{background:#161c24}
-@media(max-width:860px){#wrap{flex-direction:column}#side{width:100%;flex:0 0 52%;border-right:0;border-bottom:1px solid var(--line)}#pop{left:8px;right:8px;top:8px;width:auto}#leg{display:none}}
+#zoom button{width:34px;height:34px;background:#161c24ee;border:1px solid var(--line2);border-radius:7px;font-size:16px;line-height:1}
+#tip{position:absolute;pointer-events:none;display:none;z-index:50;background:#0d1117f7;border:1px solid #3b4654;border-radius:6px;padding:5px 8px;font-size:12px;max-width:270px}
+#tip small{display:block;color:var(--dim);font-size:11.5px}
+#key{position:absolute;left:12px;bottom:12px;z-index:30;background:#0d1117ee;border:1px solid var(--line2);border-radius:8px;font-size:12px;color:#c9d1d9;width:286px;max-width:calc(100% - 24px)}
+#kb{width:100%;text-align:left;background:none;border:0;padding:8px 11px;font-weight:700;font-size:12.5px;display:flex;justify-content:space-between}
+#kb::after{content:"Hide";font-weight:500;color:var(--dim)}#key.shut #kb::after{content:"Show"}
+#kc{padding:0 11px 9px;max-height:min(62vh,560px);overflow-y:auto}#key.shut #kc{display:none}
+#kc h4{margin:7px 0 3px;font-size:11px;color:var(--dim);font-weight:600}#kc h4:first-child{margin-top:0}
+.kr{display:flex;align-items:center;gap:6px;padding:1.5px 0;line-height:1.25}.kr svg{flex:0 0 auto}
+label.kr{cursor:pointer}.kr input{margin:0;width:14px;height:14px;accent-color:#b9c3cf;flex:0 0 auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}th,td{padding:4px 6px;border-bottom:1px solid #1f2630;text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:600;cursor:pointer;position:sticky;top:0;background:var(--panel)}tr.cr{cursor:pointer}tr.cr:hover{background:#161c24}
+@media(max-width:860px){
+#wrap{grid-template:"head" auto "stage" minmax(200px,44dvh) "side" minmax(0,1fr) / minmax(0,1fr)}
+header{border-right:0;padding:9px 12px 8px}.brand{margin-bottom:4px}h1{font-size:15px;margin-bottom:4px}.sub{display:none}.warn{font-size:11px;line-height:1.35}
+#side{border-right:0;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#tabs{position:sticky;top:0;z-index:5;flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}.tab{padding:8px 11px;flex:0 0 auto}
+#ctl{padding:10px 12px}#stats{padding:8px 12px}#body{overflow:visible;min-height:0}.gh{position:static;padding:6px 12px}.item{padding:10px 12px}#about[open]{max-height:none}
+input[type=search],select{font-size:16px}
+.chip{padding:6px 10px 6px 7px}
+#pop{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;border-radius:14px 14px 0 0;border-width:1px 0 0;background:#161c24;padding:14px 16px 20px;font-size:13.5px}#px{font-size:24px;padding:6px 12px}.what{font-size:14px}
+#key{left:8px;bottom:8px;width:auto;max-width:calc(100% - 16px)}#key:not(.shut){width:286px}#kb{gap:8px;padding:8px 10px}#kc{max-height:calc(44dvh - 60px)}
+#zoom{left:auto;right:8px;top:8px}
+}
 </style></head><body>
 <div id="wrap">
+<header><div class="brand">MOUNTAIN HAS EYES</div><h1>San Diego County energy map</h1>
+<p class="sub">Energy projects, lawsuits, grid requests and likely sites in unincorporated San Diego County, plus large plants inside cities. From public records, checked Dec 27, 2026.</p>
+<p class="warn">Likely sites are a prediction from public records. They are not evidence that any owner plans anything. A high score means the land fits the pattern of past energy sites.</p></header>
 <div id="side">
-<header><div style="font:700 11px/1 Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#ff8a8a;margin-bottom:8px">MOUNTAIN HAS EYES</div><h1>Energy siting exposure: unincorporated San Diego County</h1>
-<div class="sub" style="color:#e6edf3;border-left:3px solid #ff8a8a;padding-left:8px;margin-bottom:7px">This is a prediction from public records. It is not evidence that any owner plans anything. A high score means the land fits the pattern of past energy sites.</div><div class="sub" id="hd"></div></header>
-<div class="ctl">
-<div class="row" id="views"><span class="lbl">View</span></div>
-<div class="row"><input type="search" id="q" placeholder="Search owner, community or APN" aria-label="Search"><select id="cs" aria-label="Community"><option value="">All communities</option></select></div>
-<div class="row" id="bands"></div>
-<div class="row" id="lay"><span class="lbl">Layers</span></div>
-</div>
-<div id="stats"></div>
-<div id="list"></div>
-<details id="about"><summary>Method, accounting, limits and sources</summary>
-<details class="in"><summary>How each score works</summary><div>
-<p><b>Predicted (0 to 90).</b> Size of the eligible land: 14 under 10 acres, 18 for 10 to 125, 22 above. Substation: 25 within 1.5 miles, 12 within 5. Bare land: 10 if at least 80% of the acres carry no assessed improvement. Energy neighbor: 18 within a quarter mile of an energy project on file or an existing solar, battery or wind plant, 9 within a mile. Splitting: 8 for 4 to 7 lots of an acre or more, 15 for 8 or more.</p>
-<p><b>Appeasability (0 to 100).</b> Six parts: distance to the nearest energy project (up to 35), eligible acres (25), zoning (15: S92 highest), assessed improvements (10 if none), owner type (10 company, 7 company with a local mailing address, 2 nonprofit), and number of parcels held together (5).</p>
-<p><b>Pre-app signals.</b> Tier 1: a County discretionary filing opened in 2024 or later on a parcel of the site. Tier 2: the site's center is within a mile of a station with an active or new storage request in the CAISO or SDG&E queue, or with five or more storage requests since 2021. Tier 3: a company deed recorded in 2023 or later, or an out-of-state mailing address. The signal score adds size, bare land and distance to an energy project.</p>
-<p><b>Eligible land.</b> A parcel of an acre or more whose center falls in a zone the Nov 30, 2026 draft battery ordinance allows (C30 to C46, M50 to M58, A70, A72, S80, S82, S86, S90, S92, S94) and outside conserved land, resource management plan areas and reservations. A site is one company's eligible parcels within about 600 feet of each other, one acre or more in total. Every company-held eligible parcel is in a site.</p>
+<div id="tabs" role="tablist" aria-label="Map views"></div>
+<div id="body"><div id="ctl"></div>
+<div id="stats" aria-live="polite"></div>
+<div id="list"></div></div>
+<details id="about"><summary>How this works, limits and sources</summary>
+<details class="in"><summary>Project status</summary><div>
+<p>Status comes from the most recent public record found, checked Dec 27, 2026. <b>Operating</b> means the plant is on the state’s power plant list or another public record shows it running. <b>Being built</b> means a record or news report shows construction. <b>Approved, not built</b> means the last vote was a yes and no record shows construction. <b>Under review</b> covers anything still pending, including early talks and lines the state decides on. <b>Stopped</b> covers projects that were withdrawn, rejected, voted down or dropped.</p>
+<p>The County’s public permit map leaves out withdrawn and denied filings, so stopped projects were looked up one at a time in the County’s online permit records. Small or old ones may still be missing.</p>
+<p>Lawsuits were searched on CourtListener, which covers federal courts and state appeals but few trial court filings. A case that never reached an appeal can be missing. Some rulings come from news reports or meeting agendas, and the card says so.</p>
+<p>Markers that would overlap are nudged apart. A thin line points to the true spot.</p>
+</div></details>
+<details class="in"><summary>How likely sites are scored</summary><div>
+<p><b>Fits past energy sites (0 to 90).</b> Size of the eligible land: 14 under 10 acres, 18 for 10 to 125, 22 above. Substation: 25 within 1.5 miles, 12 within 5. Bare land: 10 if at least 80% of the acres carry no assessed improvement. Energy neighbor: 18 within a quarter mile of an energy project on file or an existing solar, battery or wind plant, 9 within a mile. Splitting: 8 for 4 to 7 lots of an acre or more, 15 for 8 or more.</p>
+<p><b>Easiest for a developer (0 to 100).</b> Six parts: distance to the nearest energy project (up to 35), eligible acres (25), zoning (15: S92 highest), assessed improvements (10 if none), owner type (10 company, 7 company with a local mailing address, 2 nonprofit), and number of parcels held together (5). Earlier versions of this map called this Appeasability.</p>
+<p><b>Early signs.</b> A recent County filing means a discretionary filing opened in 2024 or later on a parcel of the site. A busy grid station means the site’s center is within a mile of a station with an active or new storage request in the CAISO or SDG&amp;E queue, or with five or more storage requests since 2021. A recent purchase means a company deed recorded in 2023 or later, or an out-of-state mailing address.</p>
+<p><b>Eligible land.</b> A parcel of an acre or more whose center falls in a zone the Nov 30, 2026 draft battery ordinance allows (C30 to C46, M50 to M58, A70, A72, S80, S82, S86, S90, S92, S94) and outside conserved land, resource management plan areas and reservations. A site is one company’s eligible parcels within about 600 feet of each other, one acre or more in total. Every company-held eligible parcel is in a site.</p>
+<p>Scores were worked out on Dec 22, 2026, before the stopped projects were added here.</p>
 </div></details>
 <details class="in"><summary>Every eligible parcel, accounted for</summary><div id="acct"></div></details>
 <details class="in"><summary>What this does not show</summary><div>
-<p>It is coarser than the two area maps. Zoning, conserved land and flood checks use each parcel's center point, and distances are measured from centers with an allowance for parcel size. Individuals and family trusts are never named. 8 sites that individuals hold, most under a business name, are outlined with the name withheld. Mailing addresses of ordinary company owners are shown as city and state only. Their parcels appear only as unnamed dots in the Every parcel layer.</p>
-<p>The Council map layers are the Town Council's own published data, redrawn here on 60-metre cells. Its acre and home figures are quoted as the Council published them.</p>
-<p>Owner names come from the assessor roll as read on Dec 22, 2026. Land controlled by lease or option does not appear. Recorded open space easements are not subtracted here, so a site can include land set aside as mitigation (three Empire II parcels are Starlight Solar's biological open space). Sites that already host a project still score, and are flagged "energy project on this land".</p>
-<p>Grid queue requests name a station or a line, never a parcel, and most are withdrawn. The SDG&E distribution queue is a PDF read by machine and checked by a second count, so a single row can be off. Storage of 200 megawatt-hours or more can apply to the California Energy Commission's opt-in program instead of the County; its project list showed none in San Diego County when read in December 2026. Fire zones are the State Responsibility Area map only. Substations come from OpenStreetMap, with names and voltages added from the federal HIFLD list, and can be incomplete. Transmission lines, power plants and solar footprints come from the California Energy Commission. Home counts are housing units on residential parcels with an assessed building.</p>
+<p>Zoning, conserved land and flood checks use each parcel’s center point, and distances are measured from centers with an allowance for parcel size. Individuals and family trusts are never named. 8 sites that individuals hold, most under a business name, are outlined with the name withheld. Mailing addresses of ordinary company owners are shown as city and state only. Individuals’ parcels appear only as unnamed dots under Battery rules.</p>
+<p>The Battery rules tab shows the Elfin Forest / Harmony Grove Town Council’s own published data, redrawn here on 60-metre cells. Its acre and home figures are quoted as the Town Council published them.</p>
+<p>Owner names come from the assessor roll as read on Dec 22, 2026. Land controlled by lease or option does not appear. Recorded open space easements are not subtracted here, so a site can include land set aside as mitigation (three Empire II parcels are Starlight Solar’s biological open space).</p>
+<p>Grid requests name a station or a line, never a parcel, and most are withdrawn. The SDG&amp;E distribution queue is a PDF read by machine and checked by a second count, so a single row can be off. Storage of 200 megawatt-hours or more can apply to the California Energy Commission’s opt-in program instead of the County; its project list showed none in San Diego County when read in December 2026. Fire zones are the State Responsibility Area map only. Substations come from OpenStreetMap, with names and voltages added from the federal HIFLD list, and can be incomplete. Home counts are housing units on residential parcels with an assessed building.</p>
+<p>The state’s plant list also puts Titan Solar I here, but it is in Imperial County, so it is left off.</p>
 </div></details>
 <details class="in"><summary>Sources</summary><div>
-<p><a href="https://gis-public.sandiegocounty.gov/arcgis/rest/services/PDS/PDS_Layers/MapServer">County parcels, zoning, permits, conserved land, floodplain, community plan areas</a><br>
+<p><a href="https://publicservices.sandiegocounty.gov/CitizenAccess/">County online permit records</a><br><a href="https://gis-public.sandiegocounty.gov/arcgis/rest/services/PDS/PDS_Layers/MapServer">County parcels, zoning, permits, conserved land, floodplain, community plan areas</a><br>
+<a href="https://www.courtlistener.com/">CourtListener: court rulings and dockets</a><br><a href="https://www.sandiegocounty.gov/content/sdc/pds/CommunityGroups.html">Community planning and sponsor group agendas and minutes</a><br>
+<a href="https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services">California Energy Commission: power plants, transmission lines, solar footprints</a><br><a href="https://www.caiso.com/library/interconnection-queue-reports">CAISO interconnection queue reports (run Dec 22, 2026), including Cluster 15 and later</a><br><a href="https://www.sdge.com/more-information/customer-generation/wdat-rule21-generation-interconnection-queue">SDG&amp;E WDAT and Rule 21 interconnection queue (Oct 15, 2026)</a><br>
 <a href="https://geo.sandag.org/server/rest/services/Hosted">SANDAG schools, reservations, Water Authority member districts</a><br>
 <a href="https://osfm.fire.ca.gov/what-we-do/community-wildfire-preparedness-and-mitigation/fire-hazard-severity-zones">CAL FIRE fire hazard severity zones (State Responsibility Area)</a><br>
-<a href="https://sd-bess-siting-review.vercel.app/">Town Council siting review: potential sites allowed</a><br><a href="https://sd-county-bess-map.vercel.app/">Town Council residential zoning map</a><br><a href="https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services">California Energy Commission: power plants, transmission lines, solar footprints</a><br><a href="https://www.caiso.com/library/interconnection-queue-reports">CAISO interconnection queue reports (run Dec 22, 2026), including Cluster 15 and later</a><br><a href="https://www.sdge.com/more-information/customer-generation/wdat-rule21-generation-interconnection-queue">SDG&amp;E WDAT and Rule 21 interconnection queue (Oct 15, 2026)</a><br><a href="https://services5.arcgis.com/HDRa0B57OVrv2E1q/ArcGIS/rest/services/Electric_Substations/FeatureServer">Federal HIFLD electric substations (hosted copy)</a><br><a href="https://www.energy.ca.gov/programs-and-topics/topics/power-plants/opt-certification-program">Energy Commission opt-in certification program</a><br><a href="https://www.openstreetmap.org/copyright">OpenStreetMap: substations, plant outlines, highways</a><br>
+<a href="https://sd-bess-siting-review.vercel.app/">Town Council siting review: potential sites allowed</a><br><a href="https://sd-county-bess-map.vercel.app/">Town Council residential zoning map</a><br><a href="https://services5.arcgis.com/HDRa0B57OVrv2E1q/ArcGIS/rest/services/Electric_Substations/FeatureServer">Federal HIFLD electric substations (hosted copy)</a><br><a href="https://www.energy.ca.gov/programs-and-topics/topics/power-plants/opt-certification-program">Energy Commission opt-in certification program</a><br><a href="https://www.openstreetmap.org/copyright">OpenStreetMap: substations, plant outlines, highways</a><br>
 <a href="https://eastcountymagazine.org/county-battery-energy-storage-ordinance-leaves-many-neighborhoods-open-to-large-projects/">Elfin Forest / Harmony Grove Town Council analysis (East County Magazine, Dec 17, 2026)</a><br><a href="https://engage.sandiegocounty.gov/battery-energy-storage-systems">County battery ordinance page</a> (Planning Commission hearing Jan 15, 2027)<br>
 <a href="https://www.sec.gov/Archives/edgar/data/874761/000087476126000063/aes1231202510-kexhibit211.htm">AES subsidiary list, 2025 annual report</a></p><p>Mountain Has Eyes is an ethics advisory working for efficient government and real accountability to the communities it serves. It does not name its members.</p><p>Prepared by Mountain Has Eyes with AI assistance. Not legal advice. Contact: mountainhaseyes@gmail.com</p>
 </div></details>
 </details>
 </div>
-<div id="stage"><canvas id="cv" aria-label="Map of unincorporated San Diego County"></canvas>
-<div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button><button id="zr" aria-label="Reset view">&#8962;</button></div>
-<div id="leg"></div><div id="tip"></div>
-<div id="pop"><button id="px" aria-label="Close">&times;</button><div id="pc"></div></div>
+<div id="stage"><canvas id="cv" tabindex="0" role="application" aria-label="Map of energy projects in unincorporated San Diego County. Arrow keys move it, plus and minus zoom. The list beside the map holds the same projects."></canvas>
+<div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button><button id="zr" aria-label="Show the whole county" title="Show the whole county">&#8962;</button></div>
+<div id="key"><button id="kb" aria-expanded="true">Key and layers</button><div id="kc"></div></div><div id="tip"></div>
+<div id="pop" role="dialog" aria-label="Details"><button id="px" aria-label="Close">&times;</button><div id="pc"></div></div>
 </div></div>
-<script src="data-1.js"></script>
+<script src="data-1.js?v=20261227"></script>
+<script src="projects.js?v=20261227"></script>
 <script src="data-2.js"></script>
 <script>
 const KX=Math.cos(33*Math.PI/180),L0=-117.62,A0=32.52,RM=6378137;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f0=n=>Math.round(n).toLocaleString();
 const dec=s=>{if(!s)return[];return s.split(';').map(r=>{const p=r.split(' ');const a=new Float32Array(p.length*2);let x=0,y=0;for(let i=0;i<p.length;i++){const c=p[i].split(',');x=i?x+ +c[0]:+c[0];y=i?y+ +c[1]:+c[1];a[2*i]=x*KX;a[2*i+1]=-y}return a})};
 const W=(lo,la)=>[(lo-L0)*1e5*KX,-(la-A0)*1e5];
 const bb=rs=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const r of rs)for(let i=0;i<r.length;i+=2){if(r[i]<a)a=r[i];if(r[i]>c)c=r[i];if(r[i+1]<b)b=r[i+1];if(r[i+1]>d)d=r[i+1]}return[a,b,c,d]};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dt=s=>{if(!s)return'not stated';const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?MON[+m[2]-1]+' '+(+m[3])+', '+m[1]:s};
+const pl=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
+
+/* ---- data ---- */
 for(const k of['cpa','muni','res'])for(const o of D[k]){o.R=dec(o.g);o.B=bb(o.R)}
 for(const k of['fhsz','cwa','fwy','rd'])D[k]=dec(D[k]);
+D.res.forEach(r=>{r.n=r.n==='Reservation'?'Reservation':r.n});
 D.sites.forEach((s,i)=>{s.i=i;s.R=dec(s.g);s.B=bb(s.R);s.w=W(s.lo,s.la);s.kind='site';s.tc=D.stc[i]||[0,0,0,0]});
 D.own.forEach(o=>{o.R=dec(o.g);o.B=o.R.length?bb(o.R):null;o.w=W(o.lo,o.la);o.P=o.pts.map(p=>W(p[0],p[1]));o.kind='own'});
 D.ownc.forEach(o=>{o.kind='own';o.R=[];o.P=[];o.B=null;o.w=null});
-D.proj.forEach(p=>{p.w=W(p.lo,p.la);p.P=p.pts.map(q=>W(q[0],q[1]));p.kind='proj'});
-D.plants.forEach(p=>{p.w=W(p.lo,p.la);p.kind='plant'});
 const FP=D.pfp.map(f=>{const R=dec(f[1]);return{k:f[0],R,B:bb(R)}});
 const SUBS=D.subs.map(s=>({w:W(s[0],s[1]),n:s[2]||'Substation (unnamed)',v:s[3],kind:'sub'}));
 const SCH=D.sch.map(s=>({w:W(s[0],s[1]),n:s[2],kind:'sch'}));
@@ -111,23 +176,49 @@ TC.zones.forEach(z=>{z.R=dec(z.g);z.B=bb(z.R)});
 const TRES=TC.res.map(r=>{const R=dec(r[6]);return{c:r[0],gp:TC.rgp[r[1]],u:TC.rus[r[2]],ac:r[3],cm:TC.rcm[r[4]],d:r[5],R,B:bb(R)}});
 TC.dist.forEach(d=>{d.R=dec(d.g);d.B=bb(d.R)});
 const SEG=TC.seg.map(s=>dec(s)[0]).filter(Boolean),SEGB=bb(SEG);
-const TL=TC.tl.map(t=>{const R=dec(t[5]);return{n:t[0]||'Transmission line',kv:t[1],own:t[2],stt:t[3],R,B:bb(R)}});
+const TL=TC.tl.map(t=>{const R=dec(t[5]);return{n:t[0]||'Power line',kv:t[1],own:t[2],stt:t[3],R,B:bb(R),kind:'line'}});
 const GQ=D.gq;GQ.pts.forEach((p,i)=>{p.i=i;p.w=W(p.lo,p.la);p.kind='gq'});
 D.sites.forEach((s,i)=>{const q=GQ.stq[i];s.gq=q&&q[0]>=0?[GQ.pts[q[0]],q[1]]:null;s.gq2=q&&q[2]>=0?GQ.pts[q[2]]:null});
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const dt=s=>{if(!s)return 'not stated';const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?MON[+m[2]-1]+' '+(+m[3])+', '+m[1]:s};
 const KN={B:'battery','PV+B':'solar with battery','CT+B':'gas turbine with battery'};
-const T=D.tot,pct=Math.round(100*T.near/T.homes);
-const $=id=>document.getElementById(id);const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const f0=n=>Math.round(n).toLocaleString();
-$('hd').innerHTML=`<b>${D.sites.length.toLocaleString()}</b> company-held sites, <b>${D.proj.length}</b> energy projects on file, <b>${D.plants.length}</b> power plants, <b>${TL.length}</b> transmission lines and <b>${D.own.length+D.ownc.length}</b> energy, utility and linked landholders across all <b>${D.comm.length}</b> unincorporated communities. <b>${GQ.tot.an}</b> active or new grid-connection requests with storage. All <b>${D.pn.toLocaleString()}</b> parcels classified against the Town Council's inventory. About <b>${T.near.toLocaleString()}</b> of ${T.homes.toLocaleString()} homes (<b>${pct}%</b>) are within 1,000 feet of a parcel of an acre or more where the Nov 30, 2026 draft allows a battery. County data read Dec 22, 2026.`;
-const VIEWS=[['R','Predicted'],['A','Appeasability'],['P','Pre-app signals'],['G','Grid queue'],['J','Projects and plants'],['O','Energy owners'],['C','Communities'],['Z','Council map']];
-const LAY=[['pl','Transmission lines','#f0c000',1],['sub','Substations','#ffffff',1],['fire','Very High fire zone','#da3633',0],['gw','Groundwater dependent','#3b82f6',0],['res','Reservations','#a78bfa',1],['sch','Schools','#f472b6',0],['proj','Projects and plants','#1f6feb',1],['own','Energy-owner land','#ff7a1a',1],['gq','Grid queue','#ff4fd8',0],['zone','Council inventory','#659604',0],['par','Every parcel','#7ee081',0]];
-const st={v:'R',q:'',c:'',bands:{},lay:{},sel:null,k:0,tx:0,ty:0,sort:'h',dir:-1,tab:'inv',g:100,exc:false,only:false};
-LAY.forEach(l=>st.lay[l[0]]=!!l[3]);
-let PB,PN=0,PX,PY,RC,RD,READY=false,PVIS=0;const PG=new Map(),CS=2000;
+const CM={};D.comm.forEach(c=>CM[c.n]=c);
+const PID={};
+PJ.forEach((p,i)=>{p.i=i;p.kind='project';p.what=p.w||'';p.w=W(p.lo,p.la);p.R=p.g?dec(p.g):null;p.LN=p.ln?dec(p.ln):null;
+  if(p.tl){const t=TL.find(t=>t.n===p.n);if(t)p.LT=t.R}
+  const geo=p.R||p.LN||p.LT;p.B=geo?bb(geo):null;
+  p.open=!!(p.l&&p.l.some(x=>x.o));p.suit=p.l?(p.open?2:1):0;
+  p.pri=(p.open?6:0)+(p.suit?1.5:0)+({rev:2.5,app:2.5,con:3}[p.s]||0)+Math.log10((p.mw||0)+1)+(p.p||0)-(p.mi?4:0);
+  p.hay=[p.n,p.co,p.cm,p.ca,p.t,p.id,(p.cas||[]).join(' '),(p.rec||[]).join(' '),(p.l||[]).map(x=>x.n+' '+x.c).join(' ')].join(' ').toLowerCase().replace(/[’']/g,'');
+  PID[p.id]=p});
+
+/* ---- colors: one meaning each ---- */
+const K={on:'#00a888',pro:'#338ced',gone:'#8b96a5',suit:'#e76624',grid:'#ffd24a',land:'#e24d8b',v1:'#5a4ba8',v2:'#8b7ae6',v3:'#cfc6ff'};
+const ST={rev:{n:'Under review',c:K.pro},app:{n:'Approved, not built',c:K.pro},con:{n:'Being built',c:K.on},op:{n:'Operating',c:K.on},stop:{n:'Stopped',c:K.gone},closed:{n:'Closed plant',c:K.gone}};
+const ORDER=['rev','app','con','op','stop','closed'];
+const IC={battery:'M2 6h17v12H2zM4 8v8h13V8zM20 10h2.5v4H20zM6 10h3v4H6zM10.5 10h3v4h-3z',
+solar:'M12 7.2a4.8 4.8 0 1 0 .001 0zM11 .8h2v4.2h-2zM11 19h2v4.2h-2zM.8 11H5v2H.8zM19 11h4.2v2H19zM4.4 3l3 3L6 7.4l-3-3zM18 16.6l3 3-1.4 1.4-3-3zM19.6 3L21 4.4l-3 3L16.600 6zM6 16.600L7.400 18l-3 3L3 19.600z',
+wind:'M10.700 8L12 .4 13.300 8zM13.500 8.300L19.600 13.200 12.300 10.700zM11.700 10.700L4.400 13.200 10.500 8.300zM11.100 12.200h1.800l.9 11h-3.600z',
+gas:'M12 2c1 4 6 6.500 6 12a6 6 0 0 1-12 0c0-2.500 1.200-4.300 2.600-6 .3 1.800 1 2.700 1.900 3.200C10.200 8 10.500 4.800 12 2z',
+grid:'M13.500 1L5 13.500h5.500L9 23l10-13.500h-6z',
+data:'M3 4h18v7H3zM5.500 6.500v2h2.500v-2zM3 13h18v7H3zM5.500 15.500v2h2.500v-2z',
+hydro:'M12 2c4 5.500 6.500 8.600 6.500 12.500a6.500 6.500 0 0 1-13 0C5.500 10.600 8 7.500 12 2z',
+other:'M12 6a6 6 0 1 0 .001 0z'};IC.nuclear=IC.other;
+const KT={battery:'Battery',solar:'Solar',wind:'Wind',gas:'Natural gas',grid:'Power line or substation',data:'Data center',hydro:'Water power',nuclear:'Nuclear',other:'Other'};
+const ICP={};for(const k in IC)ICP[k]=new Path2D(IC[k]);
+function sym(s,k,suit,z){z=z||22;const c=ST[s].c,solid=s==='op'||s==='app';let h='<svg width="'+z+'" height="'+z+'" viewBox="-13 -13 26 26" aria-hidden="true">';
+  if(suit)h+='<circle r="'+(suit>1?11.3:11.8)+'" fill="none" stroke="'+K.suit+'" stroke-width="'+(suit>1?3:1.4)+'"/>';
+  if(s==='closed')h+='<circle r="4.500" fill="none" stroke="'+c+'" stroke-width="2.200"/>';
+  else{h+='<circle r="'+(solid?9:8)+'" fill="'+(solid?c:'#0d1117')+'"'+(solid?'':' stroke="'+c+'" stroke-width="2"')+'/>';
+    if(k)h+='<path transform="translate(-6 -6) scale(.5)" fill-rule="evenodd" d="'+IC[k]+'" fill="'+(solid?'#0d1117':c)+'"/>';
+    if(s==='stop')h+='<path d="M-6 6L6-6" stroke="#0d1117" stroke-width="4"/><path d="M-6.500 6.500L6.500-6.500" stroke="'+c+'" stroke-width="2"/>'}
+  return h+'</svg>'}
+const ring=(o,z)=>'<svg width="'+(z||22)+'" height="'+(z||22)+'" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="'+(o?11.3:11.8)+'" fill="none" stroke="'+K.suit+'" stroke-width="'+(o?3:1.4)+'"/></svg>';
+const sw=(css)=>'<i style="'+css+'"></i>';
+const lineSw=(c,w,dash)=>'<svg width="22" height="12" aria-hidden="true"><path d="M1 6h20" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/></svg>';
+
+/* ---- Town Council data ---- */
+let PB,PN=0,PX,PY,RC,RD,READY=false,FAILED=false,PVIS=0;const PG=new Map(),CS=2000;
 async function unz(b64){const s=atob(b64);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const r=new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip')));return new Uint8Array(await r.arrayBuffer())}
-async function boot(){try{const b=await unz(D.bin);D.bin=null;PB=new DataView(b.buffer,0,D.plen);PN=D.pn;PX=new Float32Array(PN);PY=new Float32Array(PN);for(let i=0;i<PN;i++){const x=PB.getUint16(i*12,true)*10*KX,y=-PB.getUint16(i*12+2,true)*10;PX[i]=x;PY[i]=y;const k=Math.floor(x/CS)+','+Math.floor(y/CS);let a=PG.get(k);if(!a){a=[];PG.set(k,a)}a.push(i)}const n=TC.ras.w*TC.ras.h;RC=b.subarray(D.plen,D.plen+n);RD=b.subarray(D.plen+n,D.plen+2*n);READY=true}catch(e){$('hd').insertAdjacentHTML('beforeend',' <b style="color:#f85149">The parcel and Council layers could not load in this browser.</b>')}draw()}
+async function boot(){try{const b=await unz(D.bin);D.bin=null;PB=new DataView(b.buffer,0,D.plen);PN=D.pn;PX=new Float32Array(PN);PY=new Float32Array(PN);for(let i=0;i<PN;i++){const x=PB.getUint16(i*12,true)*10*KX,y=-PB.getUint16(i*12+2,true)*10;PX[i]=x;PY[i]=y;const k=Math.floor(x/CS)+','+Math.floor(y/CS);let a=PG.get(k);if(!a){a=[];PG.set(k,a)}a.push(i)}const n=TC.ras.w*TC.ras.h;RC=b.subarray(D.plen,D.plen+n);RD=b.subarray(D.plen+n,D.plen+2*n);READY=true}catch(e){FAILED=true}if(st.tab==='rules')refresh();else draw()}
 const TCN={1:'Commercial, industrial and public facilities',2:'Public agency land',3:'Military land for consultation',4:'Rural land outside residential General Plan areas',5:'Other rural zones on residential General Plan land',6:'A70/A72 on residential General Plan land',7:'Rural zones on residential General Plan land',10:'Rural zones outside residential General Plan areas',11:'Other zones where the draft bars a battery'};
 const TCC={1:'#4cb849',2:'#c2e997',3:'#186e30',4:'#114621',5:'#83d468',6:'#659604',7:'#a04a50',10:'#de998e',11:'#b96664'};
 function tcs(c,d,g,exc){if(c>=1&&c<=6){if(d<g/10)return'set';if(c===6&&exc)return'exc';return'ok'}return c?'pro':'out'}
@@ -136,213 +227,370 @@ const dft=d=>d>=160?'1,600 ft or more':(d*10).toLocaleString()+' ft';
 const stepOf=g=>Math.round(g/100)-1;
 function tcTot(g,exc,M){const m=(M||TC.metrics)[stepOf(g)];let all=0;for(let k=1;k<=6;k++)all+=m[k];return{m,all,allowed:all-(exc?m[6]:0),out:m[1]+m[2]+m[4]}}
 const PROH=TC.prohibited.otherProhibited+TC.prohibited.ruralProhibited+TC.prohibited.residentialProhibited;
-const colR=s=>s>=70?'#22d3ee':s>=50?'#0ea5a4':'#3f6b73';
-const colA=s=>s>=80?'#f85149':s>=75?'#fb8500':s>=70?'#e3b341':s>=65?'#d4cb6a':'#59636e';
-const colP=t=>t===1?'#e879f9':t===2?'#fbbf24':'#5eead4';
-const BANDS={R:[[70,'70 and up','#22d3ee'],[50,'50 to 69','#0ea5a4'],[0,'Below 50','#3f6b73']],A:[[80,'80 and up','#f85149'],[75,'75 to 79','#fb8500'],[70,'70 to 74','#e3b341'],[65,'65 to 69','#d4cb6a'],[0,'Below 65','#59636e']],P:[[1,'Tier 1 filing','#e879f9'],[2,'Tier 2 grid queue','#fbbf24'],[3,'Tier 3 entity','#5eead4']]};
-const SV=()=>['R','A','P'].includes(st.v);
-const val=s=>st.v==='A'?s.a:st.v==='P'?s.sg:s.sc;
-const col=s=>st.v==='A'?colA(s.a):st.v==='P'?colP(s.tier):colR(s.sc);
-const band=s=>{if(st.v==='P')return s.tier;const b=BANDS[st.v==='A'?'A':'R'];const v=st.v==='A'?s.a:s.sc;for(const x of b)if(v>=x[0])return x[0]};
-function vis(){const q=st.q.toLowerCase();const sv=SV();return D.sites.filter(s=>{if(st.v==='P'&&!s.tier)return false;if(sv&&st.bands[band(s)]===false)return false;if(st.c&&s.c!==st.c)return false;if(q&&!(s.o.toLowerCase().includes(q)||s.c.toLowerCase().includes(q)||s.apn.some(a=>a.includes(q.replace(/-/g,'')))))return false;return true})}
-let VS=[];
-const KC={battery:'#e879f9',solar:'#f0c000',wind:'#5eead4',grid:'#ffffff',gas:'#fb8500',data:'#f85149',hydro:'#60a5fa',nuclear:'#9ca3af',other:'#9ca3af'};
-const OC={E:'#ff7a1a',U:'#f0c000',H:'#c084fc',C:'#6e7681'},ON={E:'Energy company (by name)',U:'Utility',H:'Shares the 1000 Pioneer Way address',C:'Inside a city, not drawn'};
-function chipBtn(html,on,fn){const b=document.createElement('button');b.className='chip';b.innerHTML=html;b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
-function chips(){const v=$('views');v.querySelectorAll('button').forEach(b=>b.remove());VIEWS.forEach(([k,n])=>v.appendChild(chipBtn(n,st.v===k,()=>{st.v=k;st.bands={};st.sel=null;$('pop').style.display='none';chips();refresh()})));
-const bd=$('bands');bd.innerHTML='';const B=BANDS[st.v];if(B){bd.innerHTML='<span class="lbl">'+(st.v==='P'?'Tier':'Score band')+'</span>';B.forEach(([k,n,c])=>bd.appendChild(chipBtn('<i style="background:'+c+'"></i>'+n,st.bands[k]!==false,()=>{st.bands[k]=st.bands[k]===false;chips();refresh()})))}
-const l=$('lay');l.querySelectorAll('button').forEach(b=>b.remove());LAY.forEach(([k,n,c])=>l.appendChild(chipBtn('<i style="background:'+c+'"></i>'+n,st.lay[k],()=>{st.lay[k]=!st.lay[k];chips();legend();draw()})))}
-function item(sc,c,t1,t2,fn,sel){const b=document.createElement('button');b.className='item'+(sel?' sel':'');b.innerHTML='<span class="sc" style="background:'+c+'">'+(sc===null?'':sc)+'</span><span class="meta"><div class="m1">'+esc(t1)+'</div><div class="m2">'+t2+'</div></span>';b.onclick=fn;return b}
-function tbl(head,rows){const t=document.createElement('table');t.innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>';return t}
-function councilStats(box){box.innerHTML='';const P=(h)=>{const p=document.createElement('p');p.style.margin='0 0 8px';p.innerHTML=h;box.appendChild(p)};
-if(st.tab==='inv'){const t=tcTot(st.g,st.exc),m=t.m,setb=TC.before-t.all,blocked=PROH+setb+(st.exc?m[6]:0);
-P('<span style="font-size:22px;font-weight:700;color:#e6edf3">'+f0(t.allowed)+' acres</span> where a battery application could be filed. Includes '+f0(m[3])+' military acres subject to agency approval.');
-P('<b>'+f0(t.out)+'</b> of those acres are outside Village and Semi-Rural Residential areas, not counting military land. '+(st.exc?'':'<b>'+f0(m[6])+'</b> are agricultural land (A70/A72) the General Plan designates as residential.'));
-const rows=[1,2,3,4,5,6].filter(k=>!(k===6&&st.exc)).map(k=>['<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+TCC[k]+';margin-right:6px"></i>'+TCN[k],f0(m[k])]);box.appendChild(tbl(['Battery allowed','Acres'],rows));
-const r2=[['<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#cc8077;margin-right:6px"></i>Inside the '+st.g.toLocaleString()+'-ft setback',f0(setb)]];if(st.exc)r2.push(['<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#a04a50;margin-right:6px"></i>'+TCN[6]+' (excluded)',f0(m[6])]);[7,10,11].forEach(k=>r2.push(['<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+TCC[k]+';margin-right:6px"></i>'+TCN[k],f0(TC.prohibited[k===7?'residentialProhibited':k===10?'ruralProhibited':'otherProhibited'])]));r2.push(['<b>Total not allowed</b>','<b>'+f0(blocked)+'</b>']);const t2=tbl(['Battery not allowed','Acres'],r2);t2.style.marginTop='10px';box.appendChild(t2);
-const dr=[1,2,3,4,5].map(n=>{const d=tcTot(st.g,st.exc,TC.dmetrics[n]);return['District '+n,f0(d.allowed),f0(d.m[6]),f0(d.m[3])]});const t3=tbl(['Supervisor district','Allowed','A70/A72 residential','Military'],dr);t3.style.marginTop='10px';box.appendChild(t3);
-P('<span style="display:block;margin-top:12px;color:#8b949e">By community: acres where a battery application could be filed under the County draft (100 ft) and under the Council recommendation (1,000 ft, A70/A72 on residential land excluded), counted here from the Council\'s inventory. Click a row to zoom.</span>');const ce=Object.entries(TC.comm).sort((a,b)=>b[1][0]-a[1][0]);const t4=tbl(['Community','Draft','Recommended','A70/A72 res.'],ce.map(([n,v])=>[esc(n),f0(v[0]),f0(v[1]),f0(v[2])]));box.appendChild(t4);[...t4.querySelectorAll('tbody tr')].forEach((tr,i)=>{tr.className='cr';tr.onclick=()=>{const p=D.cpa.filter(x=>x.n===ce[i][0]);if(p.length)fit(bb(p.flatMap(x=>x.R)),40)}})}
-else{const a=TC.rmetrics.acres,u=TC.rmetrics.units,rec=st.exc;
-P('<span style="font-size:22px;font-weight:700;color:#e6edf3">'+(100*a.a70/a.total).toFixed(0)+'%</span> of Village and Semi-Rural Residential land is zoned agricultural (A70/A72): '+f0(a.a70)+' of '+f0(a.total)+' acres.');
-P('<b>'+f0(u.a70)+'</b> homes sit on that land, out of '+f0(u.total)+' in those residential areas. '+(rec?'Under the Council recommendation a battery would be barred there.':'Under the County draft a battery application could be filed there.'));
-box.appendChild(tbl(['Residential land','Acres','Homes'],[['<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+(rec?'#a04a50':'#659604')+';margin-right:6px"></i>Agricultural zoning (A70/A72)',f0(a.a70),f0(u.a70)],['<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#83d468;margin-right:6px"></i>Other eligible zoning',f0(a.eligible-a.a70),f0(u.eligible-u.a70)],['<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#cc8077;margin-right:6px"></i>Zones where the draft bars a battery',f0(a.prohibited),f0(u.prohibited)]]));
-const dr=[1,2,3,4,5].map(n=>{const d=TC.rdm[n];return['District '+n,f0(d.acres.a70),f0(d.units.a70),f0(d.units.total)]});const t3=tbl(['Supervisor district','A70/A72 acres','Homes on it','All homes'],dr);t3.style.marginTop='10px';box.appendChild(t3)}}
-function councilPanel(L,S){S.innerHTML='The Elfin Forest / Harmony Grove Town Council siting review, loaded from the Council\'s own data (updated Dec 17, 2026). Zoom in for every parcel.';const dv=document.createElement('div');dv.style.cssText='padding:10px 16px;font-size:12px;line-height:1.55;color:#c9d1d9';
-const r1=document.createElement('div');r1.className='row';r1.style.marginBottom='8px';[['inv','Potential sites allowed'],['res','Residential zoning']].forEach(([k,n])=>r1.appendChild(chipBtn(n,st.tab===k,()=>{st.tab=k;st.only=false;refresh()})));dv.appendChild(r1);
-const r2=document.createElement('div');r2.className='row';r2.style.marginBottom='8px';const isD=st.g===100&&!st.exc,isR=st.g===1000&&st.exc;r2.appendChild(chipBtn('County Draft',isD,()=>{st.g=100;st.exc=false;refresh()}));r2.appendChild(chipBtn('Council recommendation',isR,()=>{st.g=1000;st.exc=true;refresh()}));dv.appendChild(r2);
-const box=document.createElement('div');
-if(st.tab==='inv'){const c=document.createElement('div');c.style.cssText='margin:4px 0 10px;padding:8px 10px;border:1px solid #222c3a;border-radius:6px';c.innerHTML='<label for="gs" style="display:flex;justify-content:space-between"><span>Setback from homes, schools and sensitive uses</span><b id="gl">'+st.g.toLocaleString()+' ft</b></label><input id="gs" type="range" min="100" max="1600" step="100" value="'+st.g+'" style="width:100%"><label style="display:block;margin-top:6px"><input type="checkbox" id="gx"'+(st.exc?' checked':'')+'> Exclude A70/A72 on residential land</label><label style="display:block;margin-top:4px"><input type="checkbox" id="go"'+(st.only?' checked':'')+'> Show only land that changes from the draft</label>';dv.appendChild(c);
-c.querySelector('#gs').oninput=e=>{st.g=+e.target.value;c.querySelector('#gl').textContent=st.g.toLocaleString()+' ft';councilStats(box);draw()};c.querySelector('#gs').onchange=()=>refresh();c.querySelector('#gx').onchange=e=>{st.exc=e.target.checked;refresh()};c.querySelector('#go').onchange=e=>{st.only=e.target.checked;legend();draw()}}
-dv.appendChild(box);councilStats(box);
-const z=D.zs;const n=document.createElement('div');n.innerHTML='<p style="margin:10px 0 8px;color:#8b949e">The County draft relies on County Fire guidelines, which set 100 feet from lot lines for residential, educational and institutional uses. The Council models that as 100 feet from mapped homes, schools, care facilities, hospitals and County sensitive uses, and recommends 1,000 feet with A70/A72 on residential land excluded. Its inventory removes flood zones, water, conserved land, open-space easements and parks, on 50-foot cells; the map here shows it on 60-metre cells. These are estimates of potential acreage. No project approval or availability is assumed.</p><p style="margin:0 0 8px;color:#8b949e">Homes within 1,000 feet of land where a battery could be filed, counted here from parcel centers against the Council inventory: '+f0(TC.hn.d)+' of '+f0(TC.hn.t)+' under the County draft and '+f0(TC.hn.r)+' under the Council recommendation. The Council\'s published count under the draft is 118,943 homes within 1,000 feet of a potential 12 MWh site.</p><p style="margin:0 0 8px;color:#8b949e">Independent check from County layers for this map: '+z.vsPct+'% of that residential land zoned A70/A72, and '+f0(z.hAR)+' homes on it.</p><p style="margin:0 0 8px"><button class="chip" id="zseg">Zoom to the former Seguro site</button></p><p style="margin:0;color:#8b949e">Council sources: '+Object.entries(TC.sources).map(([k,u])=>'<a style="color:#58a6ff" href="'+esc(u)+'">'+esc(k)+'</a>').join(', ')+'.</p>';dv.appendChild(n);L.appendChild(dv);n.querySelector('#zseg').onclick=()=>{const B=SEGB,m=2500;fit([B[0]-m,B[1]-m,B[2]+m,B[3]+m],30)}}
-function gqPanel(L,S){const T=GQ.tot;S.innerHTML='Where developers have asked to connect. CAISO queue read '+GQ.run+'. SDG&amp;E distribution queue as of '+GQ.sd+'.';
-const dv=document.createElement('div');dv.style.cssText='padding:10px 16px 6px;font-size:12px;line-height:1.55;color:#c9d1d9';
-dv.innerHTML='<p style="margin:0 0 8px"><span style="font-size:22px;font-weight:700;color:#e6edf3">'+T.an+'</span> active or new requests with storage: '+T.ca+' active in the CAISO queue ('+T.abmw.toLocaleString()+' MW of battery), '+T.n5+' filed in October 2026 ('+T.nmw.toLocaleString()+' MW) and '+T.da+' on SDG&amp;E\'s distribution system.</p><p style="margin:0 0 8px"><b>'+T.cw25+'</b> storage requests have left the CAISO queue since January 2025 ('+T.mw25.toLocaleString()+' MW). Seguro Storage left on Jan 7, 2026.</p><p style="margin:0 0 8px">On the distribution system, <b>'+T.dw+'</b> of '+T.dn+' storage requests were withdrawn. <b>'+T.d3+'</b> of the '+T.dn+' were 3 MW. A 3 MW battery with four hours of storage is 12 MWh, the top of the draft\'s Tier 1.</p><p style="margin:0;color:#8b949e">A request names a station or a line, not a parcel. Rings on the map are stations. Sites within a mile of a busy station are Tier 2 under Pre-app signals ('+T.t2+' sites).</p>';
-L.appendChild(dv);
-const hd=t=>{const h=document.createElement('div');h.className='lbl';h.style.cssText='padding:10px 16px 4px';h.textContent=t;L.appendChild(h)};
-const A=[];for(const p of GQ.pts){for(const r of p.a)A.push([r[3],p,r[0],'CAISO active &middot; '+esc(r[2])+' &middot; '+r[3].toLocaleString()+' MW &middot; '+esc(p.n)+' &middot; on line '+dt(r[4])]);for(const r of p.nw)A.push([r[3],p,r[0],'Filed Oct 2026 &middot; '+esc(r[2])+' &middot; '+r[3].toLocaleString()+' MW &middot; '+esc(p.n)]);for(const r of p.da)A.push([r[3],p,'Queue '+r[0]+' ('+r[1]+')','SDG&amp;E distribution &middot; '+KN[r[2]]+' &middot; '+r[3]+' MW &middot; '+esc(p.n)])}
-hd('Active and new requests');A.sort((a,b)=>b[0]-a[0]).forEach(a=>L.appendChild(item(null,'#ff4fd8',a[2],a[3],()=>pick(a[1],true),st.sel===a[1])));
-hd('Stations by storage requests since 2019');GQ.pts.filter(p=>p.s19>0).sort((a,b)=>b.s19-a.s19||b.smw-a.smw).forEach(p=>L.appendChild(item(p.s19,p.act?'#ff4fd8':'#b7791f',p.n,(esc(p.cm)||'No plan area')+' &middot; '+p.smw.toLocaleString()+' MW &middot; '+(p.act?p.act+' active or new':'none active'),()=>pick(p,true),st.sel===p)));
-const d=document.createElement('details');d.style.cssText='margin:8px 16px 12px;font-size:12px;color:#c9d1d9';d.innerHTML='<summary style="cursor:pointer;color:#8b949e">'+(GQ.u.length+GQ.ud.reduce((t,x)=>t+x[2],0))+' requests with no mapped station</summary>'+GQ.u.map(r=>'<p style="margin:6px 0 0">'+esc(r[1])+': '+esc(r[3])+', '+r[4]+' MW, '+({W:'withdrawn',A:'active',C:'completed',N:'new'}[r[5]])+' '+dt(r[6])+', at '+esc(r[0])+'</p>').join('')+GQ.ud.map(r=>'<p style="margin:6px 0 0">SDG&amp;E distribution, '+esc(r[0])+': '+r[2]+' storage request'+(r[2]>1?'s':'')+', '+r[3]+' MW, '+({W:'withdrawn',A:'active',C:'completed'}[r[1]])+'</p>').join('');L.appendChild(d)}
-function refresh(){VS=vis();const L=$('list');L.innerHTML='';const S=$('stats');
-if(SV()){const a=VS.slice().sort((x,y)=>val(y)-val(x)||y.ea-x.ea);S.innerHTML='<b>'+a.length.toLocaleString()+'</b> sites, <b>'+f0(a.reduce((t,s)=>t+s.ea,0))+'</b> eligible acres';a.forEach(s=>L.appendChild(item(val(s),col(s),s.o,esc(s.c)+' &middot; '+s.ea.toLocaleString()+' ac &middot; '+s.z+(s.de===0?' &middot; project on this land':'')+(s.t==='E'?' &middot; energy company':''),()=>pick(s,true),st.sel===s)))}
-else if(st.v==='J'){const q=st.q.toLowerCase();const a=D.proj.filter(p=>!q||p.n.toLowerCase().includes(q)).sort((x,y)=>(y.y1||0)-(x.y1||0));const b=D.plants.filter(p=>!q||p.n.toLowerCase().includes(q)).sort((x,y)=>x.ret-y.ret||(y.mw||0)-(x.mw||0));S.innerHTML='<b>'+a.length+'</b> projects in County permit records and <b>'+b.length+'</b> power plants on the California Energy Commission list ('+b.filter(p=>p.k==='battery'&&!p.ret).length+' operating battery plants)';a.forEach(p=>L.appendChild(item(null,KC[p.k]||'#1f6feb',p.n,'County filing &middot; '+esc(p.st)+' &middot; '+p.rec+' &middot; '+p.nr+' record'+(p.nr>1?'s':'')+(p.y0?' &middot; '+p.y0+(p.y1!==p.y0?' to '+p.y1:''):''),()=>pick(p,true),st.sel===p)));b.forEach(p=>L.appendChild(item(null,p.ret?'#3b434d':(KC[p.k]||'#6e7681'),p.n,(p.ret?'Retired ':'Operating ')+esc(p.src.toLowerCase())+' plant'+(p.mw?' &middot; '+p.mw+' MW':'')+(p.yr?' &middot; '+p.yr:''),()=>pick(p,true),st.sel===p)))}
-else if(st.v==='O'){const a=D.own.concat(D.ownc).sort((x,y)=>y.ac-x.ac);S.innerHTML='<b>'+a.length+'</b> landholders: energy companies and utilities by name, companies sharing the 1000 Pioneer Way address, and energy companies holding land inside cities';a.forEach(o=>L.appendChild(item(null,OC[o.t],o.o,ON[o.t]+' &middot; '+o.n+' parcel'+(o.n>1?'s':'')+' &middot; '+o.ac.toLocaleString()+' ac &middot; '+esc(o.c),()=>pick(o,true),st.sel===o)))}
-else if(st.v==='Z'){councilPanel(L,S)}
-else if(st.v==='G'){gqPanel(L,S)}
-else{S.innerHTML='Homes within 1,000 feet of land the draft leaves open, by community. Queue is storage requests since 2019 at stations there. Click a header to sort, a row to zoom.';const hs=[['n','Community'],['h','Homes'],['pc','% near'],['s','Sites'],['mx','Top'],['q','Queue'],['ea','Open acres']];const t=document.createElement('table');t.innerHTML='<thead><tr>'+hs.map(h=>'<th data-k="'+h[0]+'">'+h[1]+'</th>').join('')+'</tr></thead>';const tb=document.createElement('tbody');D.comm.slice().sort((a,b)=>st.sort==='n'?st.dir*a.n.localeCompare(b.n):st.dir*(a[st.sort]-b[st.sort])).forEach(c=>{const r=document.createElement('tr');r.className='cr';r.innerHTML='<td>'+esc(c.n)+'</td><td>'+(c.h?c.h.toLocaleString():'under 20')+'</td><td>'+(c.h?c.pc+'%':'')+'</td><td>'+c.s+'</td><td>'+(c.mx||'')+'</td><td>'+(c.q||'')+'</td><td>'+(c.ea==null?'':c.ea.toLocaleString())+'</td>';r.onclick=()=>{const p=D.cpa.filter(x=>x.n===c.n);if(p.length)fit(bb(p.flatMap(x=>x.R)),40)};tb.appendChild(r)});t.appendChild(tb);t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;st.dir=st.sort===k?-st.dir:(k==='n'?1:-1);st.sort=k;refresh()});L.appendChild(t)}
-legend();draw()}
-function legend(){let h='';const li=(c,t)=>'<div><i style="background:'+c+'"></i>'+t+'</div>';const B=BANDS[st.v];if(B)h+=B.map(b=>li(b[2],b[1])).join('');else if(st.v==='J')h+=['battery','solar','wind','gas','grid','data'].map(k=>li(KC[k],k==='grid'?'Substation or grid':k==='data'?'Data center':k[0].toUpperCase()+k.slice(1))).join('');else if(st.v==='O')h+=li(OC.E,'Energy company')+li(OC.U,'SDG&amp;E')+li(OC.H,'1000 Pioneer Way address');
-if(st.v==='Z'&&st.tab==='res')h+=li(st.exc?'#a04a50':'#659604','A70/A72 on residential land')+li('#83d468','Other eligible zoning')+li('#cc8077','Battery barred');
-else if(st.v==='Z'||st.lay.zone){if(st.only&&st.v==='Z')h+=li('#a04a50','Removed by distance')+li('#de998e','Removed by A70/A72 exclusion');else h+=li('#114621','Allowed: rural land')+li('#659604','Allowed: A70/A72 residential')+li('#4cb849','Allowed: commercial, industrial')+li('#186e30','Military, for consultation')+li('#cc8077','Inside the setback')+li('#b96664','Zone bars a battery')}
-if(st.lay.par||st.v==='Z')h+=li('#7ee081','Parcel: allowed')+li('#ffb057','Parcel: setback or excluded')+li('#ff7b7b','Parcel: zone bars it')+li('#7d8590','Parcel: not in inventory');
-if(gqOn())h+=li('#ff4fd8','Station: active or new request')+li('#fbbf24','Station: storage requests since 2019')+li('#8b949e','Station: older requests only');
-h+=li('#2a3038','City (not scored)');$('leg').innerHTML=h}
-const gqOn=()=>st.lay.gq||st.v==='G'||st.v==='P';const gqC=p=>p.act?'#ff4fd8':p.s19?'#fbbf24':'#8b949e';const gqR=p=>5+Math.min(13,Math.sqrt(p.s19||1)*1.9);
+
+/* ---- state ---- */
+const TABS=[['projects','Projects'],['sites','Likely sites'],['grid','Grid requests'],['owners','Energy landowners'],['rules','Battery rules'],['communities','Communities']];
+const st={tab:'projects',q:'',c:'',type:'',sts:{rev:1,app:1,con:1,op:1,stop:1},suits:false,minor:false,closed:false,rank:'fit',bands:{2:false},cap:150,
+  lay:{lines:1,subs:0,proj:0,sch:0,fire:0,well:0,res:1},sel:null,area:null,k:0,tx:0,ty:0,sort:'h',dir:-1,map:'inv',g:100,exc:false,only:false};
+const LAY=[['lines','Power lines',lineSw('#c9a73f',2),'Existing high-voltage lines'],['subs','Substations',sw('background:'+K.grid+';width:8px;height:8px;border-radius:1px;margin:0 7px'),'Existing substations'],['proj','Projects',sw('background:'+K.on+';border-radius:50%;width:9px;height:9px;margin:0 7px 0 6px'),'Energy projects, larger ones only'],['sch','Schools','<svg width="22" height="12" aria-hidden="true"><path d="M11 1l5 9H6z" fill="#fff"/></svg>','Schools outside city limits'],['fire','Very High fire',sw('background:#5a2a2c;width:18px;margin:0 2px'),'Very High fire hazard zone, state responsibility areas'],['well','Wells only',sw('background:repeating-linear-gradient(45deg,#5b6675 0 1.500px,#161c24 1.500px 5px);width:18px;margin:0 2px'),'Outside the Water Authority service area, so no imported water'],['res','Reservations',sw('border:1.500px dashed #a3adb9;width:18px;margin:0 2px'),'Tribal reservations']];
+const RANK={fit:{n:'Fits past energy sites',v:s=>s.sc,max:90,cuts:[70,50,0]},easy:{n:'Easiest for a developer',v:s=>s.a,max:100,cuts:[75,65,0]},signs:{n:'Early signs',v:s=>s.sg}};
+const VC=[K.v3,K.v2,K.v1];
+const BN={fit:['High, 70 and up','Medium, 50 to 69','Low, under 50'],easy:['High, 75 and up','Medium, 65 to 74','Low, under 65'],signs:['Recent County filing','Near a busy grid station','Recent purchase or out-of-state owner']};
+const band=s=>{if(st.rank==='signs')return s.tier?s.tier-1:-1;const c=RANK[st.rank].cuts,v=RANK[st.rank].v(s);return v>=c[0]?0:v>=c[1]?1:2};
+const val=s=>RANK[st.rank].v(s);
+const col=s=>VC[band(s)]||'#59636e';
+const norm=q=>q.toLowerCase().replace(/[’']/g,'').trim();
+const inC=(p,c)=>p.cm===c||p.ca===c||(p.cas||[]).includes(c);
+/* a search looks through every plant, small and closed ones too */
+function projMatch(p,skip){const q=norm(st.q);if(st.suits&&!p.l)return false;if(st.type&&p.k!==st.type)return false;if(st.c&&!inC(p,st.c))return false;
+  if(q)return p.hay.includes(q)&&(skip||p.s==='closed'||!!st.sts[p.s]);
+  if(p.s==='closed')return st.closed;if(p.mi&&!st.minor)return false;return skip||!!st.sts[p.s]}
+function siteMatch(s,skip){const b=band(s);if(b<0)return false;const q=norm(st.q);if(!skip&&!q&&st.bands[b]===false)return false;if(st.c&&s.c!==st.c)return false;if(q&&!(s.o.toLowerCase().replace(/[’']/g,'').includes(q)||s.c.toLowerCase().includes(q)||s.apn.some(a=>a.includes(q.replace(/-/g,'')))))return false;return true}
+let MP=[],MS=[],VER=0;
+/* ---- small builders ---- */
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+function chipBtn(html,on,fn,cls){const b=el('button','chip'+(cls?' '+cls:''),html);b.type='button';b.setAttribute('aria-pressed',!!on);b.onclick=fn;return b}
+function check(sym,name,n,on,fn){const l=el('label','ck'),i=el('input');i.type='checkbox';i.checked=!!on;i.onchange=()=>fn(i.checked);l.appendChild(i);l.insertAdjacentHTML('beforeend',sym+'<span>'+name+(n==null?'':' <em>'+n.toLocaleString()+'</em>')+'</span>');return l}
+function tbl(head,rows){const t=el('table');t.innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>';return t}
+function item(o,icon,t1,t2){const b=el('button','item'+(st.sel===o?' sel':''),icon+'<span class="meta"><span class="m1">'+t1+'</span><span class="m2">'+t2+'</span></span>');b.type='button';b.onclick=()=>pick(o,true);b._o=o;return b}
+const suitTag=p=>p.suit?'<span class="suit'+(p.open?' o':'')+'">'+(p.open?'Lawsuit open':'Lawsuit decided')+'</span>':'';
+const stName=p=>p.s==='closed'?'Closed'+(p.cl?' '+esc(p.cl):''):ST[p.s].n;
+const sizeOf=p=>p.z||(p.mw?p.mw.toLocaleString()+' MW':'')||p.ls||'';
+const lsize=p=>p.ls||(p.mw&&!/not stated/i.test(p.z||'')?p.mw.toLocaleString()+' MW':'');
+
+/* ---- tabs ---- */
+function tabs(){const t=$('tabs');t.innerHTML='';for(const[k,n]of TABS){const b=el('button','tab',n);b.type='button';b.id='tab-'+k;b.setAttribute('role','tab');b.setAttribute('aria-selected',st.tab===k);b.onclick=()=>go(k);t.appendChild(b)}}
+function go(k,keep){if(st.tab!==k){st.tab=k;st.q='';st.cap=150;if(!keep)closeCard(true);const cs=commList();if(st.c&&!cs.some(c=>c[0]===st.c))st.c='';tabs();controls();(PHONE()?$('side'):$('body')).scrollTop=0;const s=$('tab-'+k);if(s&&PHONE())s.scrollIntoView({block:'nearest',inline:'center'})}
+  setHash();refresh()}
+function setHash(){const h=st.sel&&st.sel.kind==='project'?'#p='+st.sel.id:'#'+st.tab;if(location.hash!==h)try{history.replaceState(null,'',h)}catch(e){}}
+
+/* ---- controls above the list ---- */
+function commList(){const m=new Map(),add=(c,g)=>{if(c)m.set(c,[c,(m.get(c)||[0,0])[1]+1,g])};
+  if(st.tab==='projects')PJ.forEach(p=>{if(p.s==='closed'?!st.closed:p.mi&&!st.minor)return;new Set(p.cas||[p.ca||p.cm]).forEach(c=>add(c,p.ci?1:0))});
+  else if(st.tab==='sites')D.sites.forEach(s=>add(s.c,0));
+  else if(st.tab==='grid')GQ.pts.forEach(p=>add(p.cm,0));
+  else if(st.tab==='owners')D.own.forEach(o=>o.c.split(', ').forEach(c=>add(c,0)));
+  return[...m.values()].sort((a,b)=>a[2]-b[2]||a[0].localeCompare(b[0]))}
+const LEAD={projects:'Energy projects by status. Click one for what happened, lawsuits, County records and sources.',
+sites:'Company-held land that fits the pattern of past energy sites. This is a prediction. It is not evidence that any owner plans anything.',
+grid:'Where developers have asked to connect to the grid. A request names a station or a line, never a parcel, and most are withdrawn.',
+owners:'Land held by energy companies and SDG&amp;E, by the owner name on the assessor roll. Outlined land belongs to companies that share an El Cajon mailing address, 1000 Pioneer Way, with Innovative Solar Energy Inc. and Rough Acres Foundation.',
+rules:'Where the County’s Nov 30, 2026 draft battery ordinance would let a company apply. The map is the Elfin Forest / Harmony Grove Town Council’s own data, updated Dec 17, 2026.',
+communities:'Homes within 1,000 feet of land the draft battery ordinance leaves open. Click a heading to sort or a row to zoom.'};
+function controls(){const c=$('ctl');c.innerHTML='';c.appendChild(el('p','lead',LEAD[st.tab]));
+  if(st.tab==='projects'){const g=el('div','cks');g.id='cks';c.appendChild(g)}
+  if(st.tab==='sites'){const r=el('div','row'),l=el('label','lbl','Rank by');l.htmlFor='rk';const s=el('select');s.id='rk';for(const k in RANK)s.appendChild(new Option(RANK[k].n,k));s.value=st.rank;s.onchange=()=>{st.rank=s.value;st.bands={2:false};st.cap=150;refresh()};r.appendChild(l);r.appendChild(s);c.appendChild(r);const g=el('div','cks one');g.id='cks';c.appendChild(g)}
+  if(['projects','sites','grid','owners'].includes(st.tab)){const r=el('div','row');const i=el('input');i.type='search';i.id='q';i.value=st.q;i.placeholder={projects:'Search name, company or record',sites:'Search owner, community or parcel number',grid:'Search station or project',owners:'Search owner'}[st.tab];i.setAttribute('aria-label',i.placeholder);i.oninput=()=>{st.q=i.value;st.cap=150;refresh()};r.appendChild(i);c.appendChild(r);
+    const r2=el('div','row');
+    if(st.tab==='projects'){const s=el('select');s.id='ty';s.setAttribute('aria-label','Type of project');s.appendChild(new Option('All types',''));for(const k of['battery','solar','wind','gas','grid','data','hydro','other'])s.appendChild(new Option(KT[k],k));s.value=st.type;s.onchange=()=>{st.type=s.value;refresh()};r2.appendChild(s)}
+    const s=el('select');s.id='cs';s.setAttribute('aria-label','Community');s.appendChild(new Option('All communities',''));let og=null,last=-1;for(const[n,k,g]of commList()){if(g!==last){og=document.createElement('optgroup');og.label=g?'Inside cities':'Unincorporated';s.appendChild(og);last=g}og.appendChild(new Option(n,n))}s.value=st.c;s.onchange=()=>{st.c=s.value;st.cap=150;refresh();zoomComm(st.c)};r2.appendChild(s);c.appendChild(r2)}}
+function zoomComm(c){if(!c){fit(ALLB,20);return}const p=D.cpa.filter(x=>x.n===c).concat(D.muni.filter(x=>x.n===c));if(p.length)fit(bb(p.flatMap(x=>x.R)),40)}
+function checks(){const g=$('cks');if(!g)return;g.innerHTML='';
+  if(st.tab==='projects'){for(const s of ORDER.slice(0,5)){const n=PJ.filter(p=>p.s===s&&projMatch(p,true)).length;g.appendChild(check(sym(s,'',0,18),ST[s].n,n,st.sts[s],v=>{st.sts[s]=v;refresh()}))}
+    g.appendChild(check(ring(1,18),'Only with lawsuits',null,st.suits,v=>{st.suits=v;refresh()}));
+    g.appendChild(check('','Add small and in-city plants',null,st.minor,v=>{st.minor=v;controls();refresh()}));
+    g.appendChild(check('','Add closed plants',null,st.closed,v=>{st.closed=v;controls();refresh()}))}
+  else if(st.tab==='sites'){BN[st.rank].forEach((n,b)=>{const c=D.sites.filter(s=>band(s)===b&&siteMatch(s,true)).length;g.appendChild(check(sw('background:'+VC[b]),n,c,st.bands[b]!==false,v=>{st.bands[b]=v;refresh()}))})}}
+
+/* ---- list ---- */
+function refresh(){VER++;MP=PJ.filter(p=>projMatch(p)).sort((a,b)=>a.pri-b.pri);if(st.sel&&st.sel.kind==='project'&&!MP.includes(st.sel))MP.push(st.sel);
+  MS=st.tab==='sites'?D.sites.filter(s=>siteMatch(s)):[];
+  checks();const L=$('list'),S=$('stats');L.innerHTML='';S.innerHTML='';({projects:lsProjects,sites:lsSites,grid:lsGrid,owners:lsOwners,rules:lsRules,communities:lsComm})[st.tab](L,S);S.style.display=S.innerHTML?'':'none';key();draw()}
+const group=(L,h)=>L.appendChild(el('div','gh',h));
+function lsProjects(L,S){const a=PJ.filter(p=>projMatch(p));const o=a.filter(p=>p.open).length,d=a.filter(p=>p.suit===1).length;
+  S.innerHTML='<b>'+pl(a.length,'project')+'</b>. '+(o?pl(o,'open lawsuit')+'. ':'')+(d?d+' with a decided lawsuit. ':'')+(st.q?'Search covers small and closed plants too.':'');
+  if(!a.length){L.appendChild(el('p','none','Nothing matches. Clear the search or turn a status back on.'));return}
+  for(const s of ORDER){const g=a.filter(p=>p.s===s).sort((x,y)=>(y.open-x.open)||(!!x.mi-!!y.mi)||((y.mw||0)-(x.mw||0))||x.n.localeCompare(y.n));if(!g.length)continue;group(L,sym(s,'',0,18)+ST[s].n+' <span>'+g.length+'</span>');
+    g.forEach(p=>{const z=lsize(p);L.appendChild(item(p,sym(p.s,p.k,p.suit,24),esc(p.n)+suitTag(p),(p.sl?esc(p.sl)+' &middot; ':'')+esc(p.t)+(z?' &middot; '+esc(z):'')+' &middot; '+esc(p.cm||'')))})}}
+function more(L,n){if(n>st.cap){const b=el('button','more','Show '+Math.min(300,n-st.cap)+' more of '+(n-st.cap).toLocaleString());b.type='button';b.onclick=()=>{st.cap+=300;const e=PHONE()?$('side'):$('body'),y=e.scrollTop;refresh();e.scrollTop=y};L.appendChild(b)}}
+function lsSites(L,S){const a=MS.slice().sort((x,y)=>(st.rank==='signs'?x.tier-y.tier:0)||val(y)-val(x)||y.ea-x.ea);
+  S.innerHTML='<b>'+pl(a.length,'site')+'</b>, <b>'+f0(a.reduce((t,s)=>t+s.ea,0))+'</b> eligible acres. '+(st.rank==='signs'?'':'The number is the score, out of '+RANK[st.rank].max+'.')+(st.q?' Search covers every level.':'');
+  if(!a.length){L.appendChild(el('p','none','No site matches. Clear the search or turn a level back on.'));return}
+  a.slice(0,st.cap).forEach(s=>L.appendChild(item(s,'<span class="sc" style="background:'+col(s)+(band(s)===2?';color:#fff':'')+'">'+(st.rank==='signs'?'':val(s))+'</span>',esc(s.o),(st.rank==='signs'?BN.signs[band(s)]+' &middot; ':'')+esc(s.c)+' &middot; '+s.ea.toLocaleString()+' ac &middot; '+s.z+(s.de===0?' &middot; energy project on this land':'')+(s.t==='E'?' &middot; energy company':''))));more(L,a.length)}
+const gStat=p=>p.act?'act':p.s19?'rec':'old';
+const GC={act:K.grid,rec:'#a88a3a',old:'#8b96a5'},GN={act:'Active or new request',rec:'Requests since 2019, none active',old:'Older requests only'};
+const gSw=k=>'<svg width="22" height="18" aria-hidden="true"><circle cx="11" cy="9" r="6.500" fill="'+GC[k]+'44" stroke="'+GC[k]+'" stroke-width="2"/>'+(k==='act'?'<circle cx="11" cy="9" r="2.600" fill="'+GC[k]+'"/>':'')+'</svg>';
+function lsGrid(L,S){const T=GQ.tot,q=norm(st.q),ok=(p,t)=>(!st.c||p.cm===st.c)&&(!q||(p.n+' '+t).toLowerCase().replace(/[’']/g,'').includes(q));
+  const dv=el('div','prose');if(!q&&!st.c)dv.innerHTML='<p><b class="big">'+T.an+'</b> active or new requests with storage: '+T.ca+' active in the state grid operator’s queue ('+T.abmw.toLocaleString()+' MW of battery), '+T.n5+' filed in October 2026 ('+T.nmw.toLocaleString()+' MW) and '+T.da+' on SDG&amp;E’s local system.</p><p><b>'+T.cw25+'</b> storage requests have left the state queue since January 2025 ('+T.mw25.toLocaleString()+' MW). Seguro Storage left on Jan 7, 2026.</p><p>On SDG&amp;E’s local system, <b>'+T.dw+'</b> of '+T.dn+' storage requests were withdrawn. <b>'+T.d3+'</b> of the '+T.dn+' were 3 MW. A 3 MW battery with four hours of storage is 12 MWh, the top of the draft ordinance’s Tier 1.</p><p class="fine">State queue read '+GQ.run+'. SDG&amp;E list as of '+GQ.sd+'.</p>';if(dv.innerHTML)L.appendChild(dv);
+  const A=[];for(const p of GQ.pts){for(const r of p.a)A.push([r[3],p,r[0],'Active &middot; '+esc(r[2])+' &middot; '+r[3].toLocaleString()+' MW &middot; '+esc(p.n)+' &middot; on line '+dt(r[4])]);for(const r of p.nw)A.push([r[3],p,r[0],'Filed Oct 2026 &middot; '+esc(r[2])+' &middot; '+r[3].toLocaleString()+' MW &middot; '+esc(p.n)]);for(const r of p.da)A.push([r[3],p,'SDG&E queue '+r[0]+' ('+r[1]+')','Active, local system &middot; '+KN[r[2]]+' &middot; '+r[3]+' MW &middot; '+esc(p.n)])}
+  const a=A.filter(x=>ok(x[1],x[2])).sort((x,y)=>y[0]-x[0]);if(a.length){group(L,gSw('act')+'Active and new requests <span>'+a.length+'</span>');a.forEach(x=>L.appendChild(item(x[1],gSw('act'),esc(x[2]),x[3])))}
+  const b=GQ.pts.filter(p=>p.s19>0&&ok(p,'')).sort((x,y)=>y.s19-x.s19||y.smw-x.smw);if(b.length){group(L,'Stations by storage requests since 2019 <span>'+b.length+'</span>');b.forEach(p=>L.appendChild(item(p,gSw(gStat(p)),esc(p.n),pl(p.s19,'request')+', '+p.smw.toLocaleString()+' MW &middot; '+(p.act?p.act+' active or new':'none active')+(p.cm?' &middot; '+esc(p.cm):''))))}
+  if(!a.length&&!b.length)L.appendChild(el('p','none','No request matches.'));
+  if(!q&&!st.c){const d=el('details','in2');d.innerHTML='<summary>'+(GQ.u.length+GQ.ud.reduce((t,x)=>t+x[2],0))+' requests with no mapped station</summary><div>'+GQ.u.map(r=>'<p>'+esc(r[1])+': '+esc(r[3])+', '+r[4]+' MW, '+({W:'withdrawn',A:'active',C:'completed',N:'new'}[r[5]])+' '+dt(r[6])+', at '+esc(r[0])+'</p>').join('')+GQ.ud.map(r=>'<p>SDG&amp;E local system, '+esc(r[0])+': '+pl(r[2],'storage request')+', '+r[3]+' MW, '+({W:'withdrawn',A:'active',C:'completed'}[r[1]])+'</p>').join('')+'</div>';L.appendChild(d)}}
+const OC={E:K.land,U:K.grid,H:K.land,C:'#8b96a5'},ON={E:'Energy company, by name',U:'Utility',H:'Shares the 1000 Pioneer Way address',C:'Inside a city, not on the map'};
+const oSw=t=>t==='C'?sw('border:1.500px solid #8b96a5;margin:3px 5px'):t==='H'?sw('border:2px solid '+K.land+';margin:3px 5px'):sw('background:'+OC[t]+';margin:3px 5px');
+function lsOwners(L,S){const q=norm(st.q);const a=D.own.concat(D.ownc).filter(o=>(!q||(o.o+' '+o.c).toLowerCase().includes(q))&&(!st.c||o.c.split(', ').includes(st.c)));S.innerHTML='<b>'+pl(a.length,'landholder')+'</b>. A name or a shared address is a lead, not proof of any plan.';
+  for(const[t,n]of[['E','Energy companies, by name'],['U','Utility'],['H','Companies sharing the 1000 Pioneer Way address'],['C','Energy companies inside cities']]){const g=a.filter(o=>o.t===t).sort((x,y)=>y.ac-x.ac);if(!g.length)continue;group(L,oSw(t)+n+' <span>'+g.length+'</span>');g.forEach(o=>L.appendChild(item(o,oSw(t),esc(o.o),pl(o.n,'parcel')+(o.ac?' &middot; '+o.ac.toLocaleString()+' ac':'')+' &middot; '+esc(o.c))))}
+  if(!a.length)L.appendChild(el('p','none','No owner matches.'))}
+const dot=c=>'<i class="dot" style="background:'+c+'"></i>';
+function councilStats(box){box.innerHTML='';const P=h=>box.appendChild(el('p','',h));
+  if(st.map==='inv'){const t=tcTot(st.g,st.exc),m=t.m,setb=TC.before-t.all,blocked=PROH+setb+(st.exc?m[6]:0);
+    P('<b class="big">'+f0(t.allowed)+' acres</b> where a battery application could be filed. Includes '+f0(m[3])+' military acres subject to agency approval.');
+    P('<b>'+f0(t.out)+'</b> of those acres are outside Village and Semi-Rural Residential areas, not counting military land. '+(st.exc?'':'<b>'+f0(m[6])+'</b> are agricultural land (A70/A72) the General Plan designates as residential.'));
+    box.appendChild(tbl(['Battery allowed','Acres'],[1,2,3,4,5,6].filter(k=>!(k===6&&st.exc)).map(k=>[dot(TCC[k])+TCN[k],f0(m[k])])));
+    const r2=[[dot('#cc8077')+'Inside the '+st.g.toLocaleString()+'-ft setback',f0(setb)]];if(st.exc)r2.push([dot('#a04a50')+TCN[6]+' (excluded)',f0(m[6])]);[7,10,11].forEach(k=>r2.push([dot(TCC[k])+TCN[k],f0(TC.prohibited[k===7?'residentialProhibited':k===10?'ruralProhibited':'otherProhibited'])]));r2.push(['<b>Total not allowed</b>','<b>'+f0(blocked)+'</b>']);box.appendChild(tbl(['Battery not allowed','Acres'],r2));
+    box.appendChild(tbl(['Supervisor district','Allowed','A70/A72 residential','Military'],[1,2,3,4,5].map(n=>{const d=tcTot(st.g,st.exc,TC.dmetrics[n]);return['District '+n,f0(d.allowed),f0(d.m[6]),f0(d.m[3])]})));
+    P('<span class="fine">By community: acres where a battery application could be filed under the County draft (100 ft) and under the Council recommendation (1,000 ft, A70/A72 on residential land excluded), counted here from the Council’s inventory. Click a row to zoom.</span>');const ce=Object.entries(TC.comm).sort((a,b)=>b[1][0]-a[1][0]);const t4=tbl(['Community','Draft','Recommended','A70/A72 res.'],ce.map(([n,v])=>[esc(n),f0(v[0]),f0(v[1]),f0(v[2])]));box.appendChild(t4);[...t4.querySelectorAll('tbody tr')].forEach((tr,i)=>{tr.className='cr';tr.onclick=()=>zoomComm(ce[i][0])})}
+  else{const a=TC.rmetrics.acres,u=TC.rmetrics.units,rec=st.exc;
+    P('<b class="big">'+(100*a.a70/a.total).toFixed(0)+'%</b> of Village and Semi-Rural Residential land is zoned agricultural (A70/A72): '+f0(a.a70)+' of '+f0(a.total)+' acres.');
+    P('<b>'+f0(u.a70)+'</b> homes sit on that land, out of '+f0(u.total)+' in those residential areas. '+(rec?'Under the Council recommendation a battery would be barred there.':'Under the County draft a battery application could be filed there.'));
+    box.appendChild(tbl(['Residential land','Acres','Homes'],[[dot(rec?'#a04a50':'#659604')+'Agricultural zoning (A70/A72)',f0(a.a70),f0(u.a70)],[dot('#83d468')+'Other eligible zoning',f0(a.eligible-a.a70),f0(u.eligible-u.a70)],[dot('#cc8077')+'Zones where the draft bars a battery',f0(a.prohibited),f0(u.prohibited)]]));
+    box.appendChild(tbl(['Supervisor district','A70/A72 acres','Homes on it','All homes'],[1,2,3,4,5].map(n=>{const d=TC.rdm[n];return['District '+n,f0(d.acres.a70),f0(d.units.a70),f0(d.units.total)]})))}}
+function lsRules(L,S){const dv=el('div','prose');if(FAILED)dv.appendChild(el('p','','<b>The parcel and battery-rule layers could not load in this browser.</b>'));
+  const seg=(t,a)=>{const r=el('div','row');r.appendChild(el('span','lbl',t));a.forEach(x=>r.appendChild(chipBtn(x[0],x[1],x[2],'t')));dv.appendChild(r)};
+  seg('Show',[['Where a battery could go',st.map==='inv',()=>{st.map='inv';refresh()}],['Residential zoning',st.map==='res',()=>{st.map='res';st.only=false;refresh()}]]);
+  const isD=st.g===100&&!st.exc,isR=st.g===1000&&st.exc;seg('Under',[['County draft',isD,()=>{st.g=100;st.exc=false;refresh()}],['Town Council recommendation',isR,()=>{st.g=1000;st.exc=true;refresh()}]]);
+  const box=el('div');
+  if(st.map==='inv'){const c=el('div','setb');c.innerHTML='<label for="gs"><span>Distance from homes, schools and sensitive uses</span><b id="gl">'+st.g.toLocaleString()+' ft</b></label><input id="gs" type="range" min="100" max="1600" step="100" value="'+st.g+'"><label class="kr"><input type="checkbox" id="gx"'+(st.exc?' checked':'')+'> Leave out A70/A72 on residential land</label><label class="kr"><input type="checkbox" id="go"'+(st.only?' checked':'')+'> Show only land that changes from the draft</label>';dv.appendChild(c);
+    c.querySelector('#gs').oninput=e=>{st.g=+e.target.value;c.querySelector('#gl').textContent=st.g.toLocaleString()+' ft';councilStats(box);draw()};c.querySelector('#gs').onchange=()=>refresh();c.querySelector('#gx').onchange=e=>{st.exc=e.target.checked;refresh()};c.querySelector('#go').onchange=e=>{st.only=e.target.checked;key();draw()}}
+  dv.appendChild(box);councilStats(box);const z=D.zs;
+  const n=el('div','fine');n.innerHTML='<p>The County draft relies on County Fire guidelines, which set 100 feet from lot lines for residential, educational and institutional uses. The Council models that as 100 feet from mapped homes, schools, care facilities, hospitals and County sensitive uses, and recommends 1,000 feet with A70/A72 on residential land excluded. Its inventory removes flood zones, water, conserved land, open-space easements and parks, on 50-foot cells; the map here shows it on 60-metre cells. These are estimates of potential acreage. No project approval or availability is assumed.</p><p>Homes within 1,000 feet of land where a battery could be filed, counted here from parcel centers against the Council inventory: '+f0(TC.hn.d)+' of '+f0(TC.hn.t)+' under the County draft and '+f0(TC.hn.r)+' under the Council recommendation. The Council’s published count under the draft is 118,943 homes within 1,000 feet of a potential 12 MWh site.</p><p>Independent check from County layers for this map: '+z.vsPct+'% of that residential land zoned A70/A72, and '+f0(z.hAR)+' homes on it.</p><p><button class="chip t" id="zseg" type="button">Zoom to the former Seguro site</button></p><p>Council sources: '+Object.entries(TC.sources).map(([k,u])=>'<a href="'+esc(u)+'">'+esc(k)+'</a>').join(', ')+'.</p>';dv.appendChild(n);L.appendChild(dv);n.querySelector('#zseg').onclick=()=>{const B=SEGB,m=2500;fit([B[0]-m,B[1]-m,B[2]+m,B[3]+m],30)}}
+const CH3=['#4d4199','#7a6ad8','#b3a7f2'],chB=c=>!c||!c.h?-1:c.pc>=85?2:c.pc>=60?1:0;
+function lsComm(L,S){const T=D.tot;S.innerHTML='About <b>'+T.near.toLocaleString()+'</b> of '+T.homes.toLocaleString()+' homes (<b>'+Math.round(100*T.near/T.homes)+'%</b>) are within 1,000 feet of a parcel of an acre or more where the draft allows a battery.';
+  const hs=[['n','Community'],['h','Homes'],['pc','% near'],['s','Sites'],['mx','Top score'],['q','Grid requests'],['ea','Open acres']];const t=el('table');t.innerHTML='<thead><tr>'+hs.map(h=>'<th data-k="'+h[0]+'"'+(st.sort===h[0]?' aria-sort="'+(st.dir>0?'ascending':'descending')+'"':'')+'><button type="button">'+h[1]+(st.sort===h[0]?(st.dir>0?' ▲':' ▼'):'')+'</button></th>').join('')+'</tr></thead>';const tb=el('tbody');
+  D.comm.slice().sort((a,b)=>st.sort==='n'?st.dir*a.n.localeCompare(b.n):st.dir*((a[st.sort]||0)-(b[st.sort]||0))).forEach(c=>{const r=el('tr','cr','<td>'+esc(c.n)+'</td><td>'+(c.h?c.h.toLocaleString():'under 20')+'</td><td>'+(c.h?c.pc+'%':'')+'</td><td>'+c.s+'</td><td>'+(c.mx||'')+'</td><td>'+(c.q||'')+'</td><td>'+(c.ea==null?'':c.ea.toLocaleString())+'</td>');r.onclick=()=>zoomComm(c.n);tb.appendChild(r)});t.appendChild(tb);
+  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;st.dir=st.sort===k?-st.dir:(k==='n'?1:-1);st.sort=k;refresh()});const w=el('div','tw');w.appendChild(t);L.appendChild(w);L.appendChild(el('p','none','Sites are company-held land under Likely sites. Grid requests are storage requests since 2019 at stations there. Open acres are private acres where the draft allows a battery.'))}
+
+/* ---- key and layers ---- */
+function key(){const r=(s,t)=>'<div class="kr">'+s+'<span>'+t+'</span></div>';let h='';
+  if(st.tab==='projects'){h='<h4>Status</h4><div class="k2">'+['rev','app','con','op','stop'].map(s=>r(sym(s,'',0,20),s==='app'?'Approved':ST[s].n)).join('')+r(lineSw(K.pro,2.4,'5 3'),'Proposed line')+r(ring(1,20),'Lawsuit open')+r(ring(0,20),'Lawsuit decided')+(st.closed||st.q?r(sym('closed','',0,20),'Closed plant'):'')+'</div><h4>Type</h4><div class="k2">'+['battery','solar','wind','gas','grid','data','hydro','other'].map(k=>r('<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#c9d1d9" fill-rule="evenodd" d="'+IC[k]+'"/></svg>',k==='grid'?'Grid':k==='gas'?'Gas':k==='data'?'Data center':KT[k])).join('')+'</div>'}
+  else if(st.tab==='sites')h='<h4>'+RANK[st.rank].n+'</h4>'+BN[st.rank].map((n,b)=>r(sw('background:'+VC[b]),n)).join('');
+  else if(st.tab==='grid')h='<h4>Stations and lines. Bigger means more requests</h4>'+['act','rec','old'].map(k=>r(gSw(k),GN[k])).join('')+r('<svg width="22" height="18" aria-hidden="true"><circle cx="11" cy="9" r="6.500" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-dasharray="3 2.500"/></svg>','Dashed: asked for a point on a line');
+  else if(st.tab==='owners')h='<h4>Land</h4>'+r(oSw('E'),'Energy company')+r(oSw('U'),'SDG&amp;E')+r(oSw('H'),'Shares the 1000 Pioneer Way address');
+  else if(st.tab==='communities')h='<h4>Homes within 1,000 ft of open land</h4>'+r(sw('background:'+CH3[2]),'85% or more')+r(sw('background:'+CH3[1]),'60% to 84%')+r(sw('background:'+CH3[0]),'Under 60%')+r(sw('background:#131a23;border:1px solid #44505f'),'Under 20 homes');
+  else{if(st.map==='res')h='<h4>Residential land</h4>'+r(sw('background:'+(st.exc?'#a04a50':'#659604')),'Agricultural zoning (A70/A72)')+r(sw('background:#83d468'),'Other eligible zoning')+r(sw('background:#cc8077'),'Battery barred');
+    else if(st.only)h='<h4>Changes from the draft</h4>'+r(sw('background:#a04a50'),'Removed by distance')+r(sw('background:#de998e'),'Removed by leaving out A70/A72');
+    else h='<h4>A battery could go here</h4>'+r(sw('background:#114621;border:1px solid #3f7a50'),'Rural land')+(st.exc?'':r(sw('background:#659604'),'A70/A72 on residential land'))+r(sw('background:#4cb849'),'Commercial and industrial')+r(sw('background:#186e30'),'Military, with approval')+'<h4>Not here</h4>'+r(sw('background:#cc8077'),'Too close to homes or schools')+(st.exc?r(sw('background:#a04a50'),'A70/A72 on residential land'):'')+r(sw('background:#b96664'),'Zone bars it');
+    if(!st.only)h+='<h4>Parcel dots, when zoomed in</h4>'+r(dot('#7ee081'),'Could be used')+r(dot('#ffb057'),'Too close or left out')+r(dot('#ff7b7b'),'Zone bars it')+r(dot('#7d8590'),'Public, conserved or other')+r(sw('background:#ffd24a55;border:1.500px solid #ffd24a'),'Former Seguro site')}
+  const k=$('kc');k.innerHTML=h+'<h4>Layers</h4>';const g=el('div','k2');k.appendChild(g);
+  for(const[id,n,s,ti]of LAY){if(id==='proj'&&st.tab==='projects')continue;const l=el('label','kr'),i=el('input');l.title=ti;i.type='checkbox';i.checked=!!st.lay[id];i.id='ly-'+id;i.onchange=()=>{st.lay[id]=i.checked?1:0;draw()};l.appendChild(i);l.insertAdjacentHTML('beforeend',s+'<span>'+n+'</span>');g.appendChild(l)}
+  g.insertAdjacentHTML('beforeend',r(sw('background:#2a3038;margin-left:20px;width:18px'),'City'))}
+/* ---- map drawing ---- */
 const cv=$('cv'),cx=cv.getContext('2d');let CW=0,CH=0,DPR=1;
+const PHONE=()=>window.innerWidth<=860;
 const ALLB=bb(D.cpa.flatMap(c=>c.R));
-function size(){DPR=window.devicePixelRatio||1;const r=cv.getBoundingClientRect();CW=r.width;CH=r.height;cv.width=CW*DPR;cv.height=CH*DPR;if(!st.k)fit(ALLB,20);else draw()}
-function fit(B,pad){const k=Math.min((CW-2*pad)/(B[2]-B[0]),(CH-2*pad)/(B[3]-B[1]));st.k=Math.min(k,0.6);st.tx=CW/2-st.k*(B[0]+B[2])/2;st.ty=CH/2-st.k*(B[1]+B[3])/2;draw()}
+function size(){DPR=window.devicePixelRatio||1;const r=cv.getBoundingClientRect();const ow=CW,oh=CH;CW=r.width;CH=r.height;cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);if(!st.k)fit(ALLB,PHONE()?8:20);else{st.tx+=(CW-ow)/2;st.ty+=(CH-oh)/2;draw()}}
+function fit(B,pad,max){const k=Math.min((CW-2*pad)/(B[2]-B[0]),(CH-2*pad)/(B[3]-B[1]));st.k=Math.min(k,max||0.6);const o=cardShift();st.tx=(CW-o)/2-st.k*(B[0]+B[2])/2;st.ty=(o?midY():CH/2)-st.k*(B[1]+B[3])/2;draw()}
+const midY=()=>cardShift()&&CW<1250&&!$('key').classList.contains('shut')?CH*.36:CH/2;
+const cardShift=()=>!PHONE()&&$('pop').style.display==='block'&&CW>820?372:0;
 function path(R){for(const r of R){cx.moveTo(r[0],r[1]);for(let i=2;i<r.length;i+=2)cx.lineTo(r[i],r[i+1])}}
 function inview(B){const a=st.k*B[0]+st.tx,b=st.k*B[1]+st.ty,c=st.k*B[2]+st.tx,d=st.k*B[3]+st.ty;return c>=0&&a<=CW&&d>=0&&b<=CH}
 let raf=0;function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;render()})}
 const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const RCOL={};for(const k in TCC)RCOL[k]=hex(TCC[k]);const CSET=hex('#cc8077'),CEXC=hex('#a04a50'),C9=hex('#de998e');
 const rasCv=document.createElement('canvas');
-const rasterOn=()=>READY&&((st.v==='Z'&&st.tab==='inv')||st.lay.zone);
+const rasterOn=()=>READY&&st.tab==='rules'&&st.map==='inv';
 const cmp=()=>{const dr=st.g===100&&!st.exc;return{g:dr?1000:st.g,exc:dr||st.exc}};
 function drawRaster(){const s=2,w=Math.ceil(CW/s),h=Math.ceil(CH/s);if(rasCv.width!==w||rasCv.height!==h){rasCv.width=w;rasCv.height=h}const rc=rasCv.getContext('2d'),im=rc.createImageData(w,h),dt=im.data,r=TC.ras,cols=new Int32Array(w),rws=new Int32Array(h);
-for(let i=0;i<w;i++){const lon=L0+((i*s+s/2-st.tx)/st.k)/(1e5*KX);const c=Math.floor((RM*lon*Math.PI/180-r.left)/r.px);cols[i]=c>=0&&c<r.w?c:-1}
-for(let j=0;j<h;j++){const lat=A0-((j*s+s/2-st.ty)/st.k)/1e5;const q=Math.floor((r.top-RM*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360)))/r.px);rws[j]=q>=0&&q<r.h?q:-1}
-const only=st.only&&st.v==='Z',cm=cmp(),g10=(only?cm.g:st.g)/10,exc=only?cm.exc:st.exc;
-for(let j=0;j<h;j++){const q=rws[j];if(q<0)continue;const base=q*r.w;for(let i=0;i<w;i++){const c0=cols[i];if(c0<0)continue;const c=RC[base+c0];if(!c)continue;const d=RD[base+c0];let col;if(only){if(d<10)continue;if(d<g10)col=CEXC;else if(c===6&&exc)col=C9;else continue}else col=d<g10?CSET:(c===6&&exc)?CEXC:RCOL[c];const p=(j*w+i)*4;dt[p]=col[0];dt[p+1]=col[1];dt[p+2]=col[2];dt[p+3]=220}}
-rc.putImageData(im,0,0);cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(rasCv,0,0,w*s,h*s)}
+  for(let i=0;i<w;i++){const lon=L0+((i*s+s/2-st.tx)/st.k)/(1e5*KX);const c=Math.floor((RM*lon*Math.PI/180-r.left)/r.px);cols[i]=c>=0&&c<r.w?c:-1}
+  for(let j=0;j<h;j++){const lat=A0-((j*s+s/2-st.ty)/st.k)/1e5;const q=Math.floor((r.top-RM*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360)))/r.px);rws[j]=q>=0&&q<r.h?q:-1}
+  const only=st.only,cm=cmp(),g10=(only?cm.g:st.g)/10,exc=only?cm.exc:st.exc;
+  for(let j=0;j<h;j++){const q=rws[j];if(q<0)continue;const base=q*r.w;for(let i=0;i<w;i++){const c0=cols[i];if(c0<0)continue;const c=RC[base+c0];if(!c)continue;const d=RD[base+c0];let col;if(only){if(d<10)continue;if(d<g10)col=CEXC;else if(c===6&&exc)col=C9;else continue}else col=d<g10?CSET:(c===6&&exc)?CEXC:RCOL[c];const p=(j*w+i)*4;dt[p]=col[0];dt[p+1]=col[1];dt[p+2]=col[2];dt[p+3]=220}}
+  rc.putImageData(im,0,0);cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(rasCv,0,0,w*s,h*s)}
 function rasAt(wx,wy){const r=TC.ras;const lon=L0+wx/(1e5*KX),lat=A0-wy/1e5;const c=Math.floor((RM*lon*Math.PI/180-r.left)/r.px),q=Math.floor((r.top-RM*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360)))/r.px);if(c<0||c>=r.w||q<0||q>=r.h)return null;const i=q*r.w+c;return[RC[i],RD[i]]}
-const pshow=()=>READY&&(st.lay.par||st.v==='Z');
+const pshow=()=>READY&&st.tab==='rules'&&!st.only;
 function pcells(fn){const x0=Math.floor((-st.tx/st.k)/CS),x1=Math.floor(((CW-st.tx)/st.k)/CS),y0=Math.floor((-st.ty/st.k)/CS),y1=Math.floor(((CH-st.ty)/st.k)/CS);if((x1-x0+1)*(y1-y0+1)>4000)return false;for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){const a=PG.get(gx+','+gy);if(a)fn(a)}return true}
 const PCOL={ok:'#7ee081',set:'#ffb057',exc:'#ffb057',pro:'#ff7b7b',out:'#7d8590'};
 function pinfo(i){const f=PB.getUint8(i*12+6);return{kind:'parcel',i,z:D.pz[PB.getUint8(i*12+4)]||'no zone',g:D.pg[PB.getUint8(i*12+5)]||'no designation',cons:!!(f&1),mil:!!(f&2),res:!!(f&4),ot:['Individual or family trust','Company or organisation','Government or utility','HOA or conservancy'][f>>5],u:PB.getUint8(i*12+7),a:PB.getUint16(i*12+8,true)/10,c:PB.getUint8(i*12+10),d:PB.getUint8(i*12+11)}}
-function lineStyle(t){return t.stt==='Proposed'?['#e879f9',1.8,[5,4]]:t.kv>=500?['#ffe066',2.4,[]]:t.kv>=200?['rgba(240,192,0,.9)',1.5,[]]:t.kv>=100?['rgba(240,192,0,.65)',1.1,[]]:['rgba(240,192,0,.45)',.8,[4,3]]}
-function render(){const k=st.k;cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#0d1117';cx.fillRect(0,0,CW,CH);const world=()=>cx.setTransform(DPR*k,0,0,DPR*k,DPR*st.tx,DPR*st.ty);world();const px=1/k;const Z=st.v==='Z';
-cx.beginPath();for(const c of D.cpa)path(c.R);cx.fillStyle='#131a23';cx.fill('evenodd');
-if(st.lay.gw){cx.beginPath();cx.rect(ALLB[0]-5e4,ALLB[1]-5e4,ALLB[2]-ALLB[0]+1e5,ALLB[3]-ALLB[1]+1e5);path(D.cwa);cx.save();cx.clip('evenodd');cx.beginPath();for(const c of D.cpa)path(c.R);cx.fillStyle='rgba(59,130,246,.13)';cx.fill('evenodd');cx.restore()}
-if(st.lay.fire){cx.beginPath();path(D.fhsz);cx.fillStyle='rgba(218,54,51,.16)';cx.fill('evenodd')}
-if(rasterOn()){drawRaster();world();if(!(st.only&&Z)){for(const kk of[7,10,11]){cx.beginPath();for(const z of TC.zones)if(z.k===kk&&inview(z.B))path(z.R);cx.fillStyle=TCC[kk]+'d0';cx.fill('evenodd')}}}
-if(Z&&st.tab==='res'){const cols={1:'#cc8077',2:'#83d468',6:st.exc?'#a04a50':'#659604'};for(const kk of[1,2,6]){cx.beginPath();for(const r of TRES)if(r.c===kk&&inview(r.B))path(r.R);cx.fillStyle=cols[kk]+'d8';cx.fill('evenodd')}}
-cx.beginPath();for(const c of D.muni)path(c.R);cx.fillStyle='#2a3038';cx.fill('evenodd');
-if(st.lay.res){cx.beginPath();for(const c of D.res)path(c.R);cx.fillStyle='rgba(167,139,250,.22)';cx.fill('evenodd');cx.strokeStyle='rgba(167,139,250,.7)';cx.lineWidth=.8*px;cx.stroke()}
-cx.beginPath();for(const c of D.cpa)path(c.R);cx.strokeStyle='#33404f';cx.lineWidth=1*px;cx.stroke();
-cx.beginPath();path(D.rd);cx.strokeStyle='#2c3440';cx.lineWidth=1*px;cx.stroke();cx.beginPath();path(D.fwy);cx.strokeStyle='#4a5565';cx.lineWidth=1.8*px;cx.stroke();
-if(Z){cx.beginPath();for(const d of TC.dist)path(d.R);cx.strokeStyle='#9aa4b2';cx.lineWidth=1.4*px;cx.setLineDash([6*px,4*px]);cx.stroke();cx.setLineDash([])}
-if(st.lay.pl){for(const t of TL){if(!inview(t.B))continue;const s=lineStyle(t);cx.beginPath();path(t.R);cx.strokeStyle=s[0];cx.lineWidth=s[1]*px;cx.setLineDash(s[2].map(v=>v*px));cx.stroke()}cx.setLineDash([])}
-if(st.lay.own||st.v==='O'){for(const o of D.own){const c=OC[o.t];if(o.R.length&&inview(o.B)){cx.beginPath();path(o.R);cx.fillStyle=c+'55';cx.fill('evenodd');cx.strokeStyle=c;cx.lineWidth=(st.sel===o?2.5:1)*px;cx.stroke()}cx.fillStyle=c;for(const p of o.P)cx.fillRect(p[0]-2*px,p[1]-2*px,4*px,4*px)}}
-if(SV()){const a=VS.slice().sort((x,y)=>val(x)-val(y));for(const s of a){if(!inview(s.B))continue;const c=col(s);const w=(s.B[2]-s.B[0])*k,h=(s.B[3]-s.B[1])*k;if(w<4&&h<4){cx.fillStyle=c;cx.beginPath();cx.arc(s.w[0],s.w[1],2.2*px,0,7);cx.fill()}else{cx.beginPath();path(s.R);cx.fillStyle=c+(st.sel===s?'ee':'aa');cx.fill('evenodd');cx.strokeStyle=st.sel===s?'#fff':c;cx.lineWidth=(st.sel===s?2:.7)*px;cx.stroke()}}}
-if(st.sel&&st.sel.kind==='site'&&!SV()){cx.beginPath();path(st.sel.R);cx.strokeStyle='#fff';cx.lineWidth=2*px;cx.stroke()}
-PVIS=0;if(pshow()){let n=0;const ok=pcells(a=>{n+=a.length});if(ok&&n<=45000){PVIS=1;const r=Math.max(1.2,Math.min(3.2,k*90))*px;pcells(a=>{for(const i of a){cx.fillStyle=PCOL[tcs(PB.getUint8(i*12+10),PB.getUint8(i*12+11),st.g,st.exc)];cx.fillRect(PX[i]-r,PY[i]-r,2*r,2*r)}})}}
-if(st.lay.proj||st.v==='J'){for(const f of FP){if(!inview(f.B)||(f.B[2]-f.B[0])*k<4)continue;const c=KC[f.k]||'#9ca3af';cx.beginPath();path(f.R);cx.fillStyle=c+'55';cx.fill('evenodd');cx.strokeStyle=c;cx.lineWidth=.8*px;cx.stroke()}
-for(const p of D.plants){const c=p.ret?'#59636e':(KC[p.k]||'#9ca3af');const r=(2.5+Math.min(5,Math.sqrt(p.mw||0)/3.2))*px;cx.beginPath();cx.arc(p.w[0],p.w[1],r,0,7);if(p.ret){cx.strokeStyle=c;cx.lineWidth=1.2*px;cx.stroke()}else{cx.fillStyle=c;cx.fill();cx.strokeStyle='#0d1117';cx.lineWidth=1*px;cx.stroke()}}
-for(const p of D.proj){const c=KC[p.k]||'#1f6feb';if(k>0.02){cx.fillStyle=c+'99';for(const q of p.P)cx.fillRect(q[0]-1.5*px,q[1]-1.5*px,3*px,3*px)}const r=(st.sel===p?8:6)*px;cx.beginPath();cx.moveTo(p.w[0],p.w[1]-r);cx.lineTo(p.w[0]+r,p.w[1]);cx.lineTo(p.w[0],p.w[1]+r);cx.lineTo(p.w[0]-r,p.w[1]);cx.closePath();cx.fillStyle=c;cx.fill();cx.strokeStyle='#0d1117';cx.lineWidth=1.3*px;cx.stroke()}}
-if(Z||st.lay.zone){cx.beginPath();path(SEG);cx.fillStyle='rgba(255,210,74,.35)';cx.fill();cx.strokeStyle='#ffd24a';cx.lineWidth=2*px;cx.stroke()}
-if(gqOn()){for(const p of GQ.pts){const c=gqC(p),r=gqR(p)*px;cx.beginPath();cx.arc(p.w[0],p.w[1],r,0,7);cx.fillStyle=c+'2e';cx.fill();cx.strokeStyle=c;cx.lineWidth=(st.sel===p?3.2:1.8)*px;if(p.line)cx.setLineDash([4*px,3*px]);cx.stroke();cx.setLineDash([]);if(p.act){cx.beginPath();cx.arc(p.w[0],p.w[1],2.8*px,0,7);cx.fillStyle=c;cx.fill()}}}
-if(st.lay.sub){cx.fillStyle='#fff';cx.strokeStyle='#0d1117';cx.lineWidth=1*px;for(const s of SUBS){const r=(k>0.01?3.2:2)*px;cx.fillRect(s.w[0]-r,s.w[1]-r,2*r,2*r);cx.strokeRect(s.w[0]-r,s.w[1]-r,2*r,2*r)}}
-if(st.lay.sch){cx.fillStyle='#f472b6';for(const s of SCH){cx.beginPath();cx.arc(s.w[0],s.w[1],2.6*px,0,7);cx.fill()}}
-cx.setTransform(DPR,0,0,DPR,0,0);cx.textAlign='center';cx.textBaseline='middle';const lab=(t,x,y,c)=>{cx.strokeStyle='#0d1117';cx.lineWidth=3;cx.strokeText(t,x,y);cx.fillStyle=c;cx.fillText(t,x,y)};
-cx.font='600 10px system-ui,sans-serif';cx.fillStyle='#5b6573';for(const c of D.muni){if((c.B[2]-c.B[0])*k<60)continue;cx.fillText(c.n.toUpperCase(),k*(c.B[0]+c.B[2])/2+st.tx,k*(c.B[1]+c.B[3])/2+st.ty)}
-cx.font='700 10.5px system-ui,sans-serif';const seen=new Set();for(const c of D.cpa){const w=(c.B[2]-c.B[0])*k;if(w<70||seen.has(c.n))continue;seen.add(c.n);const p=W(c.c[0],c.c[1]);const x=k*p[0]+st.tx,y=k*p[1]+st.ty;if(x<0||x>CW||y<0||y>CH)continue;lab(c.n,x,y,'#8b949e')}
-if(Z){cx.font='700 12px system-ui,sans-serif';for(const d of TC.dist){const x=k*(d.B[0]+d.B[2])/2+st.tx,y=k*(d.B[1]+d.B[3])/2+st.ty;if(x<0||x>CW||y<0||y>CH)continue;lab('District '+d.n,x,y,'#e6edf3')}}
-if((st.lay.proj||st.v==='J')&&k>0.011){cx.font='600 10.5px system-ui,sans-serif';cx.textAlign='left';for(const p of D.proj){const x=k*p.w[0]+st.tx+9,y=k*p.w[1]+st.ty;if(x<0||x>CW||y<0||y>CH)continue;lab(p.n,x,y,'#e6edf3')}if(k>0.03)for(const p of D.plants){if(p.ret)continue;const x=k*p.w[0]+st.tx+9,y=k*p.w[1]+st.ty;if(x<0||x>CW||y<0||y>CH)continue;lab(p.n,x,y,'#c9d1d9')}}
-if(gqOn()){cx.font='600 10.5px system-ui,sans-serif';cx.textAlign='left';for(const p of GQ.pts){if(!(p.act||p.s19>=10||(p.s19>=4&&k>0.012)||k>0.03))continue;const x=k*p.w[0]+st.tx+gqR(p)+4,y=k*p.w[1]+st.ty;if(x<0||x>CW||y<0||y>CH)continue;lab(p.n.replace(/ \(Suncrest.*$/,'').replace(/ Substation$/,''),x,y,p.act?'#ffb3ee':'#e6c27a')}}
-if(pshow()&&!PVIS){cx.font='600 11px system-ui,sans-serif';cx.textAlign='center';lab('Zoom in to see every parcel as a dot',CW/2,CH-18,'#c9d1d9')}
-if(st.lay.sub&&k>0.03){cx.font='10px system-ui,sans-serif';cx.textAlign='left';for(const s of SUBS){if(!s.n||s.n.startsWith('Substation ('))continue;const x=k*s.w[0]+st.tx+7,y=k*s.w[1]+st.ty;if(x<0||x>CW||y<0||y>CH)continue;lab(s.n,x,y,'#c9d1d9')}}}
+const lineStyle=t=>t.kv>=500?['rgba(255,210,74,.72)',2.2,[]]:t.kv>=200?['rgba(255,210,74,.46)',1.4,[]]:t.kv>=100?['rgba(255,210,74,.34)',1,[]]:['rgba(255,210,74,.26)',.8,[4,3]];
+
+/* project markers: nudged apart on screen so none hides another */
+const MR=()=>st.k<.0036?5:st.k<.0062?6.5:st.k<.012?8:st.k<.03?9.5:11;
+let LX=null,LY=null,LKEY='';
+function layout(){const k=st.k,r=MR(),key=k.toFixed(7)+'|'+VER;if(key===LKEY)return;LKEY=key;const n=MP.length;LX=new Float32Array(n);LY=new Float32Array(n);const ax=new Float32Array(n),ay=new Float32Array(n),rr=new Float32Array(n);
+  for(let i=0;i<n;i++){const p=MP[i];ax[i]=LX[i]=k*p.w[0];ay[i]=LY[i]=k*p.w[1];rr[i]=(p.s==='closed'?r*.6:r)+(p.suit?(p.open?2.6:1.8):0)+.6}
+  for(let it=0;it<140;it++){let mv=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const m=rr[i]+rr[j];let dx=LX[j]-LX[i];if(dx>=m||dx<=-m)continue;let dy=LY[j]-LY[i];if(dy>=m||dy<=-m)continue;let d=Math.hypot(dx,dy);if(d>=m)continue;if(d<.05){const a=(i*7+j*3)*2.399963;dx=Math.cos(a)*.05;dy=Math.sin(a)*.05;d=.05}const f=(m-d)/2/d;LX[i]-=dx*f;LY[i]-=dy*f;LX[j]+=dx*f;LY[j]+=dy*f;mv=1}
+    if(it<110)for(let i=0;i<n;i++){LX[i]+=(ax[i]-LX[i])*.05;LY[i]+=(ay[i]-LY[i])*.05}else if(!mv)break}
+  MP.forEach((p,i)=>{p.ox=LX[i];p.oy=LY[i];p.moved=Math.hypot(LX[i]-ax[i],LY[i]-ay[i])})}
+function mark(p,x,y,r,sel){const c=ST[p.s].c,solid=p.s==='op'||p.s==='app';
+  cx.beginPath();cx.arc(x,y,r+(p.suit?3.2:1.4),0,7);cx.fillStyle='#0d1117';cx.fill();
+  if(p.suit){cx.beginPath();cx.arc(x,y,r+(p.open?2:1.8),0,7);cx.strokeStyle=K.suit;cx.lineWidth=p.open?3:1.3;cx.stroke()}
+  if(p.s==='closed'){cx.beginPath();cx.arc(x,y,r*.45,0,7);cx.strokeStyle=c;cx.lineWidth=1.6;cx.stroke()}
+  else{cx.beginPath();cx.arc(x,y,solid?r:r-.9,0,7);cx.fillStyle=solid?c:'#0d1117';cx.fill();if(!solid){cx.strokeStyle=c;cx.lineWidth=1.8;cx.stroke()}
+    if(r>=6.5){const s=r*1.22/24;cx.save();cx.translate(x-12*s,y-12*s);cx.scale(s,s);cx.fillStyle=solid?'#0d1117':c;cx.fill(ICP[p.k]||ICP.other,'evenodd');cx.restore()}
+    if(p.s==='stop'){const d=r*.7;cx.beginPath();cx.moveTo(x-d,y+d);cx.lineTo(x+d,y-d);cx.strokeStyle='#0d1117';cx.lineWidth=3.4;cx.stroke();cx.strokeStyle=c;cx.lineWidth=1.7;cx.stroke()}}
+  if(sel){cx.beginPath();cx.arc(x,y,r+(p.suit?5.6:3.6),0,7);cx.strokeStyle='#fff';cx.lineWidth=2.2;cx.stroke()}}
+function render(){const k=st.k;if(!CW||!k)return;cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#0d1117';cx.fillRect(0,0,CW,CH);const world=()=>cx.setTransform(DPR*k,0,0,DPR*k,DPR*st.tx,DPR*st.ty),screen=()=>cx.setTransform(DPR,0,0,DPR,0,0);world();const px=1/k,T=st.tab,Z=T==='rules',PJT=T==='projects';
+  cx.beginPath();for(const d of TC.dist)path(d.R);cx.fillStyle='#2a3038';cx.fill('nonzero');
+  cx.beginPath();for(const c of D.cpa)path(c.R);cx.fillStyle='#131a23';cx.fill('evenodd');
+  if(T==='communities')for(const b of[0,1,2]){cx.beginPath();for(const c of D.cpa)if(chB(CM[c.n])===b)path(c.R);cx.fillStyle=CH3[b];cx.fill('evenodd')}
+  if(st.lay.well){cx.save();cx.beginPath();cx.rect(ALLB[0]-5e4,ALLB[1]-5e4,ALLB[2]-ALLB[0]+1e5,ALLB[3]-ALLB[1]+1e5);path(D.cwa);cx.clip('evenodd');cx.beginPath();for(const c of D.cpa)path(c.R);cx.clip('evenodd');screen();cx.beginPath();const ox=((st.tx-st.ty)%9+9)%9;for(let x=-CH-9+ox;x<CW+9;x+=9){cx.moveTo(x,CH);cx.lineTo(x+CH,0)}cx.strokeStyle='rgba(163,173,185,.3)';cx.lineWidth=1;cx.stroke();cx.restore();world()}
+  if(st.lay.fire){cx.beginPath();path(D.fhsz);cx.fillStyle='rgba(218,54,51,.2)';cx.fill('evenodd')}
+  if(rasterOn()){drawRaster();world();if(!st.only){for(const kk of[7,10,11]){cx.beginPath();for(const z of TC.zones)if(z.k===kk&&inview(z.B))path(z.R);cx.fillStyle=TCC[kk]+'d0';cx.fill('evenodd')}}}
+  if(Z&&st.map==='res'){const cols={1:'#cc8077',2:'#83d468',6:st.exc?'#a04a50':'#659604'};for(const kk of[1,2,6]){cx.beginPath();for(const r of TRES)if(r.c===kk&&inview(r.B))path(r.R);cx.fillStyle=cols[kk]+'d8';cx.fill('evenodd')}}
+  cx.beginPath();for(const c of D.muni)path(c.R);cx.fillStyle='#2a3038';cx.fill('evenodd');
+  cx.beginPath();for(const c of D.cpa)path(c.R);cx.strokeStyle='#37444f';cx.lineWidth=1*px;cx.stroke();
+  if(st.lay.res){cx.beginPath();for(const c of D.res)path(c.R);cx.fillStyle='rgba(230,237,243,.05)';cx.fill('evenodd');cx.strokeStyle='rgba(190,200,212,.55)';cx.lineWidth=1*px;cx.setLineDash([4*px,3*px]);cx.stroke();cx.setLineDash([])}
+  cx.beginPath();path(D.rd);cx.strokeStyle='#2c3440';cx.lineWidth=1*px;cx.stroke();cx.beginPath();path(D.fwy);cx.strokeStyle='#4a5565';cx.lineWidth=1.8*px;cx.stroke();
+  if(Z){cx.beginPath();for(const d of TC.dist)path(d.R);cx.strokeStyle='#9aa4b2';cx.lineWidth=1.4*px;cx.setLineDash([6*px,4*px]);cx.stroke();cx.setLineDash([])}
+  if(st.lay.lines){for(const t of TL){if(!inview(t.B))continue;const s=lineStyle(t);cx.beginPath();path(t.R);cx.strokeStyle=s[0];cx.lineWidth=s[1]*px;cx.setLineDash(s[2].map(v=>v*px));cx.stroke()}cx.setLineDash([])}
+  if(st.c&&T!=='rules'&&T!=='communities'){cx.beginPath();for(const c of D.cpa.concat(D.muni))if(c.n===st.c)path(c.R);cx.strokeStyle='#e6edf3';cx.lineWidth=1.6*px;cx.stroke()}
+  if(T==='owners'){const a=D.own.slice().sort((x,y)=>(x.t==='E')-(y.t==='E'));for(const o of a){const c=OC[o.t],hl=st.sel===o;if(o.R.length&&inview(o.B)){cx.beginPath();path(o.R);if(o.t!=='H'){cx.fillStyle=c+(o.t==='U'?'66':'99');cx.fill('evenodd')}cx.strokeStyle=hl?'#fff':c;cx.lineWidth=(hl?2.4:o.t==='H'?1.4:1)*px;cx.stroke()}
+    for(const p of o.P){const r=2.6*px;if(o.t==='H'){cx.strokeStyle=hl?'#fff':c;cx.lineWidth=1.3*px;cx.strokeRect(p[0]-r,p[1]-r,2*r,2*r)}else{cx.fillStyle=hl?'#fff':c;cx.fillRect(p[0]-r,p[1]-r,2*r,2*r)}}}}
+  if(T==='sites'){const a=MS.slice().sort((x,y)=>band(y)-band(x)||val(x)-val(y));for(const s of a){if(!inview(s.B))continue;const c=col(s),w=(s.B[2]-s.B[0])*k,h=(s.B[3]-s.B[1])*k,b=band(s);if(w<4&&h<4){cx.fillStyle=c;cx.beginPath();cx.arc(s.w[0],s.w[1],(b===0?3:2.2)*px,0,7);cx.fill()}else{cx.beginPath();path(s.R);cx.fillStyle=c+(b===2?'99':'cc');cx.fill('evenodd');cx.strokeStyle=c;cx.lineWidth=.8*px;cx.stroke()}}}
+  if(st.sel&&(st.sel.kind==='site')){cx.beginPath();path(st.sel.R);cx.strokeStyle='#fff';cx.lineWidth=2.2*px;cx.stroke()}
+  PVIS=0;if(pshow()){let n=0;const ok=pcells(a=>{n+=a.length});if(ok&&n<=45000){PVIS=1;const r=Math.max(1.2,Math.min(3.2,k*90))*px;pcells(a=>{for(const i of a){cx.fillStyle=PCOL[tcs(PB.getUint8(i*12+10),PB.getUint8(i*12+11),st.g,st.exc)];cx.fillRect(PX[i]-r,PY[i]-r,2*r,2*r)}})}}
+  if(Z){cx.beginPath();path(SEG);cx.fillStyle='rgba(255,210,74,.35)';cx.fill();cx.strokeStyle=K.grid;cx.lineWidth=2*px;cx.stroke()}
+  if(PJT||st.lay.proj){for(const f of FP){if(!inview(f.B)||(f.B[2]-f.B[0])*k<4)continue;cx.beginPath();path(f.R);cx.fillStyle=K.on+'3a';cx.fill('evenodd');cx.strokeStyle=K.on;cx.lineWidth=.8*px;cx.stroke()}}
+  if(PJT){for(const p of MP){const c=ST[p.s].c;if(p.LN){cx.beginPath();path(p.LN);cx.strokeStyle='#0d1117';cx.lineWidth=5*px;cx.stroke();cx.strokeStyle=st.sel===p?'#fff':c;cx.lineWidth=2.6*px;cx.setLineDash([8*px,5*px]);cx.stroke();cx.setLineDash([])}
+      if(p.LT&&st.sel===p){cx.beginPath();path(p.LT);cx.strokeStyle='#fff';cx.lineWidth=3*px;cx.stroke()}
+      if(p.R&&(p.B[2]-p.B[0])*k>5){cx.beginPath();path(p.R);cx.fillStyle=c+'2e';cx.fill('evenodd');cx.strokeStyle=st.sel===p?'#fff':c;cx.lineWidth=1.4*px;cx.setLineDash(p.s==='stop'?[5*px,3*px]:[]);cx.stroke();cx.setLineDash([])}}}
+  screen();const X=w=>k*w[0]+st.tx,Y=w=>k*w[1]+st.ty,on=(x,y,m)=>x>-m&&x<CW+m&&y>-m&&y<CH+m;
+  if(T==='grid'){for(const p of GQ.pts){const x=X(p.w),y=Y(p.w),r=gqR(p);if(!on(x,y,r))continue;const c=GC[gStat(p)];cx.globalAlpha=gqDim(p)?.25:1;cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=c+'33';cx.fill();cx.strokeStyle=st.sel===p?'#fff':c;cx.lineWidth=st.sel===p?3:1.8;if(p.line)cx.setLineDash([4,3]);cx.stroke();cx.setLineDash([]);if(p.act){cx.beginPath();cx.arc(x,y,2.8,0,7);cx.fillStyle=c;cx.fill()}cx.globalAlpha=1}}
+  if(st.lay.subs){const r=k>.01?3.4:2.3;for(const s of SUBS){const x=X(s.w),y=Y(s.w);if(!on(x,y,4))continue;cx.fillStyle='#0d1117';cx.fillRect(x-r-1,y-r-1,2*r+2,2*r+2);cx.fillStyle=K.grid;cx.fillRect(x-r,y-r,2*r,2*r)}}
+  if(st.lay.sch){for(const s of SCH){const x=X(s.w),y=Y(s.w);if(!on(x,y,5))continue;cx.beginPath();cx.moveTo(x,y-4.6);cx.lineTo(x+4.4,y+3.2);cx.lineTo(x-4.4,y+3.2);cx.closePath();cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#0d1117';cx.lineWidth=1;cx.stroke()}}
+  /* labels: placed one by one, skipped when there is no room */
+  const box=[],free=(a,b,c,d)=>a>=2&&b>=2&&c<=CW-2&&d<=CH-2&&!box.some(q=>a<q[2]&&c>q[0]&&b<q[3]&&d>q[1]);
+  {const cr=cv.getBoundingClientRect();for(const id of['key','zoom']){const r=$(id).getBoundingClientRect();box.push([r.left-cr.left-3,r.top-cr.top-3,r.right-cr.left+3,r.bottom-cr.top+3])}if(cardShift()){const r=$('pop').getBoundingClientRect();box.push([r.left-cr.left-3,r.top-cr.top-3,r.right-cr.left+3,r.bottom-cr.top+3])}}
+  const put=(t,x,y,r,c,f,h)=>{cx.font=f;const w=cx.measureText(t).width;h=h||13;for(const[a,b]of r==null?[[x-w/2,y-h/2],[x-w/2,y-h/2+14],[x-w/2,y-h/2-14]]:[[x+r+4,y-h/2],[x-r-4-w,y-h/2],[x-w/2,y+r+3],[x-w/2,y-r-h-3]]){if(!free(a-2,b-1,a+w+2,b+h+1))continue;box.push([a-3,b-1,a+w+3,b+h+1]);cx.textAlign='left';cx.textBaseline='middle';cx.lineJoin='round';cx.strokeStyle='#0d1117';cx.lineWidth=3.4;cx.strokeText(t,a,b+h/2);cx.fillStyle=c;cx.fillText(t,a,b+h/2);return true}return false};
+  const F=(w,z)=>w+' '+z+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  if(PJT){layout();const r=MR();const vis=MP.filter(p=>on(p.ox+st.tx,p.oy+st.ty,24));
+    for(const p of vis){const x=p.ox+st.tx,y=p.oy+st.ty;if(p.moved>r*.8){const ax=X(p.w),ay=Y(p.w);cx.beginPath();cx.moveTo(x,y);cx.lineTo(ax,ay);cx.strokeStyle='rgba(200,210,222,.42)';cx.lineWidth=.9;cx.stroke();cx.beginPath();cx.arc(ax,ay,1.5,0,7);cx.fillStyle='rgba(200,210,222,.75)';cx.fill()}}
+    for(const p of vis)if(p!==st.sel)mark(p,p.ox+st.tx,p.oy+st.ty,r,false);if(st.sel&&vis.includes(st.sel))mark(st.sel,st.sel.ox+st.tx,st.sel.oy+st.ty,r,true);
+    for(const p of vis){const x=p.ox+st.tx,y=p.oy+st.ty,q=(p.s==='closed'?r*.5:r)+(p.suit?3:0);box.push([x-q,y-q,x+q,y+q])}
+    const cap=k>.04?80:Math.max(5,Math.round(CW*CH/26000));let n=0;const L=vis.filter(p=>k>.012||p.pri>=1.3||p===st.sel||st.q||st.c||st.suits).sort((a,b)=>(b===st.sel)-(a===st.sel)||b.pri-a.pri);for(const p of L){if(n>=cap)break;const x=p.ox+st.tx,y=p.oy+st.ty;if(put(p.n.replace(/ \(.*\)$/,''),x,y,(p.s==='closed'?r*.5:r)+(p.suit?3:0),p.s==='stop'||p.s==='closed'?'#b6bfca':'#f0f4f8',F(p===st.sel?700:600,11.5)))n++}}
+  if(st.lay.proj&&!PJT){for(const p of PJ){if(p.mi||p.s==='closed')continue;const x=X(p.w),y=Y(p.w);if(!on(x,y,6))continue;const c=ST[p.s].c,s=p.s==='op'||p.s==='app';cx.beginPath();cx.arc(x,y,4,0,7);cx.fillStyle=s?c:'#0d1117';cx.fill();cx.strokeStyle=s?'#0d1117':c;cx.lineWidth=s?1:1.6;cx.stroke()}}
+  if(T==='grid'){for(const p of GQ.pts){const r=gqR(p),x=X(p.w),y=Y(p.w);if(on(x,y,r))box.push([x-r*.7,y-r*.7,x+r*.7,y+r*.7])}const L=GQ.pts.filter(p=>(p.act||p.s19>=10||(p.s19>=4&&k>.012)||k>.03||p===st.sel)&&!gqDim(p)).sort((a,b)=>(b===st.sel)-(a===st.sel)||(b.act>0)-(a.act>0)||b.s19-a.s19);for(const p of L){const x=X(p.w),y=Y(p.w);if(on(x,y,0))put(p.n.replace(/ \(Suncrest.*$/,'').replace(/ Substation$/,''),x,y,gqR(p),p.act?'#ffe9a8':'#cbb67a',F(600,11))}}
+  if(T==='sites'&&st.sel&&st.sel.kind==='site')put(st.sel.o,X(st.sel.w),Y(st.sel.w),10,'#fff',F(700,12));
+  if(T==='owners'){for(const o of D.own.filter(o=>o===st.sel||(o.t==='E'&&(o.ac>150||k>.02))).sort((a,b)=>(b===st.sel)-(a===st.sel)||b.ac-a.ac)){const x=X(o.w),y=Y(o.w);if(on(x,y,0))put(o.o,x,y,6,'#ffc2da',F(600,11))}}
+  if(Z){for(const d of TC.dist){const x=k*(d.B[0]+d.B[2])/2+st.tx,y=k*(d.B[1]+d.B[3])/2+st.ty;if(on(x,y,0))put('District '+d.n,x,y,null,'#fff',F(700,12.5),15)}}
+  if(st.lay.subs&&k>.03){for(const s of SUBS){if(!s.n||/^Substation \(/.test(s.n))continue;const x=X(s.w),y=Y(s.w);if(on(x,y,0))put(s.n,x,y,4,'#e8cf86',F(500,10.5))}}
+  const seen=new Set();for(const c of D.cpa.slice().sort((a,b)=>(b.B[2]-b.B[0])*(b.B[3]-b.B[1])-(a.B[2]-a.B[0])*(a.B[3]-a.B[1]))){const w=(c.B[2]-c.B[0])*k;if(w<(PHONE()?58:66)||seen.has(c.n))continue;seen.add(c.n);const p=W(c.c[0],c.c[1]),x=X(p),y=Y(p);if(on(x,y,0))put(c.n,x,y,null,T==='communities'?'#fff':'#93a0ae',F(600,10.5))}
+  for(const c of D.muni){if((c.B[2]-c.B[0])*k<56)continue;const p=c.c?W(c.c[0],c.c[1]):[(c.B[0]+c.B[2])/2,(c.B[1]+c.B[3])/2],x=X(p),y=Y(p);if(on(x,y,0))put(c.n.toUpperCase(),x,y,null,'#6f7b89',F(600,9.5))}
+  if(pshow()&&!PVIS){const t='Zoom in to see every parcel as a dot';cx.font=F(600,11.5);const w=cx.measureText(t).width;cx.fillStyle='rgba(13,17,23,.85)';cx.fillRect(CW/2-w/2-8,8,w+16,22);cx.fillStyle='#e6edf3';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(t,CW/2-w/2,19.5)}
+  if(Z&&!READY&&!FAILED){cx.font=F(600,12);cx.fillStyle='#e6edf3';cx.textAlign='center';cx.fillText('Loading the battery map…',CW/2,CH/2)}}
+const gqR=p=>5+Math.min(13,Math.sqrt(p.s19||1)*1.9);
+const gqDim=p=>(st.c&&p.cm!==st.c)||(st.q&&!(p.n+' '+p.a.concat(p.nw).map(r=>r[0]).join(' ')).toLowerCase().replace(/[’']/g,'').includes(norm(st.q)));
+/* ---- hit test ---- */
 function pip(R,x,y){let c=false;for(const r of R){for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){if((r[i+1]>y)!==(r[j+1]>y)&&x<(r[j]-r[i])*(y-r[i+1])/(r[j+1]-r[i+1])+r[i])c=!c}}return c}
 const inB=(B,x,y)=>x>=B[0]&&x<=B[2]&&y>=B[1]&&y<=B[3];
 function seg(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=t<0?0:t>1?1:t;return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
-const CM={};D.comm.forEach(c=>CM[c.n]=c);
-function hit(mx,my){const x=(mx-st.tx)/st.k,y=(my-st.ty)/st.k,r=9/st.k;const near=a=>{let b=null,bd=r;for(const o of a){if(!o.w)continue;const d=Math.hypot(o.w[0]-x,o.w[1]-y);if(d<bd){bd=d;b=o}}return b};const Z=st.v==='Z';
-if(st.lay.proj||st.v==='J'){const p=near(D.proj)||near(D.plants);if(p)return p}
-if(gqOn()){let b=null,bd=1e9;for(const p of GQ.pts){const d=Math.hypot(p.w[0]-x,p.w[1]-y);if(d<(gqR(p)+3)/st.k&&d<bd){bd=d;b=p}}if(b)return b}
-if(st.lay.sub){const s=near(SUBS);if(s)return s}
-if(st.lay.sch){const s=near(SCH);if(s)return s}
-if(SV()){let best=null;for(const s of VS){if(x<s.B[0]-r||x>s.B[2]+r||y<s.B[1]-r||y>s.B[3]+r)continue;if(pip(s.R,x,y)){if(!best||val(s)>val(best))best=s}}if(best)return best;const n=near(VS);if(n)return n}
-if(st.lay.own||st.v==='O'){for(const o of D.own){if(o.B&&inB(o.B,x,y)&&pip(o.R,x,y))return o}}
-if(pshow()&&PVIS){let bi=-1,bd=7/st.k;const gx=Math.floor(x/CS),gy=Math.floor(y/CS);for(let a=gx-1;a<=gx+1;a++)for(let b=gy-1;b<=gy+1;b++){const c=PG.get(a+','+b);if(c)for(const i of c){const dd=Math.hypot(PX[i]-x,PY[i]-y);if(dd<bd){bd=dd;bi=i}}}if(bi>=0)return pinfo(bi)}
-if(st.lay.pl){const pr=5/st.k;for(const t of TL){if(x<t.B[0]-pr||x>t.B[2]+pr||y<t.B[1]-pr||y>t.B[3]+pr)continue;for(const q of t.R)for(let i=0;i<q.length-2;i+=2)if(seg(x,y,q[i],q[i+1],q[i+2],q[i+3])<pr)return{kind:'line',n:t.n,kv:t.kv,own:t.own,stt:t.stt}}}
-if((Z||st.lay.zone)&&inB(SEGB,x,y)&&pip(SEG,x,y))return{kind:'seg',n:'Former Seguro site'};
-if(Z&&st.tab==='res'){for(const q of TRES)if(inB(q.B,x,y)&&pip(q.R,x,y))return{kind:'tcr',n:q.c===6?'Agricultural zoning (A70/A72) on residential land':q.c===2?'Other eligible zoning on residential land':'Residential land where the draft bars a battery',q,x,y}}
-if(rasterOn()){const s=rasAt(x,y);if(s&&s[0])return{kind:'tc',n:TCN[s[0]],c:s[0],d:s[1],x,y};for(const z of TC.zones)if(inB(z.B,x,y)&&pip(z.R,x,y))return{kind:'tcz',n:TCN[z.k],u:z.u,x,y}}
-if(st.lay.res){for(const c of D.res)if(inB(c.B,x,y)&&pip(c.R,x,y))return{kind:'res',n:c.n,x,y}}
-for(const c of D.muni)if(inB(c.B,x,y)&&pip(c.R,x,y))return{kind:'city',n:c.n};
-for(const c of D.cpa)if(inB(c.B,x,y)&&pip(c.R,x,y))return{kind:'comm',n:c.n,s:CM[c.n],x,y};
-return null}
-function ctx2(x,y){const a=[];if(x===undefined)return a;if(st.lay.fire&&pip(D.fhsz,x,y))a.push('Very High fire zone');if(st.lay.gw&&!pip(D.cwa,x,y))a.push('Groundwater dependent');return a}
+const nearLine=(R,x,y,d)=>{for(const q of R)for(let i=0;i<q.length-2;i+=2)if(seg(x,y,q[i],q[i+1],q[i+2],q[i+3])<d)return true;return false};
+function hit(mx,my,touch){const x=(mx-st.tx)/st.k,y=(my-st.ty)/st.k,slop=touch?14:8,r=slop/st.k,T=st.tab;
+  const near=(a,lim)=>{let b=null,bd=lim||r;for(const o of a){if(!o.w)continue;const d=Math.hypot(o.w[0]-x,o.w[1]-y);if(d<bd){bd=d;b=o}}return b};
+  if(T==='projects'){layout();let b=null,bd=MR()+(touch?12:4);for(let i=MP.length-1;i>=0;i--){const p=MP[i],d=Math.hypot(p.ox+st.tx-mx,p.oy+st.ty-my)-(p===st.sel?2:0);if(d<bd){bd=d;b=p}}if(b)return b}
+  if(T==='grid'){let b=null,bd=1e9;for(const p of GQ.pts){const d=Math.hypot(p.w[0]-x,p.w[1]-y);if(d<(gqR(p)+(touch?9:3))/st.k&&d<bd){bd=d;b=p}}if(b)return b}
+  if(st.lay.proj&&T!=='projects'){const p=near(PJ.filter(p=>!p.mi&&p.s!=='closed'));if(p)return p}
+  if(st.lay.subs){const s=near(SUBS);if(s)return s}
+  if(st.lay.sch){const s=near(SCH);if(s)return s}
+  if(T==='projects'){for(const p of MP)if(p.R&&inB(p.B,x,y)&&pip(p.R,x,y))return p;for(const p of MP)if(p.LN&&nearLine(p.LN,x,y,7/st.k))return p}
+  if(T==='sites'){let best=null;for(const s of MS){if(x<s.B[0]||x>s.B[2]||y<s.B[1]||y>s.B[3])continue;if(pip(s.R,x,y)&&(!best||band(s)<band(best)||(band(s)===band(best)&&val(s)>val(best))))best=s}if(best)return best;const n=near(MS);if(n)return n}
+  if(T==='owners'){for(const o of D.own)if(o.B&&inB(o.B,x,y)&&pip(o.R,x,y))return o;let b=null,bd=r;for(const o of D.own)for(const p of o.P){const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=o}}if(b)return b}
+  if(pshow()&&PVIS){let bi=-1,bd=7/st.k;const gx=Math.floor(x/CS),gy=Math.floor(y/CS);for(let a=gx-1;a<=gx+1;a++)for(let b=gy-1;b<=gy+1;b++){const c=PG.get(a+','+b);if(c)for(const i of c){const dd=Math.hypot(PX[i]-x,PY[i]-y);if(dd<bd){bd=dd;bi=i}}}if(bi>=0)return pinfo(bi)}
+  if(st.lay.lines&&T!=='communities'){const pr=5/st.k;for(const t of TL){if(x<t.B[0]-pr||x>t.B[2]+pr||y<t.B[1]-pr||y>t.B[3]+pr)continue;if(nearLine(t.R,x,y,pr)){const p=PJ.find(p=>p.LT===t.R);return p&&T==='projects'&&MP.includes(p)?p:t}}}
+  if(T==='rules'&&pip(SEG,x,y))return{kind:'seg',n:'Former Seguro site',x,y};
+  if(T==='rules'&&st.map==='res'){for(const q of TRES)if(inB(q.B,x,y)&&pip(q.R,x,y))return{kind:'tcr',n:q.c===1?'Residential land where the draft bars a battery':q.c===6?'Agricultural zoning on residential land':'Residential land with other eligible zoning',q,x,y}}
+  if(rasterOn()){const s=rasAt(x,y);if(s&&s[0])return{kind:'tc',n:TCN[s[0]],c:s[0],d:s[1],x,y};for(const z of TC.zones)if(inB(z.B,x,y)&&pip(z.R,x,y))return{kind:'tcz',n:TCN[z.k],u:z.u,x,y}}
+  if(st.lay.res)for(const c of D.res)if(inB(c.B,x,y)&&pip(c.R,x,y))return{kind:'res',n:c.n,x,y};
+  for(const c of D.muni)if(inB(c.B,x,y)&&pip(c.R,x,y))return{kind:'city',n:c.n};
+  for(const c of D.cpa)if(inB(c.B,x,y)&&pip(c.R,x,y))return{kind:'comm',n:c.n,s:CM[c.n],x,y};
+  return null}
+function ctx2(x,y){const a=[];if(x===undefined)return a;if(st.lay.fire&&pip(D.fhsz,x,y))a.push('Very High fire zone');if(st.lay.well&&!pip(D.cwa,x,y))a.push('No imported water');return a}
 const twoPol=(c,d)=>'County draft: '+(tcs(c,d,100,false)==='ok'?'allowed':'not allowed')+' &middot; Council recommendation: '+(tcs(c,d,1000,true)==='ok'?'allowed':'not allowed');
 function tipHTML(o,x,y){let s='',t=o.o||o.n;
-if(o.kind==='site')s=(st.v==='A'?'Appeasability '+o.a:st.v==='P'?'Signal '+o.sg:'Predicted '+o.sc)+' &middot; '+o.ea.toLocaleString()+' ac &middot; '+esc(o.c);
-else if(o.kind==='proj')s='County filing &middot; '+esc(o.st)+' &middot; '+o.rec;
-else if(o.kind==='own')s=ON[o.t]+' &middot; '+o.n+' parcel'+(o.n>1?'s':'')+' &middot; '+o.ac.toLocaleString()+' ac';
-else if(o.kind==='gq')s=(o.act?o.act+' active or new request'+(o.act>1?'s':'')+', '+o.amw.toLocaleString()+' MW<br>':'')+o.s19+' storage request'+(o.s19===1?'':'s')+' since 2019'+(o.cm?' &middot; '+esc(o.cm):'');
-else if(o.kind==='sub')s='Substation'+(o.v?' &middot; '+o.v:'');
-else if(o.kind==='sch')s='School';
-else if(o.kind==='plant')s=(o.ret?'Retired ':'Operating ')+esc(o.src.toLowerCase())+' plant'+(o.mw?' &middot; '+o.mw+' MW':'')+(o.yr?' &middot; '+o.yr:'');
-else if(o.kind==='line')s=(o.kv?o.kv+' kV':'Voltage not stated')+(o.own?' &middot; '+esc(o.own):'')+(o.stt?' &middot; '+esc(o.stt):'');
-else if(o.kind==='seg')s='Eden Valley &middot; A70 &middot; application withdrawn Mar 30, 2026';
-else if(o.kind==='tc')s=TCS[tcs(o.c,o.d,st.g,st.exc)]+' at '+st.g.toLocaleString()+' ft<br>Nearest home, school or sensitive use: '+dft(o.d)+'<br>'+twoPol(o.c,o.d);
-else if(o.kind==='tcz')s='Battery barred by zoning'+(o.u?' &middot; zone '+esc(o.u):'');
-else if(o.kind==='tcr')s=esc(o.q.gp)+' &middot; zone '+esc(o.q.u)+' &middot; '+o.q.ac.toLocaleString()+' ac'+(o.q.cm?' &middot; '+esc(o.q.cm):'');
-else if(o.kind==='parcel'){t='Parcel: zone '+o.z+', '+o.g;s=(o.c?TCN[o.c]+'<br>':'')+TCS[tcs(o.c,o.d,st.g,st.exc)]+(o.c>=1&&o.c<=6?'<br>Nearest home, school or sensitive use: '+dft(o.d)+'<br>'+twoPol(o.c,o.d):'')+'<br>'+(o.u?o.u+' home'+(o.u>1?'s':''):'No home')+(o.a?' &middot; '+o.a+' ac':'')+' &middot; '+o.ot}
-else if(o.kind==='res')s='Reservation (not scored)';else if(o.kind==='city')s='City (not scored)';
-else if(o.kind==='comm')s=o.s?(o.s.h?o.s.h.toLocaleString()+' homes &middot; '+o.s.pc+'% near open land &middot; ':'')+o.s.s+' sites':'Unincorporated community';
-const c=ctx2(x,y);return esc(t)+'<small>'+s+(c.length?'<br>'+c.join(' &middot; '):'')+'</small>'}
+  if(o.kind==='project'){const z=lsize(o);s=(o.sl||stName(o))+' &middot; '+esc(o.t)+(z?' &middot; '+esc(z):'')+(o.suit?'<br><b style="color:#ffb48a">'+(o.open?'Lawsuit open':'Lawsuit decided')+'</b>':'')}
+  else if(o.kind==='site')s=(st.rank==='signs'?BN.signs[band(o)]:RANK[st.rank].n+': '+val(o)+' of '+RANK[st.rank].max)+'<br>'+o.ea.toLocaleString()+' ac &middot; '+esc(o.c);
+  else if(o.kind==='own')s=ON[o.t]+' &middot; '+pl(o.n,'parcel')+(o.ac?' &middot; '+o.ac.toLocaleString()+' ac':'');
+  else if(o.kind==='gq')s=(o.act?pl(o.act,'active or new request')+', '+o.amw.toLocaleString()+' MW<br>':'')+pl(o.s19,'storage request')+' since 2019'+(o.cm?' &middot; '+esc(o.cm):'');
+  else if(o.kind==='sub')s='Substation'+(o.v?' &middot; '+o.v:'');
+  else if(o.kind==='sch')s='School';
+  else if(o.kind==='line')s=(o.kv?o.kv+' kV power line':'Power line, voltage not stated')+(o.own&&!o.n.startsWith(o.own)?' &middot; '+esc(o.own):'');
+  else if(o.kind==='seg')s='Eden Valley &middot; A70 &middot; application withdrawn Mar 30, 2026';
+  else if(o.kind==='tc')s=TCS[tcs(o.c,o.d,st.g,st.exc)]+' at '+st.g.toLocaleString()+' ft<br>Nearest home, school or sensitive use: '+dft(o.d)+'<br>'+twoPol(o.c,o.d);
+  else if(o.kind==='tcz')s='Battery barred by zoning'+(o.u?' &middot; zone '+esc(o.u):'');
+  else if(o.kind==='tcr')s=esc(o.q.gp)+' &middot; zone '+esc(o.q.u)+' &middot; '+o.q.ac.toLocaleString()+' ac'+(o.q.cm?' &middot; '+esc(o.q.cm):'');
+  else if(o.kind==='parcel'){t='Parcel: zone '+o.z+', '+o.g;s=(o.c?TCN[o.c]+'<br>':'')+TCS[tcs(o.c,o.d,st.g,st.exc)]+(o.c>=1&&o.c<=6?'<br>Nearest home, school or sensitive use: '+dft(o.d)+'<br>'+twoPol(o.c,o.d):'')+'<br>'+(o.u?pl(o.u,'home'):'No home')+(o.a?' &middot; '+o.a+' ac':'')+' &middot; '+o.ot}
+  else if(o.kind==='res')s='Reservation. County zoning does not apply.';else if(o.kind==='city')s='City. County rules do not apply.';
+  else if(o.kind==='comm'){if(st.tab==='projects'){const n=MP.filter(p=>inC(p,o.n)).length;s=n?pl(n,'project')+' shown here':'Unincorporated community'}else s=o.s?(o.s.h?o.s.h.toLocaleString()+' homes &middot; '+o.s.pc+'% near open land &middot; ':'')+pl(o.s.s,'likely site'):'Unincorporated community'}
+  const c=ctx2(x,y);return esc(t)+'<small>'+s+(c.length?'<br>'+c.join(' &middot; '):'')+'</small>'}
+
+/* ---- cards ---- */
 const row=(a,b)=>'<div class="pr"><span>'+a+'</span><span>'+b+'</span></div>';
 const bar=(t,v,m)=>'<div class="bar"><span class="t">'+t+'</span><span class="o"><span class="i" style="display:block;width:'+Math.round(100*v/m)+'%"></span></span><span class="v">'+v+' / '+m+'</span></div>';
 const apn=a=>a.slice(0,3)+'-'+a.slice(3,6)+'-'+a.slice(6);
+const lk=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>';
+const RECU=r=>'https://publicservices.sandiegocounty.gov/CitizenAccess/Cap/GlobalSearchResults.aspx?isNewQuery=yes&QueryText='+encodeURIComponent(r);
+const CECU='https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/Power_Plant/FeatureServer';
 const polRows=(c,d)=>row('County draft (100 ft)',tcs(c,d,100,false)==='ok'?'Battery allowed':TCS[tcs(c,d,100,false)])+row('Council recommendation (1,000 ft)',tcs(c,d,1000,true)==='ok'?'Battery allowed':TCS[tcs(c,d,1000,true)]);
-function card(o){let h='';if(o.kind==='site'){const f=[];if(o.de===0)f.push('<span class="flag b">Energy project on this land</span>');if(o.t==='E')f.push('<span class="flag o">Energy company owner</span>');if(o.tier===1)f.push('<span class="flag r">Tier 1: recent County filing</span>');if(o.tier===2)f.push('<span class="flag o">Tier 2: grid queue at '+esc(o.gq2?o.gq2.n:'a nearby station')+'</span>');if(o.tier===3)f.push('<span class="flag">Tier 3: '+(o.oos?'out-of-state address':'deed '+o.yr)+'</span>');if(o.fh==='Very High')f.push('<span class="flag r">Very High fire zone</span>');else if(o.fh)f.push('<span class="flag">'+o.fh+' fire zone</span>');if(o.gw>=50)f.push('<span class="flag b">Groundwater dependent</span>');if(o.fl>=20)f.push('<span class="flag">'+o.fl+'% floodplain</span>');
-h='<div class="pt">'+esc(o.o)+'</div>'+f.join('')+row('Community',esc(o.c))+row('Eligible acres',o.ea.toLocaleString())+row('Parcels',o.np+' ('+o.lots+' of an acre or more)')+row('Zone',o.z)+row('Bare land',o.bare+'%')+row('Nearest substation',(o.sn?esc(o.sn)+', ':'')+o.ds+' mi')+(o.gq?row('Grid queue nearby',esc(o.gq[0].n)+', '+o.gq[1]+' mi: '+o.gq[0].s19+' storage request'+(o.gq[0].s19===1?'':'s')+' since 2019, '+(o.gq[0].act?o.gq[0].act+' active or new':'none active')):'')+row('Nearest energy project',o.de===0?'On this land':o.de+' mi')+row('Homes within 1,000 ft',o.h.toLocaleString())+row('Last deed',o.yr||'not recorded')+row('Mailing address',esc(o.ad))+row('Parcels (APN)',o.apn.map(apn).join(', ')+(o.np>12?' and more':''));
-h+='<div class="note"><b>Town Council inventory</b>'+row('Category',o.tc[0]?esc(TCN[o.tc[0]]):'Not in the inventory')+(o.tc[0]>=1&&o.tc[0]<=6?row('Nearest home, school or sensitive use',dft(o.tc[1])):'')+row('Acres allowed, County draft',o.tc[2].toLocaleString())+row('Acres allowed, Council recommendation',o.tc[3].toLocaleString())+'</div>';
-h+='<div class="note"><b>Predicted '+o.sc+' / 90</b>'+bar('Size',o.p[0],22)+bar('Substation',o.p[1],25)+bar('Bare land',o.p[2],10)+bar('Energy neighbor',o.p[3],18)+bar('Splitting',o.p[4],15)+'</div>';
-h+='<div class="note"><b>Appeasability '+o.a+' / 100</b>'+bar('Proximity',o.ap[0],35)+bar('Size',o.ap[1],25)+bar('Zoning',o.ap[2],15)+bar('Unimproved',o.ap[3],10)+bar('Owner',o.ap[4],10)+bar('Assemblage',o.ap[5],5)+'</div>';
-if(o.tier)h+='<div class="note"><b>Signal score '+o.sg+'</b></div>';
-if(o.pr.length)h+='<div class="note"><b>County filings since 2024</b>'+o.pr.map(p=>'<p>'+p[0]+': '+esc(p[4])+' ('+esc(p[2])+', '+esc(p[3])+', '+esc(p[1])+')</p>').join('')+'</div>'}
-else if(o.kind==='proj'){h='<div class="pt">'+esc(o.n)+'</div>'+row('Type',o.k==='grid'?'Substation or grid':o.k==='data'?'Data center':o.k[0].toUpperCase()+o.k.slice(1))+row('Latest status',esc(o.st))+row('Latest record',o.rec)+row('County records',o.nr)+row('Years on file',o.y0?(o.y0+(o.y1!==o.y0?' to '+o.y1:'')):'')+row('Records still open',o.op)+(o.q?o.q.map(x=>row('CAISO queue',esc(x))).join(''):'')+'<div class="note"><p>Status is the County permit layer\'s wording for the most recent record, read Dec 22, 2026. Small dots mark each parcel the records attach to.</p></div>'}
-else if(o.kind==='plant'){h='<div class="pt">'+esc(o.n)+'</div>'+row('Type',esc(o.src))+row('Status',o.ret?'Retired':'Operating')+row('Capacity',o.mw?o.mw+' MW':'not stated')+row('Online',o.yr||'not stated')+row('Operator',esc(o.op)||'not stated')+'<div class="note"><p>From the California Energy Commission power plant list. Includes plants inside cities and on reservations. Solar and plant outlines come from the Commission\'s solar footprints and OpenStreetMap.</p></div>'}
-else if(o.kind==='own'){h='<div class="pt">'+esc(o.o)+'</div>'+row('Type',ON[o.t])+row('Parcels',o.n)+row('Acres',o.ac.toLocaleString())+row(o.t==='C'?'Cities':'Communities',esc(o.c))+(o.ad?row('Mailing address',esc(o.ad)):'')+'<div class="note">'+(o.note?'<p>'+esc(o.note)+'</p>':'')+'<p>'+(o.t==='H'?'A shared mailing address is a lead, not proof of common ownership or of any plan.':'Listed from the owner name on the assessor roll. Names alone can mislead, so check before relying on one.')+'</p></div>'}
-else if(o.kind==='gq'){const P=t=>'<p>'+t+'</p>',B=(t,a)=>a.length?'<div class="note"><b>'+t+'</b>'+a.join('')+'</div>':'';
-h='<div class="pt">'+esc(o.n)+'</div>'+(o.act?'<span class="flag r">'+o.act+' active or new</span>':'')+row('Community',esc(o.cm)||'not in a plan area')+(o.kv?row('Voltage','up to '+o.kv+' kV'):'')+row('Storage requests since 2019',o.s19+(o.smw?' ('+o.smw.toLocaleString()+' MW)':''))+row('Active or new',o.act?o.act+' ('+o.amw.toLocaleString()+' MW)':'none');
-h+=B('Active in the CAISO queue',o.a.map(r=>P('<b>'+esc(r[0])+'</b> (queue '+esc(r[1])+'): '+esc(r[2])+', '+r[3].toLocaleString()+' MW to the grid'+(r[7]&&/\+/.test(r[2])?', '+r[7]+' MW battery':'')+', on line '+dt(r[4])+(r[5]?', agreement '+esc(r[5]).toLowerCase():', no agreement yet')+'.')));
-h+=B('New requests',o.nw.map(r=>P('<b>'+esc(r[0])+'</b>: '+esc(r[2])+', '+r[3].toLocaleString()+' MW, '+esc(r[5])+', queued '+dt(r[6])+', asks to be on line '+dt(r[4])+(r[7]&&!/san diego/i.test(r[7])?'. Project site: '+esc(r[7]):'')+'.')));
-h+=B('SDG&amp;E distribution queue, active',o.da.map(r=>P('Queue '+esc(r[0])+' ('+r[1]+'): '+KN[r[2]]+', '+r[3]+' MW, queued '+dt(r[4])+'.'+(r[0]==='161'?' The same row also reads Project Withdrawn.':''))));
-if(o.dw.length||o.dc[0])h+='<div class="note"><b>SDG&amp;E distribution queue, storage</b>'+(o.dw.length?P('Withdrawn, by year queued: '+o.dw.map(x=>x[0]+': '+x[1]+' ('+x[2]+' MW)').join('; ')+'.'):'')+(o.dc[0]?P('Completed: '+o.dc[0]+' ('+o.dc[1]+' MW).'):'')+'</div>';
-h+=B('Withdrawn from the CAISO queue',o.wd.slice(0,14).map(r=>P(esc(r[0])+': '+esc(r[2])+', '+r[3].toLocaleString()+' MW, queued '+r[4]+(r[5]?', withdrawn '+dt(r[5]):'')+'.')).concat(o.wd.length>14?[P('And '+(o.wd.length-14)+' earlier.')]:[]));
-h+=B('Completed',o.c.map(r=>P(esc(r[0])+': '+esc(r[2])+', '+r[3].toLocaleString()+' MW'+(r[4]?', on line '+dt(r[4]):'')+'.')));
-h+='<div class="note">'+(o.note?P(esc(o.note)):'')+P('A request shows where a developer asked to connect. It names no parcel, and most requests are withdrawn. Project names are the queue\'s own.')+'</div>'}
-else if(o.kind==='sub'){h='<div class="pt">'+esc(o.n)+'</div>'+row('Voltage',o.v||'not stated')+'<div class="note"><p>From OpenStreetMap.</p></div>'}
-else if(o.kind==='sch'){h='<div class="pt">'+esc(o.n)+'</div><div class="note"><p>School outside city limits (SANDAG).</p></div>'}
-else if(o.kind==='line'){h='<div class="pt">'+esc(o.n)+'</div>'+row('Voltage',o.kv?o.kv+' kV':'not stated')+row('Owner',esc(o.own)||'not stated')+row('Status',esc(o.stt)||'not stated')+'<div class="note"><p>California Energy Commission public transmission lines, as used on the Town Council map.</p></div>'}
-else if(o.kind==='seg'){h='<div class="pt">Former Seguro site</div>'+row('Location','Eden Valley')+row('Zoning','A70, Semi-Rural Residential (SR-2)')+row('Status','AES withdrew the application Mar 30, 2026')+'<div class="note"><p>Four parcels, outlined as on the Town Council map. The County draft would still allow a battery application here.</p></div>'}
-else if(o.kind==='tc'){h='<div class="pt">'+esc(o.n)+'</div>'+row('At the selected setback ('+st.g.toLocaleString()+' ft)',TCS[tcs(o.c,o.d,st.g,st.exc)])+row('Nearest home, school or sensitive use',dft(o.d))+polRows(o.c,o.d)+ctx2(o.x,o.y).map(f=>'<span class="flag">'+f+' here</span>').join('')+'<div class="note"><p>From the Town Council inventory. A cell is about 200 feet across here.</p></div>'}
-else if(o.kind==='tcz'){h='<div class="pt">'+esc(o.n)+'</div>'+row('County draft','Battery barred by zoning')+(o.u?row('Zone',esc(o.u)):'')+'<div class="note"><p>From the Town Council inventory.</p></div>'}
-else if(o.kind==='tcr'){const q=o.q;h='<div class="pt">'+esc(o.n)+'</div>'+row('General Plan',esc(q.gp))+row('Zone',esc(q.u))+row('Acres',q.ac.toLocaleString())+row('Community',esc(q.cm)||'not stated')+row('Supervisor district',q.d||'not stated')+row('County draft',q.c===1?'Battery barred':'Battery application allowed')+row('Council recommendation',q.c===2?'Battery application allowed':'Battery barred')+'<div class="note"><p>From the Town Council residential zoning map.</p></div>'}
-else if(o.kind==='parcel'){h='<div class="pt">Parcel</div>'+row('Zone',esc(o.z))+row('General Plan',esc(o.g))+row('Council inventory category',o.c?esc(TCN[o.c]):'Not in the inventory')+(o.c>=1&&o.c<=6?row('Nearest home, school or sensitive use',dft(o.d)):'')+polRows(o.c,o.d)+row('Homes',o.u||'none')+row('Acres',o.a||'under 1 or not stated')+row('Owner type',o.ot)+(o.cons?'<span class="flag">Conserved land</span>':'')+(o.mil?'<span class="flag">Military land</span>':'')+(o.res?'<span class="flag">Reservation</span>':'')+'<div class="note"><p>One dot per assessor parcel, placed at its center and read against the Town Council inventory at that point. Owner names are not shown; company-held sites are under Predicted.</p></div>'}
-else if(o.kind==='comm'){const c=o.s;h='<div class="pt">'+esc(o.n)+'</div>'+(c?row('Homes',c.h?c.h.toLocaleString():'under 20')+(c.h?row('Within 1,000 ft of land the draft leaves open',c.pc+'%'):'')+row('Company-held sites',c.s)+row('Top predicted score',c.mx||'none')+row('Acres in those sites',c.sa.toLocaleString())+(c.ea==null?'':row('All open private acres',c.ea.toLocaleString()))+(TC.comm[o.n]?row('Council inventory, County draft',f0(TC.comm[o.n][0])+' acres')+row('Council recommendation',f0(TC.comm[o.n][1])+' acres')+row('A70/A72 on residential land',f0(TC.comm[o.n][2])+' acres'):'')+(c.q?row('Storage requests since 2019',c.q+(c.qa?' ('+c.qa+' active or new)':'')):''):'')+ctx2(o.x,o.y).map(f=>'<span class="flag">'+f+' here</span>').join('')+'<div class="note"><p>Unincorporated community plan area. Pick it in the community menu to list its sites.</p></div>'}
-else if(o.kind==='res'){h='<div class="pt">'+esc(o.n)+'</div><div class="note"><p>Tribal reservation. County zoning does not apply, so land here is not scored.</p></div>'}
-else if(o.kind==='city'){h='<div class="pt">'+esc(o.n)+'</div><div class="note"><p>Incorporated city. The County draft does not apply inside city limits, so land here is not scored.</p></div>'}
-return h}
-const AREA=['comm','city','line','res','parcel','tc','tcz','tcr','seg'];
-function pick(o,zoom){st.sel=AREA.includes(o.kind)?null:o;$('pc').innerHTML=card(o);$('pop').style.display='block';if(zoom&&o.w){if(o.B&&o.R&&o.R.length){const B=o.B,m=Math.max(B[2]-B[0],B[3]-B[1],800);fit([B[0]-m,B[1]-m,B[2]+m,B[3]+m],30)}else{st.k=Math.max(st.k,0.05);st.tx=CW/2-st.k*o.w[0];st.ty=CH/2-st.k*o.w[1]}}document.querySelectorAll('.item.sel').forEach(e=>e.classList.remove('sel'));draw()}
-$('px').onclick=()=>{$('pop').style.display='none';st.sel=null;draw()};
+const note=h=>'<div class="note">'+h+'</div>',h3=t=>'<h3>'+t+'</h3>';
+function projCard(o){let h='<div class="pt">'+esc(o.n)+'</div><div class="pills"><span class="pill">'+sym(o.s,o.k,o.suit,24)+(o.sl&&o.s==='rev'?ST.rev.n+': '+esc(o.sl.charAt(0).toLowerCase()+o.sl.slice(1)):o.sl?ST[o.s].n+': '+esc(o.sl.charAt(0).toLowerCase()+o.sl.slice(1)):stName(o))+'</span>'+suitTag(o)+'</div>';
+  if(o.what)h+='<p class="what">'+esc(o.what)+'</p>';const z=sizeOf(o);
+  h+=row('Type',esc(o.t))+(z?row('Size',esc(z)):'')+(o.co?row(o.s==='op'||o.s==='closed'?'Operator':'Company',esc(o.co)):'')+(o.y&&(o.s==='op'||o.s==='closed')?row('On line since',o.y):'')+(o.cl?row('Closed',esc(o.cl)):'')+row(o.cas?'Route':'Place',esc(o.cm||'not stated')+(o.ci?' (city)':''));
+  if(o.l)h+=note(h3(o.l.length>1?'Lawsuits':'Lawsuit')+o.l.map(l=>'<div class="case'+(l.o?'':' d')+'"><b>'+(l.o?'Open: ':'')+esc(l.n)+'</b><small>'+esc(l.c)+'. '+esc(l.d)+'.</small>'+esc(l.r)+(l.u?' '+lk(l.u,'Source'):'')+'</div>').join(''));
+  else if(['rev','app','con'].includes(o.s))h+=note('<p>No lawsuit found.</p>');
+  if(o.q)h+=note(h3('Grid request')+'<p>'+esc(o.q)+'</p>');
+  if(o.rec)h+=note(h3(o.rec.length>1?'County records':'County record')+'<p>'+o.rec.map(r=>lk(RECU(r),esc(r))).join('<br>')+'</p>');
+  const src=(o.src||[]).map(s=>lk(s[1],esc(s[0])));if(o.a)src.push(lk(CECU,'California Energy Commission power plant list'));
+  if(src.length)h+=note(h3(src.length>1?'Sources':'Source')+'<p>'+src.join('<br>')+'</p>');
+  h+=note('<p class="fine">'+(o.ap?'Location is approximate. ':'')+(o.nt?esc(o.nt)+' ':'')+(o.a?'Status and size as listed by the state in June 2026. ':'')+'<a href="#p='+o.id+'" data-cp="1">Copy a link to this project</a></p>');return h}
+function card(o){let h='<div class="pt">'+esc(o.o||o.n)+'</div>';if(o.kind==='project')return projCard(o);
+  if(o.kind==='site'){const f=[];if(o.de===0)f.push('Energy project on this land');if(o.t==='E')f.push('Energy company owner');if(o.tier===1)f.push('Recent County filing');if(o.tier===2)f.push('Near a busy grid station: '+esc(o.gq2?o.gq2.n:'name not stated'));if(o.tier===3)f.push(o.oos?'Out-of-state owner':'Bought in '+o.yr);if(o.fh)f.push(o.fh+' fire zone');if(o.gw>=50)f.push('No imported water');if(o.fl>=20)f.push(o.fl+'% floodplain');
+    h+='<p class="what">A prediction from public records. It is not evidence that this owner plans anything.</p>'+f.map(x=>'<span class="flag">'+x+'</span>').join('')+row('Community',esc(o.c))+row('Eligible acres',o.ea.toLocaleString())+row('Parcels',o.np+' ('+o.lots+' of an acre or more)')+row('Zone',o.z)+row('Bare land',o.bare+'%')+row('Nearest substation',(o.sn?esc(o.sn)+', ':'')+o.ds+' mi')+(o.gq?row('Grid requests nearby',esc(o.gq[0].n)+', '+o.gq[1]+' mi: '+pl(o.gq[0].s19,'storage request')+' since 2019, '+(o.gq[0].act?o.gq[0].act+' active or new':'none active')):'')+row('Nearest energy project',o.de===0?'On this land':o.de+' mi')+row('Homes within 1,000 ft',o.h.toLocaleString())+row('Last deed',o.yr||'not recorded')+row('Owner mailing address',esc(o.ad))+row('Parcels (APN)',o.apn.map(apn).join(', ')+(o.np>12?' and more':''));
+    h+=note(h3('Fits past energy sites: '+o.sc+' of 90')+bar('Size',o.p[0],22)+bar('Substation',o.p[1],25)+bar('Bare land',o.p[2],10)+bar('Energy neighbor',o.p[3],18)+bar('Splitting',o.p[4],15));
+    h+=note(h3('Easiest for a developer: '+o.a+' of 100')+bar('Close to projects',o.ap[0],35)+bar('Size',o.ap[1],25)+bar('Zoning',o.ap[2],15)+bar('No buildings',o.ap[3],10)+bar('Owner type',o.ap[4],10)+bar('Parcels together',o.ap[5],5));
+    h+=note(h3('Draft battery ordinance')+row('Town Council category',o.tc[0]?esc(TCN[o.tc[0]]):'Not in the inventory')+(o.tc[0]>=1&&o.tc[0]<=6?row('Nearest home, school or sensitive use',dft(o.tc[1])):'')+row('Acres allowed, County draft',o.tc[2].toLocaleString())+row('Acres allowed, Council recommendation',o.tc[3].toLocaleString()));
+    if(o.pr.length)h+=note(h3('County filings since 2024')+o.pr.map(p=>'<p>'+p[0]+': '+esc(p[4]||'No title')+' ('+esc(p[2])+', '+esc(p[3])+', '+lk(RECU(p[1]),esc(p[1]))+')</p>').join(''))}
+  else if(o.kind==='own'){h+=row('Listed as',ON[o.t])+row('Parcels',o.n)+(o.ac?row('Acres',o.ac.toLocaleString()):'')+row(o.t==='C'?'Cities':'Communities',esc(o.c))+(o.ad?row('Mailing address',esc(o.ad)):'')+note((o.note?'<p>'+esc(o.note)+'</p>':'')+'<p>'+(o.t==='H'?'A shared mailing address is a lead, not proof of common ownership or of any plan.':'Listed from the owner name on the assessor roll. Names alone can mislead, so check before relying on one.')+'</p>')}
+  else if(o.kind==='gq'){const P=t=>'<p>'+t+'</p>',B=(t,a)=>a.length?note(h3(t)+a.join('')):'';
+    h+=(o.act?'<span class="flag">'+o.act+' active or new</span>':'')+row('Community',esc(o.cm)||'not in a plan area')+(o.kv?row('Voltage','up to '+o.kv+' kV'):'')+row('Storage requests since 2019',o.s19+(o.smw?' ('+o.smw.toLocaleString()+' MW)':''))+row('Active or new',o.act?o.act+' ('+o.amw.toLocaleString()+' MW)':'none');
+    h+=B('Active in the state queue',o.a.map(r=>P('<b>'+esc(r[0])+'</b> (queue '+esc(r[1])+'): '+esc(r[2])+', '+r[3].toLocaleString()+' MW to the grid'+(r[7]&&/\+/.test(r[2])?', '+r[7]+' MW battery':'')+', on line '+dt(r[4])+(r[5]?', agreement '+esc(r[5]).toLowerCase():', no agreement yet')+'.')));
+    h+=B('New requests',o.nw.map(r=>P('<b>'+esc(r[0])+'</b>: '+esc(r[2])+', '+r[3].toLocaleString()+' MW, '+esc(r[5])+', queued '+dt(r[6])+', asks to be on line '+dt(r[4])+(r[7]&&!/san diego/i.test(r[7])?'. Project site: '+esc(r[7]):'')+'.')));
+    h+=B('SDG&amp;E local system, active',o.da.map(r=>P('Queue '+esc(r[0])+' ('+r[1]+'): '+KN[r[2]]+', '+r[3]+' MW, queued '+dt(r[4])+'.'+(r[0]==='161'?' The same row also reads Project Withdrawn.':''))));
+    if(o.dw.length||o.dc[0])h+=note(h3('SDG&amp;E local system, storage')+(o.dw.length?P('Withdrawn, by year queued: '+o.dw.map(x=>x[0]+': '+x[1]+' ('+x[2]+' MW)').join('; ')+'.'):'')+(o.dc[0]?P('Completed: '+o.dc[0]+' ('+o.dc[1]+' MW).'):''));
+    h+=B('Withdrawn from the state queue',o.wd.slice(0,14).map(r=>P(esc(r[0])+': '+esc(r[2])+', '+r[3].toLocaleString()+' MW, queued '+r[4]+(r[5]?', withdrawn '+dt(r[5]):'')+'.')).concat(o.wd.length>14?[P('And '+(o.wd.length-14)+' earlier.')]:[]));
+    h+=B('Completed',o.c.map(r=>P(esc(r[0])+': '+esc(r[2])+', '+r[3].toLocaleString()+' MW'+(r[4]?', on line '+dt(r[4]):'')+'.')));
+    h+=note((o.note?P(esc(o.note)):'')+'<p class="fine">A request shows where a developer asked to connect. It names no parcel, and most requests are withdrawn. Project names are the queue’s own.</p>')}
+  else if(o.kind==='sub')h+=row('Voltage',o.v||'not stated')+note('<p class="fine">From OpenStreetMap.</p>');
+  else if(o.kind==='sch')h+=note('<p class="fine">School outside city limits (SANDAG).</p>');
+  else if(o.kind==='line')h+=row('Voltage',o.kv?o.kv.toLocaleString()+' kV':'not stated')+row('Owner',esc(o.own)||'not stated')+note('<p class="fine">California Energy Commission public transmission lines, as used on the Town Council map.</p>');
+  else if(o.kind==='seg')h+=row('Location','Eden Valley')+row('Zoning','A70, Semi-Rural Residential (SR-2)')+row('Status','AES withdrew the application Mar 30, 2026')+note('<p>Four parcels, outlined as on the Town Council map. The County draft would still allow a battery application here.</p>');
+  else if(o.kind==='tc')h+=row('At the selected distance ('+st.g.toLocaleString()+' ft)',TCS[tcs(o.c,o.d,st.g,st.exc)])+row('Nearest home, school or sensitive use',dft(o.d))+polRows(o.c,o.d)+note('<p class="fine">From the Town Council inventory. A cell is about 200 feet across here.</p>');
+  else if(o.kind==='tcz')h+=row('County draft','Battery barred by zoning')+(o.u?row('Zone',esc(o.u)):'')+note('<p class="fine">From the Town Council inventory.</p>');
+  else if(o.kind==='tcr'){const q=o.q;h+=row('General Plan',esc(q.gp))+row('Zone',esc(q.u))+row('Acres',q.ac.toLocaleString())+row('Community',esc(q.cm)||'not stated')+row('Supervisor district',q.d||'not stated')+row('County draft',q.c===1?'Battery barred':'Battery application allowed')+row('Council recommendation',q.c===2?'Battery application allowed':'Battery barred')+note('<p class="fine">From the Town Council residential zoning map.</p>')}
+  else if(o.kind==='parcel')h='<div class="pt">Parcel</div>'+row('Zone',esc(o.z))+row('General Plan',esc(o.g))+row('Town Council category',o.c?esc(TCN[o.c]):'Not in the inventory')+(o.c>=1&&o.c<=6?row('Nearest home, school or sensitive use',dft(o.d)):'')+polRows(o.c,o.d)+row('Homes',o.u||'none')+row('Acres',o.a||'under 1 or not stated')+row('Owner type',o.ot)+(o.cons?'<span class="flag">Conserved land</span>':'')+(o.mil?'<span class="flag">Military land</span>':'')+(o.res?'<span class="flag">Reservation</span>':'')+note('<p class="fine">One dot per assessor parcel, placed at its center and read against the Town Council inventory at that point. Owner names are not shown.</p>');
+  else if(o.kind==='comm'){const c=o.s,n=PJ.filter(p=>inC(p,o.n)&&!p.mi&&p.s!=='closed');const by=ORDER.map(s=>[s,n.filter(p=>p.s===s).length]).filter(x=>x[1]);
+    h+=(by.length?note(h3('Energy projects')+by.map(x=>'<div class="kr">'+sym(x[0],'',0,18)+'<span>'+ST[x[0]].n+': '+x[1]+'</span></div>').join('')+'<p><a href="#projects" data-c="'+esc(o.n)+'">List them</a></p>'):'')+(c?row('Homes',c.h?c.h.toLocaleString():'under 20')+(c.h?row('Within 1,000 ft of land the draft leaves open',c.pc+'%'):'')+row('Likely sites, company-held',c.s)+row('Top score, fits past energy sites',c.mx||'none')+(c.ea==null?'':row('All open private acres',c.ea.toLocaleString()))+(TC.comm[o.n]?row('Battery allowed, County draft',f0(TC.comm[o.n][0])+' acres')+row('Battery allowed, Council recommendation',f0(TC.comm[o.n][1])+' acres'):'')+(c.q?row('Storage requests since 2019',c.q+(c.qa?' ('+c.qa+' active or new)':'')):''):'')+ctx2(o.x,o.y).map(f=>'<span class="flag">'+f+' here</span>').join('')+note('<p class="fine">Unincorporated community plan area.</p>')}
+  else if(o.kind==='res')h+=note('<p>Tribal reservation. County zoning does not apply, so land here is not scored. Projects on reservations are still listed under Projects.</p>');
+  else if(o.kind==='city')h+=note('<p>Incorporated city. The County draft does not apply inside city limits, so land here is not scored. Large plants inside cities are listed under Projects.</p>');
+  return h}
+
+/* ---- picking ---- */
+const AREA=['comm','city','line','res','parcel','tc','tcz','tcr','seg','sub','sch'];
+function closeCard(quiet){$('pop').style.display='none';document.body.classList.remove('sheet');const had=st.sel;st.sel=null;document.querySelectorAll('.item.sel').forEach(e=>e.classList.remove('sel'));if(!quiet){setHash();if(had&&had.kind==='project'){VER++;refresh()}else draw()}}
+function pick(o,zoom){const tab=o.kind==='project'&&st.tab!=='projects';if(tab){st.sel=null;go('projects',true)}
+  st.sel=AREA.includes(o.kind)?null:o;if(o.kind==='project'&&!MP.includes(o)){MP.push(o);VER++}
+  const P=$('pop');$('pc').innerHTML=card(o);P.style.display='block';P.scrollTop=0;document.body.classList.add('sheet');
+  if(PHONE()){const b=$('stage').getBoundingClientRect().bottom;P.style.maxHeight=Math.max(innerHeight-b,innerHeight*.46)+'px'}else P.style.maxHeight='';
+  if(zoom&&o.w){if(o.B&&o.kind==='project'){const B=o.B,m=o.LN||o.LT?0:Math.max(B[2]-B[0],B[3]-B[1],1600)*.8;fit([B[0]-m,B[1]-m,B[2]+m,B[3]+m],30)}
+    else if(o.B&&o.R&&o.R.length){const B=o.B,m=Math.max(B[2]-B[0],B[3]-B[1],800);fit([B[0]-m,B[1]-m,B[2]+m,B[3]+m],30)}
+    else{st.k=Math.max(st.k,PHONE()?.03:.045);st.tx=(CW-cardShift())/2-st.k*o.w[0];st.ty=midY()-st.k*o.w[1]}}
+  else if(!PHONE()&&o.w&&cardShift()){const x=(o.kind==='project'&&st.tab==='projects'?(layout(),o.ox):st.k*o.w[0])+st.tx;if(x>CW-390)st.tx-=x-(CW-390)+30}
+  let me=null;document.querySelectorAll('.item').forEach(e=>{const s=e._o===o;e.classList.toggle('sel',s);if(s&&!me)me=e});if(me&&!zoom&&!PHONE())me.scrollIntoView({block:'nearest'});
+  setHash();draw()}
+$('px').onclick=()=>closeCard();
+$('pc').addEventListener('click',e=>{const cp=e.target.closest('a[data-cp]');if(cp){e.preventDefault();const u=location.href.split('#')[0]+cp.getAttribute('href');const done=()=>{cp.textContent='Link copied'},no=()=>{cp.textContent=u};try{navigator.clipboard.writeText(u).then(done,no)}catch(x){no()}return}
+  const a=e.target.closest('a[data-c]');if(!a)return;e.preventDefault();const c=a.dataset.c;closeCard(true);st.c=c;if(st.tab==='projects'){controls();refresh()}else go('projects');$('cs').value=c;zoomComm(c)});
+
+/* ---- mouse, touch and keys ---- */
 function zoomAt(f,x,y){const k=Math.max(0.0015,Math.min(1.2,st.k*f));st.tx=x-(x-st.tx)*k/st.k;st.ty=y-(y-st.ty)*k/st.k;st.k=k;draw()}
-cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*0.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-const PT=new Map();let moved=0,pd=0;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);PT.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(PT.size===2){const a=[...PT.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(PT.has(e.pointerId)){const p=PT.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===1){st.tx+=dx;st.ty+=dy;moved+=Math.abs(dx)+Math.abs(dy);draw()}else if(PT.size===2){const a=[...PT.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)zoomAt(d/pd,(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top);pd=d;moved=99}$('tip').style.display='none'}else if(e.pointerType==='mouse'){const mx=e.clientX-r.left,my=e.clientY-r.top;const o=hit(mx,my);const t=$('tip');if(o){t.innerHTML=tipHTML(o,(mx-st.tx)/st.k,(my-st.ty)/st.k);t.style.display='block';t.style.left=Math.min(mx+14,CW-290)+'px';t.style.top=Math.min(my+14,CH-90)+'px';cv.style.cursor=AREA.includes(o.kind)?'grab':'pointer'}else{t.style.display='none';cv.style.cursor='grab'}}});
-const up=e=>{const r=cv.getBoundingClientRect();if(PT.size===1&&moved<6){const o=hit(e.clientX-r.left,e.clientY-r.top);if(o)pick(o,false);else{$('pop').style.display='none';st.sel=null;draw()}}PT.delete(e.pointerId);pd=0};
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const PT=new Map();let moved=0,pd=0,multi=false;
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===1){moved=0;multi=false}if(PT.size===2){multi=true;const a=[...PT.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+let tipT=0;
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(PT.has(e.pointerId)){const p=PT.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===1){moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){st.tx+=dx;st.ty+=dy;draw()}}else if(PT.size===2){const a=[...PT.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);st.tx+=dx/2;st.ty+=dy/2;if(pd)zoomAt(d/pd,(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top);pd=d}$('tip').style.display='none'}
+  else if(e.pointerType==='mouse'){const mx=e.clientX-r.left,my=e.clientY-r.top;cancelAnimationFrame(tipT);tipT=requestAnimationFrame(()=>{const o=hit(mx,my);const t=$('tip');if(o){t.innerHTML=tipHTML(o,(mx-st.tx)/st.k,(my-st.ty)/st.k);t.style.display='block';const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(4,mx+14+w>CW?mx-w-12:mx+14)+'px';t.style.top=Math.max(4,my+14+h>CH?my-h-12:my+14)+'px';cv.style.cursor=AREA.includes(o.kind)?'grab':'pointer'}else{t.style.display='none';cv.style.cursor='grab'}})}});
+const up=e=>{if(!PT.has(e.pointerId))return;const r=cv.getBoundingClientRect(),touch=e.pointerType!=='mouse';if(PT.size===1&&!multi&&moved<(touch?10:5)){const o=hit(e.clientX-r.left,e.clientY-r.top,touch);if(o)pick(o,false);else closeCard()}PT.delete(e.pointerId);pd=0};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);pd=0});
-cv.addEventListener('pointerleave',()=>{$('tip').style.display='none'});
-$('zi').onclick=()=>zoomAt(1.6,CW/2,CH/2);$('zo').onclick=()=>zoomAt(1/1.6,CW/2,CH/2);$('zr').onclick=()=>fit(ALLB,20);
-$('q').oninput=e=>{st.q=e.target.value.trim();refresh()};
-const cs=$('cs');D.comm.slice().sort((a,b)=>a.n.localeCompare(b.n)).forEach(c=>{const o=document.createElement('option');o.value=c.n;o.textContent=c.n+' ('+c.s+')';cs.appendChild(o)});
-cs.onchange=e=>{st.c=e.target.value;refresh();if(st.c){const p=D.cpa.filter(x=>x.n===st.c);if(p.length)fit(bb(p.flatMap(x=>x.R)),40)}};
-{const a=D.acct,n=k=>a[k]?a[k][0].toLocaleString():'0',c=k=>a[k]?a[k][1].toLocaleString():'0';const tot=['ind','co','gov','hoa'].reduce((s,k)=>s+(a[k]?a[k][0]:0),0);$('acct').innerHTML='<p>All <b>'+D.pn.toLocaleString()+'</b> parcels in County territory are in the Every parcel layer, including 450 the assessor roll files under a city name. Each is read against the Town Council inventory at its center.</p><p><b>'+tot.toLocaleString()+'</b> parcels of an acre or more sit in a zone the draft allows, outside conserved land and reservations.</p><p><b>'+n('co')+'</b> are company-held ('+c('co')+' acres). All '+a.site_parcels.toLocaleString()+' are outlined, grouped into '+D.sites.length.toLocaleString()+' sites.</p><p><b>'+n('ind')+'</b> belong to individuals or family trusts ('+c('ind')+' acres). They appear as unnamed dots, never listed or outlined.</p><p><b>'+n('gov')+'</b> are government or utility land ('+c('gov')+' acres) and <b>'+n('hoa')+'</b> are homeowner association or conservancy land ('+c('hoa')+' acres). Not scored; SDG&amp;E land is under Energy owners.</p><p>Parcels with no acreage on the assessor roll are under an acre and are not scored as sites.</p>'}
-window.addEventListener('resize',size);chips();size();refresh();boot();
+cv.addEventListener('pointerleave',()=>{cancelAnimationFrame(tipT);$('tip').style.display='none'});
+cv.addEventListener('keydown',e=>{const s=60,m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(m){st.tx+=m[0];st.ty+=m[1];draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.4,CW/2,CH/2);else if(e.key==='-')zoomAt(1/1.4,CW/2,CH/2)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pop').style.display==='block')closeCard()});
+$('zi').onclick=()=>zoomAt(1.6,CW/2,CH/2);$('zo').onclick=()=>zoomAt(1/1.6,CW/2,CH/2);$('zr').onclick=()=>fit(ALLB,PHONE()?8:20);
+const shut=v=>{$('key').classList.toggle('shut',v);$('kb').setAttribute('aria-expanded',!v);if(CW)draw()};$('kb').onclick=()=>shut(!$('key').classList.contains('shut'));
+{const a=D.acct,n=k=>a[k]?a[k][0].toLocaleString():'0',c=k=>a[k]?a[k][1].toLocaleString():'0';const tot=['ind','co','gov','hoa'].reduce((s,k)=>s+(a[k]?a[k][0]:0),0);$('acct').innerHTML='<p>All <b>'+D.pn.toLocaleString()+'</b> parcels in County territory appear as dots under Battery rules when you zoom in, including 450 the assessor roll files under a city name. Each is read against the Town Council inventory at its center.</p><p><b>'+tot.toLocaleString()+'</b> parcels of an acre or more sit in a zone the draft allows, outside conserved land and reservations.</p><p><b>'+n('co')+'</b> are company-held ('+c('co')+' acres). All '+a.site_parcels.toLocaleString()+' are outlined, grouped into '+D.sites.length.toLocaleString()+' likely sites.</p><p><b>'+n('ind')+'</b> belong to individuals or family trusts ('+c('ind')+' acres). They appear as unnamed dots, never listed or outlined.</p><p><b>'+n('gov')+'</b> are government or utility land ('+c('gov')+' acres) and <b>'+n('hoa')+'</b> are homeowner association or conservancy land ('+c('hoa')+' acres). Not scored; SDG&amp;E land is under Energy landowners.</p><p>Parcels with no acreage on the assessor roll are under an acre and are not scored as sites.</p>'}
+
+/* ---- start ---- */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const m=/^p=(.+)$/.exec(h);if(m&&PID[m[1]]){const p=PID[m[1]];if(st.sel===p)return;if(st.tab!=='projects')go('projects',true);pick(p,true)}else if(TABS.some(t=>t[0]===h)&&h!==st.tab)go(h)}
+window.addEventListener('hashchange',fromHash);
+let rz=0;window.addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(size)});
+shut(PHONE()||innerHeight<620);tabs();controls();refresh();size();if(location.hash)fromHash();setTimeout(boot,30);
 </script></body></html>
