@@ -85,6 +85,11 @@ details.in{border-top:1px solid #1a212b}details.in summary{padding-left:26px;fon
 .kr{display:flex;align-items:center;gap:6px;padding:1.5px 0;line-height:1.25}.kr svg{flex:0 0 auto}
 label.kr{cursor:pointer}.kr input{margin:0;width:14px;height:14px;accent-color:#b9c3cf;flex:0 0 auto}
 table{border-collapse:collapse;width:100%;font-size:11.5px}th,td{padding:4px 6px;border-bottom:1px solid #1f2630;text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:600;cursor:pointer;position:sticky;top:0;background:var(--panel)}tr.cr{cursor:pointer}tr.cr:hover{background:#161c24}
+#wrap{grid-template-columns:420px minmax(0,1fr)}
+.sub{font-size:13px}.warn{font-size:12.5px}.tab{font-size:13px}.lead{font-size:13px}.ck{font-size:13px}#stats{font-size:12.5px}.m1{font-size:14px}.m2{font-size:12.5px}.gh{font-size:12.5px}#pop{font-size:13.5px}.what{font-size:14px}.case small{font-size:12px}.fine{font-size:12px}details{font-size:12.5px}summary{font-size:13px}table{font-size:12px}.prose{font-size:13px}.none{font-size:12.5px}
+#toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:35;background:#0d1117f2;border:1px solid #3b4654;border-radius:14px;padding:7px 14px;font-size:12.5px;color:#e6edf3;pointer-events:none;display:none;width:max-content;max-width:calc(100% - 130px);text-align:center;line-height:1.35}
+#zl svg{display:block;margin:auto}#zl[aria-pressed=true]{background:#e6edf3;color:#0d1117}#zl.busy{opacity:.5}
+.lnk{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;font-size:inherit}
 @media(max-width:860px){
 #wrap{grid-template:"head" auto "stage" minmax(200px,44dvh) "side" minmax(0,1fr) / minmax(0,1fr)}
 header{border-right:0;padding:9px 12px 8px}.brand{margin-bottom:4px}h1{font-size:15px;margin-bottom:4px}.sub{display:none}.warn{font-size:11px;line-height:1.35}
@@ -107,8 +112,14 @@ input[type=search],select{font-size:16px}
 <div id="tabs" role="tablist" aria-label="Map views"></div>
 <div id="body"><div id="ctl"></div>
 <div id="stats" aria-live="polite"></div>
-<div id="list"></div></div>
+<div id="list"><p class="none">Loading the map…</p><noscript><p class="none">This map needs JavaScript turned on.</p></noscript></div></div>
 <details id="about"><summary>How this works, limits and sources</summary>
+<details class="in"><summary>Words and buttons</summary><div>
+<p><b>MW (megawatt)</b> is how much power a project can deliver at one moment. <b>MWh (megawatt-hour)</b> is how much energy a battery holds. A 100 MW battery that runs four hours holds 400 MWh.</p>
+<p><b>Substation</b>: where power lines meet and voltage is changed. <b>Grid request</b>: a developer asking to connect a project to the power lines. <b>Major use permit</b>: the County permit a large project needs. <b>CEQA</b>: the state law that requires an environmental study before approval.</p>
+<p><b>Near me</b> (the round target button on the map) centers the map on your location, draws a 5-mile ring and lists the nearest projects first. Your location stays in your browser. It is not sent anywhere or saved.</p>
+<p>Double-click the map to zoom in. On a phone, pinch to zoom and tap a marker for details.</p>
+</div></details>
 <details class="in"><summary>Project status</summary><div>
 <p>Status comes from the most recent public record found, checked Dec 27, 2026. <b>Operating</b> means the plant is on the state’s power plant list or another public record shows it running. <b>Being built</b> means a record or news report shows construction. <b>Approved, not built</b> means the last vote was a yes and no record shows construction. <b>Under review</b> covers anything still pending, including early talks and lines the state decides on. <b>Stopped</b> covers projects that were withdrawn, rejected, voted down or dropped.</p>
 <p>The County’s public permit map leaves out withdrawn and denied filings, so stopped projects were looked up one at a time in the County’s online permit records. Small or old ones may still be missing.</p>
@@ -143,13 +154,14 @@ input[type=search],select{font-size:16px}
 </details>
 </div>
 <div id="stage"><canvas id="cv" tabindex="0" role="application" aria-label="Map of energy projects in unincorporated San Diego County. Arrow keys move it, plus and minus zoom. The list beside the map holds the same projects."></canvas>
-<div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button><button id="zr" aria-label="Show the whole county" title="Show the whole county">&#8962;</button></div>
+<div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button><button id="zr" aria-label="Show the whole county" title="Show the whole county">&#8962;</button><button id="zl" aria-pressed="false" aria-label="Show what is near me" title="Show what is near me"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/></svg></button></div>
+<div id="toast" role="status"></div>
 <div id="key"><button id="kb" aria-expanded="true">Key and layers</button><div id="kc"></div></div><div id="tip"></div>
 <div id="pop" role="dialog" aria-label="Details"><button id="px" aria-label="Close">&times;</button><div id="pc"></div></div>
 </div></div>
+<script>addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="SCRIPT"&&/data-1|projects/.test(t.src))document.getElementById("list").innerHTML='<p class="none">The map data did not load. Check your connection, then reload the page.</p>'},true)</script>
 <script src="data-1.js?v=20261227"></script>
 <script src="projects.js?v=20261227"></script>
-<script src="data-2.js"></script>
 <script>
 const KX=Math.cos(33*Math.PI/180),L0=-117.62,A0=32.52,RM=6378137;
 const $=id=>document.getElementById(id);
@@ -219,7 +231,8 @@ const lineSw=(c,w,dash)=>'<svg width="22" height="12" aria-hidden="true"><path d
 /* ---- Town Council data ---- */
 let PB,PN=0,PX,PY,RC,RD,READY=false,FAILED=false,PVIS=0;const PG=new Map(),CS=2000;
 async function unz(b64){const s=atob(b64);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const r=new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip')));return new Uint8Array(await r.arrayBuffer())}
-async function boot(){try{const b=await unz(D.bin);D.bin=null;PB=new DataView(b.buffer,0,D.plen);PN=D.pn;PX=new Float32Array(PN);PY=new Float32Array(PN);for(let i=0;i<PN;i++){const x=PB.getUint16(i*12,true)*10*KX,y=-PB.getUint16(i*12+2,true)*10;PX[i]=x;PY[i]=y;const k=Math.floor(x/CS)+','+Math.floor(y/CS);let a=PG.get(k);if(!a){a=[];PG.set(k,a)}a.push(i)}const n=TC.ras.w*TC.ras.h;RC=b.subarray(D.plen,D.plen+n);RD=b.subarray(D.plen+n,D.plen+2*n);READY=true}catch(e){FAILED=true}if(st.tab==='rules')refresh();else draw()}
+function loadBin(){return new Promise((ok,no)=>{if(D.bin)return ok();const s=document.createElement('script');s.src='data-2.js';s.onload=()=>ok();s.onerror=no;document.head.appendChild(s)})}
+async function boot(){try{await loadBin();const b=await unz(D.bin);D.bin=null;PB=new DataView(b.buffer,0,D.plen);PN=D.pn;PX=new Float32Array(PN);PY=new Float32Array(PN);for(let i=0;i<PN;i++){const x=PB.getUint16(i*12,true)*10*KX,y=-PB.getUint16(i*12+2,true)*10;PX[i]=x;PY[i]=y;const k=Math.floor(x/CS)+','+Math.floor(y/CS);let a=PG.get(k);if(!a){a=[];PG.set(k,a)}a.push(i)}const n=TC.ras.w*TC.ras.h;RC=b.subarray(D.plen,D.plen+n);RD=b.subarray(D.plen+n,D.plen+2*n);READY=true}catch(e){FAILED=true}if(st.tab==='rules')refresh();else draw()}
 const TCN={1:'Commercial, industrial and public facilities',2:'Public agency land',3:'Military land for consultation',4:'Rural land outside residential General Plan areas',5:'Other rural zones on residential General Plan land',6:'A70/A72 on residential General Plan land',7:'Rural zones on residential General Plan land',10:'Rural zones outside residential General Plan areas',11:'Other zones where the draft bars a battery'};
 const TCC={1:'#4cb849',2:'#c2e997',3:'#186e30',4:'#114621',5:'#83d468',6:'#659604',7:'#a04a50',10:'#de998e',11:'#b96664'};
 function tcs(c,d,g,exc){if(c>=1&&c<=6){if(d<g/10)return'set';if(c===6&&exc)return'exc';return'ok'}return c?'pro':'out'}
@@ -296,18 +309,22 @@ function checks(){const g=$('cks');if(!g)return;g.innerHTML='';
 /* ---- list ---- */
 function refresh(){VER++;MP=PJ.filter(p=>projMatch(p)).sort((a,b)=>a.pri-b.pri);if(st.sel&&st.sel.kind==='project'&&!MP.includes(st.sel))MP.push(st.sel);
   MS=st.tab==='sites'?D.sites.filter(s=>siteMatch(s)):[];
-  checks();const L=$('list'),S=$('stats');L.innerHTML='';S.innerHTML='';({projects:lsProjects,sites:lsSites,grid:lsGrid,owners:lsOwners,rules:lsRules,communities:lsComm})[st.tab](L,S);S.style.display=S.innerHTML?'':'none';key();draw()}
+  checks();const L=$('list'),S=$('stats');L.innerHTML='';S.innerHTML='';({projects:lsProjects,sites:lsSites,grid:lsGrid,owners:lsOwners,rules:lsRules,communities:lsComm})[st.tab](L,S);if(dirty()){const b=el('button','lnk','Clear filters');b.type='button';b.onclick=resetF;S.appendChild(document.createTextNode(' '));S.appendChild(b)}S.style.display=S.innerHTML?'':'none';key();draw()}
+const dirty=()=>st.tab==='projects'?!!(st.q||st.c||st.type||st.suits||st.minor||st.closed||ORDER.slice(0,5).some(s=>!st.sts[s])):st.tab==='sites'?!!(st.q||st.c||st.bands[0]===false||st.bands[1]===false||st.bands[2]!==false):(st.tab==='grid'||st.tab==='owners')&&!!(st.q||st.c);
+function resetF(){st.q='';st.c='';st.type='';st.suits=false;st.minor=false;st.closed=false;st.sts={rev:1,app:1,con:1,op:1,stop:1};st.bands={2:false};st.cap=150;controls();refresh();fit(ALLB,PHONE()?8:20)}
+function distMi(p){const h=st.here;let d=Math.hypot(p.w[0]-h[0],p.w[1]-h[1]);for(const R of[p.LN,p.LT,p.R])if(R)for(const q of R)for(let i=0;i<q.length-2;i+=2){const s=seg(h[0],h[1],q[i],q[i+1],q[i+2],q[i+3]);if(s<d)d=s}return d/1447.3}
 const group=(L,h)=>L.appendChild(el('div','gh',h));
 function lsProjects(L,S){const a=PJ.filter(p=>projMatch(p));const o=a.filter(p=>p.open).length,d=a.filter(p=>p.suit===1).length;
   S.innerHTML='<b>'+pl(a.length,'project')+'</b>. '+(o?pl(o,'open lawsuit')+'. ':'')+(d?d+' with a decided lawsuit. ':'')+(st.q?'Search covers small and closed plants too.':'');
   if(!a.length){L.appendChild(el('p','none','Nothing matches. Clear the search or turn a status back on.'));return}
+  if(st.here){const dm=new Map(a.map(p=>[p,distMi(p)]));group(L,'Nearest to you first <span>'+a.length+'</span>');a.slice().sort((x,y)=>dm.get(x)-dm.get(y)).forEach(p=>{const z=lsize(p),d=dm.get(p);L.appendChild(item(p,sym(p.s,p.k,p.suit,24),esc(p.n)+suitTag(p),'<b>'+(d<10?d.toFixed(1):Math.round(d))+' mi</b> &middot; '+esc(p.sl||stName(p))+' &middot; '+esc(p.t)+(z?' &middot; '+esc(z):'')))});return}
   for(const s of ORDER){const g=a.filter(p=>p.s===s).sort((x,y)=>(y.open-x.open)||(!!x.mi-!!y.mi)||((y.mw||0)-(x.mw||0))||x.n.localeCompare(y.n));if(!g.length)continue;group(L,sym(s,'',0,18)+ST[s].n+' <span>'+g.length+'</span>');
     g.forEach(p=>{const z=lsize(p);L.appendChild(item(p,sym(p.s,p.k,p.suit,24),esc(p.n)+suitTag(p),(p.sl?esc(p.sl)+' &middot; ':'')+esc(p.t)+(z?' &middot; '+esc(z):'')+' &middot; '+esc(p.cm||'')))})}}
 function more(L,n){if(n>st.cap){const b=el('button','more','Show '+Math.min(300,n-st.cap)+' more of '+(n-st.cap).toLocaleString());b.type='button';b.onclick=()=>{st.cap+=300;const e=PHONE()?$('side'):$('body'),y=e.scrollTop;refresh();e.scrollTop=y};L.appendChild(b)}}
 function lsSites(L,S){const a=MS.slice().sort((x,y)=>(st.rank==='signs'?x.tier-y.tier:0)||val(y)-val(x)||y.ea-x.ea);
   S.innerHTML='<b>'+pl(a.length,'site')+'</b>, <b>'+f0(a.reduce((t,s)=>t+s.ea,0))+'</b> eligible acres. '+(st.rank==='signs'?'':'The number is the score, out of '+RANK[st.rank].max+'.')+(st.q?' Search covers every level.':'');
   if(!a.length){L.appendChild(el('p','none','No site matches. Clear the search or turn a level back on.'));return}
-  a.slice(0,st.cap).forEach(s=>L.appendChild(item(s,'<span class="sc" style="background:'+col(s)+(band(s)===2?';color:#fff':'')+'">'+(st.rank==='signs'?'':val(s))+'</span>',esc(s.o),(st.rank==='signs'?BN.signs[band(s)]+' &middot; ':'')+esc(s.c)+' &middot; '+s.ea.toLocaleString()+' ac &middot; '+s.z+(s.de===0?' &middot; energy project on this land':'')+(s.t==='E'?' &middot; energy company':''))));more(L,a.length)}
+  a.slice(0,st.cap).forEach(s=>L.appendChild(item(s,'<span class="sc" style="background:'+col(s)+(band(s)===2?';color:#fff':'')+'">'+(st.rank==='signs'?'':val(s))+'</span>',esc(s.o),(st.rank==='signs'?BN.signs[band(s)]+' &middot; ':'')+esc(s.c)+' &middot; '+s.ea.toLocaleString()+' acres &middot; zone '+s.z+(s.de===0?' &middot; energy project on this land':'')+(s.t==='E'?' &middot; energy company':''))));more(L,a.length)}
 const gStat=p=>p.act?'act':p.s19?'rec':'old';
 const GC={act:K.grid,rec:'#a88a3a',old:'#8b96a5'},GN={act:'Active or new request',rec:'Requests since 2019, none active',old:'Older requests only'};
 const gSw=k=>'<svg width="22" height="18" aria-hidden="true"><circle cx="11" cy="9" r="6.500" fill="'+GC[k]+'44" stroke="'+GC[k]+'" stroke-width="2"/>'+(k==='act'?'<circle cx="11" cy="9" r="2.600" fill="'+GC[k]+'"/>':'')+'</svg>';
@@ -450,6 +467,7 @@ function render(){const k=st.k;if(!CW||!k)return;cx.setTransform(DPR,0,0,DPR,0,0
     for(const p of vis)if(p!==st.sel)mark(p,p.ox+st.tx,p.oy+st.ty,r,false);if(st.sel&&vis.includes(st.sel))mark(st.sel,st.sel.ox+st.tx,st.sel.oy+st.ty,r,true);
     for(const p of vis){const x=p.ox+st.tx,y=p.oy+st.ty,q=(p.s==='closed'?r*.5:r)+(p.suit?3:0);box.push([x-q,y-q,x+q,y+q])}
     const cap=k>.04?80:Math.max(5,Math.round(CW*CH/26000));let n=0;const L=vis.filter(p=>k>.012||p.pri>=1.3||p===st.sel||st.q||st.c||st.suits).sort((a,b)=>(b===st.sel)-(a===st.sel)||b.pri-a.pri);for(const p of L){if(n>=cap)break;const x=p.ox+st.tx,y=p.oy+st.ty;if(put(p.n.replace(/ \(.*\)$/,''),x,y,(p.s==='closed'?r*.5:r)+(p.suit?3:0),p.s==='stop'||p.s==='closed'?'#b6bfca':'#f0f4f8',F(p===st.sel?700:600,11.5)))n++}}
+  if(st.here){const x=X(st.here),y=Y(st.here),rr=7237*k;cx.beginPath();cx.arc(x,y,rr,0,7);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.2;cx.setLineDash([5,4]);cx.stroke();cx.setLineDash([]);put('You are here',x,y,9,'#fff',F(700,12));put('5 miles',x,y-rr,null,'#dfe6ee',F(600,11))}
   if(st.lay.proj&&!PJT){for(const p of PJ){if(p.mi||p.s==='closed')continue;const x=X(p.w),y=Y(p.w);if(!on(x,y,6))continue;const c=ST[p.s].c,s=p.s==='op'||p.s==='app';cx.beginPath();cx.arc(x,y,4,0,7);cx.fillStyle=s?c:'#0d1117';cx.fill();cx.strokeStyle=s?'#0d1117':c;cx.lineWidth=s?1:1.6;cx.stroke()}}
   if(T==='grid'){for(const p of GQ.pts){const r=gqR(p),x=X(p.w),y=Y(p.w);if(on(x,y,r))box.push([x-r*.7,y-r*.7,x+r*.7,y+r*.7])}const L=GQ.pts.filter(p=>(p.act||p.s19>=10||(p.s19>=4&&k>.012)||k>.03||p===st.sel)&&!gqDim(p)).sort((a,b)=>(b===st.sel)-(a===st.sel)||(b.act>0)-(a.act>0)||b.s19-a.s19);for(const p of L){const x=X(p.w),y=Y(p.w);if(on(x,y,0))put(p.n.replace(/ \(Suncrest.*$/,'').replace(/ Substation$/,''),x,y,gqR(p),p.act?'#ffe9a8':'#cbb67a',F(600,11))}}
   if(T==='sites'&&st.sel&&st.sel.kind==='site')put(st.sel.o,X(st.sel.w),Y(st.sel.w),10,'#fff',F(700,12));
@@ -459,6 +477,7 @@ function render(){const k=st.k;if(!CW||!k)return;cx.setTransform(DPR,0,0,DPR,0,0
   const seen=new Set();for(const c of D.cpa.slice().sort((a,b)=>(b.B[2]-b.B[0])*(b.B[3]-b.B[1])-(a.B[2]-a.B[0])*(a.B[3]-a.B[1]))){const w=(c.B[2]-c.B[0])*k;if(w<(PHONE()?58:66)||seen.has(c.n))continue;seen.add(c.n);const p=W(c.c[0],c.c[1]),x=X(p),y=Y(p);if(on(x,y,0))put(c.n,x,y,null,T==='communities'?'#fff':'#93a0ae',F(600,10.5))}
   for(const c of D.muni){if((c.B[2]-c.B[0])*k<56)continue;const p=c.c?W(c.c[0],c.c[1]):[(c.B[0]+c.B[2])/2,(c.B[1]+c.B[3])/2],x=X(p),y=Y(p);if(on(x,y,0))put(c.n.toUpperCase(),x,y,null,'#6f7b89',F(600,9.5))}
   if(pshow()&&!PVIS){const t='Zoom in to see every parcel as a dot';cx.font=F(600,11.5);const w=cx.measureText(t).width;cx.fillStyle='rgba(13,17,23,.85)';cx.fillRect(CW/2-w/2-8,8,w+16,22);cx.fillStyle='#e6edf3';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(t,CW/2-w/2,19.5)}
+  if(st.here){const x=X(st.here),y=Y(st.here);cx.beginPath();cx.arc(x,y,7.5,0,7);cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#0d1117';cx.lineWidth=2;cx.stroke();cx.beginPath();cx.arc(x,y,2.8,0,7);cx.fillStyle='#0d1117';cx.fill()}
   if(Z&&!READY&&!FAILED){cx.font=F(600,12);cx.fillStyle='#e6edf3';cx.textAlign='center';cx.fillText('Loading the battery map…',CW/2,CH/2)}}
 const gqR=p=>5+Math.min(13,Math.sqrt(p.s19||1)*1.9);
 const gqDim=p=>(st.c&&p.cm!==st.c)||(st.q&&!(p.n+' '+p.a.concat(p.nw).map(r=>r[0]).join(' ')).toLowerCase().replace(/[’']/g,'').includes(norm(st.q)));
@@ -588,6 +607,15 @@ cv.addEventListener('pointerleave',()=>{cancelAnimationFrame(tipT);$('tip').styl
 cv.addEventListener('keydown',e=>{const s=60,m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(m){st.tx+=m[0];st.ty+=m[1];draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.4,CW/2,CH/2);else if(e.key==='-')zoomAt(1/1.4,CW/2,CH/2)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pop').style.display==='block')closeCard()});
 $('zi').onclick=()=>zoomAt(1.6,CW/2,CH/2);$('zo').onclick=()=>zoomAt(1/1.6,CW/2,CH/2);$('zr').onclick=()=>fit(ALLB,PHONE()?8:20);
+function say(t,ms){const h=$('toast');h.textContent=t;h.style.display='block';clearTimeout(say.t);say.t=ms?setTimeout(()=>{h.style.display='none'},ms):0}
+function locate(){const b=$('zl');if(st.here){st.here=null;b.setAttribute('aria-pressed',false);refresh();return}
+  if(!navigator.geolocation){say('This browser cannot share a location. Pick your community from the menu instead.',6000);return}
+  b.classList.add('busy');say('Finding your location…');
+  navigator.geolocation.getCurrentPosition(p=>{b.classList.remove('busy');const w=W(p.coords.longitude,p.coords.latitude);
+    if(w[0]<ALLB[0]||w[0]>ALLB[2]||w[1]<ALLB[1]||w[1]>ALLB[3]){say('Your location is outside San Diego County, so the map did not move.',6000);return}
+    st.here=w;b.setAttribute('aria-pressed',true);closeCard(true);const R=7237*1.15;fit([w[0]-R,w[1]-R,w[0]+R,w[1]+R],10,1.2);say(st.tab==='projects'?'The list now starts with the projects nearest you.':'Showing 5 miles around you.',5000);refresh()},
+    ()=>{b.classList.remove('busy');say('Could not get your location. Pick your community from the menu instead.',6000)},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})}
+$('zl').onclick=locate;
 const shut=v=>{$('key').classList.toggle('shut',v);$('kb').setAttribute('aria-expanded',!v);if(CW)draw()};$('kb').onclick=()=>shut(!$('key').classList.contains('shut'));
 {const a=D.acct,n=k=>a[k]?a[k][0].toLocaleString():'0',c=k=>a[k]?a[k][1].toLocaleString():'0';const tot=['ind','co','gov','hoa'].reduce((s,k)=>s+(a[k]?a[k][0]:0),0);$('acct').innerHTML='<p>All <b>'+D.pn.toLocaleString()+'</b> parcels in County territory appear as dots under Battery rules when you zoom in, including 450 the assessor roll files under a city name. Each is read against the Town Council inventory at its center.</p><p><b>'+tot.toLocaleString()+'</b> parcels of an acre or more sit in a zone the draft allows, outside conserved land and reservations.</p><p><b>'+n('co')+'</b> are company-held ('+c('co')+' acres). All '+a.site_parcels.toLocaleString()+' are outlined, grouped into '+D.sites.length.toLocaleString()+' likely sites.</p><p><b>'+n('ind')+'</b> belong to individuals or family trusts ('+c('ind')+' acres). They appear as unnamed dots, never listed or outlined.</p><p><b>'+n('gov')+'</b> are government or utility land ('+c('gov')+' acres) and <b>'+n('hoa')+'</b> are homeowner association or conservancy land ('+c('hoa')+' acres). Not scored; SDG&amp;E land is under Energy landowners.</p><p>Parcels with no acreage on the assessor roll are under an acre and are not scored as sites.</p>'}
 
@@ -596,4 +624,5 @@ function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const m=/
 window.addEventListener('hashchange',fromHash);
 let rz=0;window.addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(size)});
 shut(PHONE()||innerHeight<620||$('stage').clientWidth<860);tabs();controls();refresh();size();if(location.hash)fromHash();setTimeout(boot,30);
+say(PHONE()?'Tap a marker or a name for details. Pinch to zoom.':'Click a marker or a name for details. Scroll to zoom, drag to move.');{const bye=()=>{if(!say.t)$('toast').style.display='none'};addEventListener('pointerdown',bye,{once:true,capture:true});addEventListener('wheel',bye,{once:true,capture:true,passive:true})}
 </script></body></html>
