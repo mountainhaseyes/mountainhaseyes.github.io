@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get updates — Mountain Has Eyes</title><meta name="author" content="Mountain Has Eyes"><meta name="robots" content="index,follow">
+<meta name="description" content="Get Mountain Has Eyes press releases, newly released public records, hearing dates and findings by email or RSS."><link rel="stylesheet" href="../style.css"><link rel="alternate" type="application/rss+xml" title="Mountain Has Eyes releases" href="../feed.xml"><style>label{display:block;font:14px Helvetica,Arial,sans-serif;margin:12px 0 4px}input[type=text],textarea{font:16px Helvetica,Arial,sans-serif;width:100%;padding:10px;border:1px solid #8a8a8a;border-radius:3px}textarea{min-height:120px}fieldset{border:1px solid var(--hair);padding:10px 14px;margin:12px 0}legend{font:600 14px Helvetica,Arial,sans-serif}.ck{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font:15px Helvetica,Arial,sans-serif}.ck input{margin-top:3px;width:18px;height:18px}button.go{font:600 15px Helvetica,Arial,sans-serif;background:var(--red);color:#fff;border:0;border-radius:3px;padding:12px 18px;margin-top:14px;cursor:pointer}.note{font:13px/1.5 Helvetica,Arial,sans-serif;color:var(--gray)}a{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}</style></head>
+<body><div class="wrap"><div class="kicker"><a href="../">MOUNTAIN HAS EYES</a></div>
+<h1>Get updates</h1><div class="meta">By email or RSS</div>
+<p>Choose what you want to hear about. The button opens an email in your own mail program, already filled in. Nothing is sent until you press send there.</p>
+<form id="f"><fieldset><legend>Send me</legend>
+<label class="ck"><input type="checkbox" name="w" value="Press releases" checked> Press releases</label>
+<label class="ck"><input type="checkbox" name="w" value="Newly released public records"> Newly released public records</label>
+<label class="ck"><input type="checkbox" name="w" value="Hearings and comment deadlines"> Hearings and comment deadlines</label>
+<label class="ck"><input type="checkbox" name="w" value="New findings (records that disagree)"> New findings (records that disagree)</label></fieldset>
+<label for="ar">Your community or the project you follow (optional)</label><input type="text" id="ar" maxlength="120" placeholder="Boulevard, Jacumba, Valley Center…">
+<label class="ck" style="margin-top:14px"><input type="checkbox" id="pr"> I am a reporter or editor</label>
+<button class="go" type="submit">Open the sign-up email</button></form>
+<p class="note">If no email opens, write to mountainhaseyes@gmail.com with the word “Subscribe” and what you want. To stop, reply “remove” to any message. Your address is used only to send what you chose.</p>
+<h2>RSS</h2><p>Releases are also on an <a href="../feed.xml">RSS feed</a>: https://mountainhaseyes.com/feed.xml</p>
+<script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var w=[].slice.call(document.querySelectorAll('input[name=w]:checked')).map(function(x){return '- '+x.value});if(!w.length){alert('Tick at least one box.');return}var t='Please add this address to the Mountain Has Eyes list for:\n'+w.join('\n');var a=document.getElementById('ar').value.trim();if(a)t+='\n\nCommunity or project: '+a;if(document.getElementById('pr').checked)t+='\n\nI am a reporter or editor.';location.href='mailto:mountainhaseyes@gmail.com?subject='+encodeURIComponent('Subscribe')+'&body='+encodeURIComponent(t)});</script>
+<div class="foot">Mountain Has Eyes · mountainhaseyes@gmail.com · <a href="../about/">About</a> · <a href="../tips/">Send a tip</a> · <a href="../subscribe/">Get updates</a></div></div></body></html>
