@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search — Mountain Has Eyes</title><meta name="author" content="Mountain Has Eyes"><meta name="robots" content="index,follow">
+<meta name="description" content="Search Mountain Has Eyes: projects, releases, findings, planning group pages and documents."><link rel="stylesheet" href="../style.css"><link rel="alternate" type="application/rss+xml" title="Mountain Has Eyes releases" href="../feed.xml"><style>.note{font:13px/1.5 Helvetica,Arial,sans-serif;color:var(--gray)}.note a{color:var(--red)}</style></head>
+<body><div class="wrap"><div class="kicker"><a href="../">MOUNTAIN HAS EYES</a></div>
+<h1>Search</h1><div class="meta">Projects, releases, findings, planning groups and documents</div>
+<label for="q" class="note">Search projects, releases, findings, planning groups and documents</label><input id="q" type="search" autofocus placeholder="Name, place, company or case number" style="font:16px Helvetica,Arial,sans-serif;width:100%;padding:11px 12px;border:1px solid #8a8a8a;border-radius:3px;margin:4px 0 10px">
+<p id="cnt" class="note" role="status"></p><ul class="list" id="r"></ul>
+<p class="note">Released records have their own filters on the <a href="../records/">records page</a>.</p>
+<script>(function(){var q=document.getElementById('q'),r=document.getElementById('r'),c=document.getElementById('cnt'),D=[];
+function esc(s){return s.replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function go(){var w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);if(!w.length){r.innerHTML='';c.textContent=D.length?D.length+' pages, projects and documents indexed':'';return}
+var o=[];D.forEach(function(d){var t=d.t.toLowerCase(),a=t+' '+d.k.toLowerCase()+' '+d.x.toLowerCase(),s=0;for(var i=0;i<w.length;i++){if(a.indexOf(w[i])<0)return;s+=t.indexOf(w[i])>-1?3:1}o.push([s,d])});
+o.sort(function(a,b){return b[0]-a[0]});c.textContent=o.length+(o.length===1?' result':' results');
+r.innerHTML=o.slice(0,60).map(function(x){var d=x[1];return '<li><a href="../'+esc(d.u)+'">'+esc(d.t)+'</a> <span class="d">'+esc(d.k)+'</span></li>'}).join('')+(o.length>60?'<li><span class="d">Showing the first 60. Add a word to narrow it.</span></li>':'')}
+fetch('index.json').then(function(x){return x.json()}).then(function(j){D=j;try{var u=new URLSearchParams(location.search).get('q');if(u)q.value=u}catch(e){}go()}).catch(function(){c.textContent='Search could not load. Try again in a moment.'});
+q.addEventListener('input',go)})();</script>
+<div class="foot">Mountain Has Eyes · mountainhaseyes@gmail.com · <a href="../about/">About</a> · <a href="../tips/">Send a tip</a> · <a href="../subscribe/">Get updates</a></div></div></body></html>
