@@ -1,0 +1,80 @@
+Subject: RE: Task Extensions and New Assignments
+From: Brockette, Patricia E <PatriciaE.Brockette1@sdcounty.ca.gov>
+To: Koutoufidis, Nicholas
+Date: Wed, Aug 20, 2025 7:42 am PDT
+Attachments: image001.png (87 KB)
+
+Hi Nick,
+
+No problem at all. Those tasks have been updated and the newly requested ones have been added.
+
+Thank you,
+
+        Patricia Brockette
+Land Use Technician II
+Planning & Development Services
+O: 858-495-5292 |  MS# O-650
+Email:patriciae.brockette1@sdcounty.ca.gov<mailto:patriciae.brockette1@sdcounty.ca.gov>
+Address: 5510 Overland Avenue Suite 110, San Diego, CA 92123
+
+
+From: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov>
+Sent: Tuesday, August 19, 2025 11:58 PM
+To: Brockette, Patricia E <PatriciaE.Brockette1@sdcounty.ca.gov>
+Subject: Task Extensions and New Assignments
+
+Hey Patricia,
+
+I’m sorry to give you such a big task, but I’ve been asked to update all of my tasks.
+
+Can you extend the following tasks to 09.20.25:
+
+Record ID       Project Name    Project Manager Task    Estimated
+Hours   Actual
+Hours   Assigned
+Date    Due
+Date
+PDS2023-ZAP-23-003<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=23CAP&ID2=00000&ID3=00CND&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        PASEO NORTE APARTMENTS  NICHOLAS KOUTOUFIDIS    PDS PLN 107- PROJECT MANAGEMENT<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=36&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20107-%20PROJECT%20MANAGEMENT&processCode=ADHOCPROCESS&rememberUrl=false>
+        25      0.00    09/30/2024      11/30/2024
+PDS2022-MUP-22-010<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=22CAP&ID2=00000&ID3=01XLT&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        STARLIGHT SOLAR (COUNTER)       NICHOLAS KOUTOUFIDIS    PDS PLN 107- PROJECT MANAGEMENT<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=34&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20107-%20PROJECT%20MANAGEMENT&processCode=ADHOCPROCESS&rememberUrl=false>
+        40      0.00    09/30/2024      12/30/2024
+PDS2018-MUP-18-022<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=18CAP&ID2=00000&ID3=02YV3&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        JVR ENERGY PARK SUSAN HARRIS    PDS PLN 110- REVIEW CONDITION SATISFACTION<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=116&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20110-%20REVIEW%20CONDITION%20SATISFACTION&processCode=ADHOCPROCESS&rememberUrl=false>
+        15      0.00    09/30/2024      12/30/2024
+PDS2024-MUP-98-001W1M13<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=24CAP&ID2=00000&ID3=00Z01&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        EAST FIELD ENERGY STORAGE (COUNTER)     NICHOLAS KOUTOUFIDIS    PDS PLN 101- CASE CLOSURE<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=9&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20101-%20CASE%20CLOSURE&processCode=ADHOCPROCESS&rememberUrl=false>
+        1       0.00    09/30/2024      12/31/2024
+PDS2024-ZAP-24-003<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=24CAP&ID2=00000&ID3=03DT4&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        GERANIUM BATTERY ENERGY STORAGE SYSTEM FACILITY (COUNTER)       NICHOLAS KOUTOUFIDIS    PDS PLN 010- PREPARE SCOPING LETTER<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=12&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20010-%20PREPARE%20SCOPING%20LETTER&processCode=ADHOCPROCESS&rememberUrl=false>
+        10      0.00    01/13/2025      02/12/2025
+PDS2025-MUP-18-022M2<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=25CAP&ID2=00000&ID3=023IP&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        JVR ENERGY PARK (COUNTER)       NICHOLAS KOUTOUFIDIS    PDS PLN PREPARE SCOPE AND DECISION<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=8&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20PREPARE%20SCOPE%20AND%20DECISION&processCode=ADHOCPROCESS&rememberUrl=false>
+        3       0.00    05/30/2025      06/06/2025
+PDS2025-MUP-85-078W1M8<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=25CAP&ID2=00000&ID3=0249A&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        WHISPERWIND MAIN AND PUMP MINOR DEVIATION (COUNTER)     NICHOLAS KOUTOUFIDIS    PDS PLN PREPARE SCOPE AND DECISION<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=8&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20PREPARE%20SCOPE%20AND%20DECISION&processCode=ADHOCPROCESS&rememberUrl=false>
+        3       0.00    06/12/2025      06/19/2025
+PDS2025-MUP-18-022M2<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=25CAP&ID2=00000&ID3=023IP&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        JVR ENERGY PARK (COUNTER)       NICHOLAS KOUTOUFIDIS    PDS PLN 101- CASE CLOSURE<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=9&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20101-%20CASE%20CLOSURE&processCode=ADHOCPROCESS&rememberUrl=false>
+        1       0.00    05/30/2025      07/04/2025
+PDS2025-MUP-85-078W1M8<https://bcmspp.sdcounty.ca.gov/portlets/cap/capsummary/CapTabSummary.do?mode=tabSummary&serviceProviderCode=COSD&ID1=25CAP&ID2=00000&ID3=0249A&requireNotice=YES&clearForm=clearForm&module=LUEG-PDS&isFromCapList=true&isGeneralCAP=Y>
+        WHISPERWIND MAIN AND PUMP MINOR DEVIATION (COUNTER)     NICHOLAS KOUTOUFIDIS    PDS PLN 101- CASE CLOSURE<https://bcmspp.sdcounty.ca.gov/portlets/workflow/workflowAdHocForm.do?module=LUEG-PDS&processID=11714&stepNum=9&isTreeLink=Y&mode=edit&taskName=PDS%20PLN%20101-%20CASE%20CLOSURE&processCode=ADHOCPROCESS&rememberUrl=false>
+        1       0.00    06/12/2025      07/17/2025
+
+
+Also, can you add the following tasks due on 09.20.25:
+
+  1.  PDS2020-SPA-20-001 - PDS PLN 107- PROJECT MANAGEMENT – 15 hours
+  2.  PDS2014-GPA-14-006 - PDS PLN 107- PROJECT MANAGEMENT – 40 hours
+  3.  PDS2025-MPA-25-001 – PDS PLN 107 – Project Management – 20 hours
+
+Thanks again for your help!!
+
+Sincerely,
+
+Nick Koutoufidis, MBA
+Land Use & Environmental Planner | He/Him/His
+County of San Diego | Planning & Development Services
+Phone: (619) 356-8348 | Email: Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>
+New Number: (619) 340-5481

@@ -1,0 +1,165 @@
+Subject: RE: PDS2025-MPA-25-001 Tasks
+From: Davis, Damon <Damon.Davis@sdcounty.ca.gov>
+To: Koutoufidis, Nicholas
+Date: Wed, Jun 4, 2025 7:33 am PDT
+Attachments: image001.png (41 KB); image002.png (87 KB)
+
+Hey Nick –
+
+Getting into CEQA/County Counsel area here ??.  Have a question in th green highlighted section below – if small project was not used, then what was to determine less than significant impacts?
+
+From: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov>
+Sent: Wednesday, June 4, 2025 12:50 AM
+To: Davis, Damon <Damon.Davis@sdcounty.ca.gov>
+Subject: RE: PDS2025-MPA-25-001 Tasks
+
+Hey Damon,
+
+Darin, the applicant, and I wrote these excerpts below for the Starlight Solar (PDS2022-MUP-22-010) project DEIR (yet to be published).
+
+Due to the short nature of construction, would you agree that this could apply for this one related to VMT?
+
+Vehicle Miles Traveled
+
+Construction-related VMT would be temporary and short-term. Once construction is completed, the VMT from construction-related traffic would cease and the VMT would return to pre-project levels. Operationally, the project would generate occasional trips related to site and PV panel maintenance. However, these trips would be infrequent would result in a nominal increase in VMT. The operation of the project would generate a less than significant number of daily trips (i.e., less than 110 daily vehicle trips). As such, the proposed project would not conflict with or be inconsistent with State CEQA Guidelines Sections 15064.3(b)(1) and 15064.3(b)(3), and impacts would be less than significant.
+
+Court Case Explanation
+
+The County’s Transportation Study Guidelines provide thresholds of significance to evaluate transportation impacts related to a project’s vehicle miles traveled (VMT) (County of San Diego 2022). According to the County’s Transportation Study Guidelines, a project that meets at least one of the County’s screening criteria would have a less-than-significant impact related to VMT due to project characteristics and/or location. According to the Transportation Impact Assessment, the project would meet the “small projects” VMT screening criteria, which exempts projects that generate or attract fewer than 110 vehicle trips per day from further VMT analysis (Appendix K). However, on March 27, 2025, the Fourth District Court of Appeal upheld a writ petition claiming that two of the VMT screening thresholds included in the County’s transportation guidelines were invalid, including the “small projects” screening criteria. The County has filed an appeal. Due to this court decision, the analysis pertaining to the “small projects” screening criteria and provided in the Transportation Impact Assessment for the proposed project was not included in this EIR section. As such, discussion of the “small projects” screening criteria is still included in the Transportation Impact Assessment, as the report was prepared prior to the Court of Appeal decision. The “small project” screening threshold is not used to determine transportation impacts under CEQA.
+
+
+Nick Koutoufidis, MBA
+Land Use & Environmental Planner | He/Him/His
+County of San Diego | Planning & Development Services
+Phone: (619) 356-8348 | Email: Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>
+New Number: (619) 340-5481
+
+From: Davis, Damon <Damon.Davis@sdcounty.ca.gov<mailto:Damon.Davis@sdcounty.ca.gov>>
+Sent: Tuesday, June 3, 2025 10:10 AM
+To: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>>
+Subject: RE: PDS2025-MPA-25-001 Tasks
+
+Hi Nicholas –
+
+PDS Transportation Staff reviewed PDS2025-MPA-25-00 and have the following comments:
+
+Transportation
+
+
+  1.  Based on modeling conducted by SANDAG, this project would have an average VMT per employee of 33.5 miles, which is 92.2% over the adopted threshold. Given the challenges with mitigation for VMT, this project will likely have a significant and unavoidable impact for CEQA/Transportation unless the project can demonstrate that it does not have significant impacts or meets another screening criteria found in the County’s Transportation Study Guide (TSG).
+
+
+     *   Renewal Energy Projects and Battery Energy Storage Systems projects in the past have utilized the small project screening criteria found in the TSG; however, a recent court decision against the County determined that the small project screening criteria lacks substantial evidence and can no longer be utilized as adopted.
+
+
+  1.  Coordination with transportation staff is strongly encouraged to discuss other options; such as using a VMT sliding scale as substantial evidence with small project screening or a project specific threshold, that may allow the project to move forward without significant impacts.
+
+
+  1.  Concerning roadway operations analysis, a Local Mobility Analysis (LMA) will likely be required for the construction phase of the project. The LMA will look at roadway operations, multimodal facilities, and project’s access points to ensure safety for the public. Given this project’s proximity to Caltrans’ facilities, coordination will be required to ensure the requisite traffic analysis is done.  Information regarding the LMA can be found within the County’s Transportation Study Guidelines on the SB 73 website here: https://www.sandiegocounty.gov/content/sdc/pds/SB743.html
+
+Trails
+
+
+  1.  There are not any planned/proposed facilities in the County’s Community Trails Master Plan adjacent or near the project site. Therefore, no trail conditioning is required at this time.
+
+
+Let me know if you have any questions or concerns.
+
+
+[cid:image001.png@01DBD522.FE198010]
+
+
+From: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>>
+Sent: Monday, June 2, 2025 2:38 PM
+To: Davis, Damon <Damon.Davis@sdcounty.ca.gov<mailto:Damon.Davis@sdcounty.ca.gov>>
+Subject: RE: PDS2025-MPA-25-001 Tasks
+
+Hey Damon,
+
+All good! No study on this one yet.
+
+Sincerely,
+
+Nick Koutoufidis, MBA
+Land Use & Environmental Planner | He/Him/His
+County of San Diego | Planning & Development Services
+Phone: (619) 356-8348 | Email: Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>
+New Number: (619) 340-5481
+
+From: Davis, Damon <Damon.Davis@sdcounty.ca.gov<mailto:Damon.Davis@sdcounty.ca.gov>>
+Sent: Monday, June 2, 2025 9:15 AM
+To: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>>
+Subject: RE: PDS2025-MPA-25-001 Tasks
+
+Holy Hell that is an old email………..
+
+Must have fell thru the cracks……so sorry….is there a study to review or are we still looking for MPA comments? Will get on this today once I hear back.
+
+DD
+
+From: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>>
+Sent: Friday, May 30, 2025 3:03 PM
+To: Davis, Damon <Damon.Davis@sdcounty.ca.gov<mailto:Damon.Davis@sdcounty.ca.gov>>
+Subject: FW: PDS2025-MPA-25-001 Tasks
+
+Hey Damon!
+
+Do you have an update on this review?
+
+Thanks!
+
+Nick Koutoufidis, MBA
+Land Use & Environmental Planner | He/Him/His
+County of San Diego | Planning & Development Services
+Phone: (619) 356-8348 | Email: Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>
+New Number: (619) 340-5481
+
+From: Brockette, Patricia E <PatriciaE.Brockette1@sdcounty.ca.gov<mailto:PatriciaE.Brockette1@sdcounty.ca.gov>>
+Sent: Friday, February 21, 2025 11:26 AM
+To: Brown, Bronwyn <Bronwyn.Brown2@sdcounty.ca.gov<mailto:Bronwyn.Brown2@sdcounty.ca.gov>>
+Cc: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>>
+Subject: RE: PDS2025-MPA-25-001 Tasks
+
+Hi Bronwyn,
+
+Tasks added.
+
+Thank you,
+
+[cid:image002.png@01DBD522.FE198010]
+Patricia Brockette
+Land Use Technician II
+Planning & Development Services
+O: 858-495-5292 |  MS# O-650
+Email:patriciae.brockette1@sdcounty.ca.gov<mailto:patriciae.brockette1@sdcounty.ca.gov>
+Address: 5510 Overland Avenue Suite 110, San Diego, CA 92123
+
+
+From: Brown, Bronwyn <Bronwyn.Brown2@sdcounty.ca.gov<mailto:Bronwyn.Brown2@sdcounty.ca.gov>>
+Sent: Friday, February 21, 2025 9:02 AM
+To: Brockette, Patricia E <PatriciaE.Brockette1@sdcounty.ca.gov<mailto:PatriciaE.Brockette1@sdcounty.ca.gov>>
+Cc: Koutoufidis, Nicholas <Nicholas.Koutoufidis1@sdcounty.ca.gov<mailto:Nicholas.Koutoufidis1@sdcounty.ca.gov>>
+Subject: PDS2025-MPA-25-001 Tasks
+
+Patty,
+
+I am assisting Nick on this MPA:
+
+Can you please assign the following scoping tasks with a due date of March 18th.
+
+Jim Bennet – 1.groundwater task, 2.Geotechnical task, 3.minerals task
+Sharon Toland – Noise Scoping
+Damon Davis – Traffic task
+Julia Wilson - Air Quality/GHG
+Sanchez, Martha Elena –<mailto:MarthaElena.Sanchez@sdcounty.ca.gov> Hazards Task
+
+
+Thank you.
+
+[cid:image002.png@01DBD522.FE198010]
+
+Bronwyn Brown (she/her/hers)
+Land Use & Environmental Planner
+Project Planning
+Planning & Development Services
+• (619) 309-9949
