@@ -184,7 +184,7 @@ input[type=search],select{font-size:16px}
 <p><b>Check against real sites.</b> Nine Orange County sites that developers built on or proposed were scored as they stood beforehand. Eight came out Medium or High, against 46% of all Orange County parcels on the list. The miss was the Bowerman landfill plant. The point values were chosen with these sites in view, so this shows a fit, not proof that the score predicts. San Diego County’s scores were worked out on Dec 22, 2026 and have not had this check.</p>
 
 <p><b>How San Diego County’s sites were picked</b></p>
-<p>A parcel counts if it is an acre or more and its center falls in a zone the Nov 30, 2026 draft battery ordinance allows (C30 to C46, M50 to M58, A70, A72, S80, S82, S86, S90, S92, S94), outside conserved land, resource management plan areas and reservations. A site is one company’s parcels within about 600 feet of each other. Every company-held parcel that counts is in a site.</p>
+<p>A parcel counts if it is an acre or more and its center falls in a zone the Nov 30, 2026 draft battery ordinance allows (C30 to C46, M50 to M58, A70, A72, S80, S82, S86, S90, S92, S94), outside conserved land, resource management plan areas and reservations. A site is one company’s parcels within about 600 feet of each other. Every company-held parcel that counts is in a site, except one left off because of a conflict of interest.</p>
 <div id="acct"><p>Open San Diego County from the menu to see the parcel counts here.</p></div>
 <p><b>How Orange County’s sites were picked</b></p>
 <p>The county has 707,542 parcels. 40,377 are an acre or more. Owner names are not in its public map data, so each site is one parcel.</p>
@@ -287,7 +287,7 @@ const KX=Math.cos(33.3*Math.PI/180),L0=-117.62,A0=32.52,RM=6378137,D2R=Math.PI/1
 const OFF={sd:[0,0],oc:[-53000,83000],ca:[-688000,-2000]};
 /* one Mercator plane for the whole state, so shapes keep their form from the border to Oregon. A unit is about 1.1 metres in San Diego. */
 const PY=la=>-(Math.log(Math.tan(Math.PI/4+la*D2R/2))-MY0)*KM,LAT=y=>(2*Math.atan(Math.exp(MY0-y/KM))-Math.PI/2)/D2R,LON=x=>L0+x/(1e5*KX),GM=y=>111320*Math.cos(LAT(y)*D2R)/(1e5*KX);
-const VQ='?v=20261229';
+const VQ='?v=20261230';
 const $=id=>document.getElementById(id);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f0=n=>Math.round(n).toLocaleString();
