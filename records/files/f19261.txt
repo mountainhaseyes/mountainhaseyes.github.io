@@ -1,0 +1,619 @@
+Subject: Fw: JVR, TO #3, Review of ERP Rev. 5.0
+From: Nissen, Dave <Dave.Nissen@sdcounty.ca.gov>
+To: Sibbet, David
+Date: Wed, Dec 9, 2026 10:02 am PST
+Attachments: image008.jpg (129 KB); image011.png (48 KB); image009.jpg (97 KB)
+
+Dave Nissen, Deputy Chief
+
+Community Risk Reduction
+San Diego County Fire Protection District
+
+Phone Number 619-701-0701
+
+SanDiegoCounty.gov <https://www.sandiegocounty.gov/>  | News Updates <https://www.countynewscenter.com/>  | Engage <https://www.sandiegocounty.gov/content/sdc/engagement/home.html>  
+
+ <https://www.facebook.com/sandiegocounty/>   <https://www.instagram.com/CountyofSanDiego/>   <https://twitter.com/SanDiegoCounty>   <https://www.youtube.com/countysandiego>  
+
+ 
+
+ 
+
+________________________________
+
+From: Ohman, Katie <kohman@jensenhughes.com>
+Sent: Tuesday, November 3, 2026 1:44 PM
+To: Nissen, Dave <Dave.Nissen@sdcounty.ca.gov>
+Subject: [External] FW: JVR, TO #3, Review of ERP Rev. 5.0 
+ 
+
+Chief Nissen,
+
+ 
+
+We reviewed the latest documentation provided by JVR.  All outstanding discrepancies have been addressed. 
+
+ 
+
+Comments per letter “JVR Letter_10-15-2026.pdf”
+
+1.	The ERP remains in a draft state; however, the document (Rev. 5.0, September 2026) will be acceptable upon finalization. I suspect we do not need to review the finalized ERP.
+2.	Most previous items regarding an Operations and Maintenance (O&M) Manual submission were provided.  However, the submission provided the listing document for the H2 detector but did not provide the detector O&M-related documentation.
+
+	a.	Please see the attached “User Manual for R-Gas-Flammable_V49.pdf” Satisfies the requirements for O&M-related documentation for gas detectors. The manual recommends bump testing annually and also provides guidance for MODBUS testing.
+
+3.	The September 21, 2026 email correspondence notes that “Baywa to provide a commissioning plan for the hydrogen detectors – include a review of test and inspection reports” under bullet point 4. This updated commissioning plan has not been received. The previous comment is repeated below. The updated Commissioning Plan documentation contains FACP integration with BESS components. Specifically, verification in accordance with Section 3.4 plans to verify the functionality of safety systems (F-Stop, Fire System) and Section 4.7 verifies the fire system commissioning reports to ensure proper operation and communication. It is recommended that a review of the test and inspection reports for H2 and Heat/Smoke/CO detectors and notification equipment (alarms, strobes, etc.) be included in the Commissioning Plan. This ensures that all points in the system are tested. This will meet the CFC requirement for integrated testing for all fire and safety systems under CFC §1207.2.1.
+
+	a.	Please see the attached commissioning plan “H2 Commissioning plan_10.29.26.pdf” The H2 detector commissioning plan is acceptable.
+
+ 
+
+Best regards,
+
+ 
+
+KATIE OHMAN
+
+Manager, Energy + Utilities
+
+ O: +1 920-283-2814  C: +1 920-257-7599
+
+kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> 
+
+ jensenhughes.com <http://www.jensenhughes.com/> 
+
+ 
+
+From: Natalia Diaz <natalia.diaz@csielectric.com <mailto:natalia.diaz@csielectric.com> > 
+Sent: Tuesday, November 3, 2026 11:23 AM
+To: Sam Chapman <Sam.Chapman@baywa-re.com <mailto:Sam.Chapman@baywa-re.com> >; Kyle Huitt <kyle.huitt@csielectric.com <mailto:kyle.huitt@csielectric.com> >; Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> >; Chui, Nicholas <nicholas.chui@jensenhughes.com <mailto:nicholas.chui@jensenhughes.com> >; Ohman, Katie <kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> >; Silva, Ryan@CALFIRE <Ryan.Silva@fire.ca.gov <mailto:Ryan.Silva@fire.ca.gov> >; Culley-Stahl, Michael <michael.culleystahl@jensenhughes.com <mailto:michael.culleystahl@jensenhughes.com> >; Leavitt, John <john.leavitt@sdcounty.ca.gov <mailto:john.leavitt@sdcounty.ca.gov> >
+Cc: Adam Boline <adam.boline@csielectric.com <mailto:adam.boline@csielectric.com> >; Ruth Sorto <ruth.sorto@csielectric.com <mailto:ruth.sorto@csielectric.com> >; Steven Maytorena <Steven.Maytorena@csielectric.com <mailto:Steven.Maytorena@csielectric.com> >; David Doss <david.doss@csielectric.com <mailto:david.doss@csielectric.com> >; Joseph Monobe <Joseph.Monobe@csielectric.com <mailto:Joseph.Monobe@csielectric.com> >; Adam Smith <Adam.Smith@baywa-re.com <mailto:Adam.Smith@baywa-re.com> >
+Subject: RE: JVR, TO #3, Review of ERP Rev. 5.0
+
+ 
+
+[CAUTION - EXTERNAL SENDER] Warning this email comes from an external source.
+
+ 
+
+________________________________
+
+Hi Katie, 
+
+ 
+
+Per our call, please see the attached. I have also attached a link containing the H2 manual. Please let me know if you are still having issues accessing the documents.
+
+ 
+
+https://csielectric.box.com/s/l7waevtlawzv35zjy9t0rmj9jhfbbkma
+
+ 
+
+Thanks, 
+
+Natalia Diaz
+
+,
+
+EPC Project Field Engineer
+
+|
+
+CSI Electrical Contractors
+
+?????
+
+P: 562-946-0700 <tel:562-946-0700> 
+
+|
+
+F: 562-946-0701
+
+|
+
+M: 562-670-9399 <tel:562-670-9399> 
+
+ <https://www.re-plus.com/> 
+
+ 
+
+From: Sam Chapman <Sam.Chapman@baywa-re.com <mailto:Sam.Chapman@baywa-re.com> > 
+Sent: Monday, November 2, 2026 12:16 PM
+To: Kyle Huitt <kyle.huitt@csielectric.com <mailto:kyle.huitt@csielectric.com> >; Natalia Diaz <natalia.diaz@csielectric.com <mailto:natalia.diaz@csielectric.com> >; Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> >; Chui, Nicholas <nicholas.chui@jensenhughes.com <mailto:nicholas.chui@jensenhughes.com> >; Ohman, Katie <kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> >; Silva, Ryan@CALFIRE <Ryan.Silva@fire.ca.gov <mailto:Ryan.Silva@fire.ca.gov> >; Culley-Stahl, Michael <michael.culleystahl@jensenhughes.com <mailto:michael.culleystahl@jensenhughes.com> >; Leavitt, John <john.leavitt@sdcounty.ca.gov <mailto:john.leavitt@sdcounty.ca.gov> >
+Cc: Adam Boline <adam.boline@csielectric.com <mailto:adam.boline@csielectric.com> >; Ruth Sorto <ruth.sorto@csielectric.com <mailto:ruth.sorto@csielectric.com> >; Steven Maytorena <Steven.Maytorena@csielectric.com <mailto:Steven.Maytorena@csielectric.com> >; David Doss <david.doss@csielectric.com <mailto:david.doss@csielectric.com> >; Joseph Monobe <Joseph.Monobe@csielectric.com <mailto:Joseph.Monobe@csielectric.com> >; Adam Smith <Adam.Smith@baywa-re.com <mailto:Adam.Smith@baywa-re.com> >
+Subject: RE: JVR, TO #3, Review of ERP Rev. 5.0
+
+ 
+
+Hi @Ohman, Katie <mailto:kohman@jensenhughes.com>  and @Nissen, Dave <mailto:Dave.Nissen@sdcounty.ca.gov>  – hope you both had a good weekend. Taking an opportunity to follow up, any updates (even on expected review timing) would be greatly appreciated!
+
+ 
+
+Sam Chapman, PE | Project Manager | T +1 949-633-4121 | sam.chapman@baywa-re.com <mailto:sam.chapman@baywa-re.com> 
+
+ 
+
+From: Sam Chapman 
+Sent: Thursday, October 29, 2026 4:27 PM
+To: 'Kyle Huitt' <kyle.huitt@csielectric.com <mailto:kyle.huitt@csielectric.com> >; Natalia Diaz <natalia.diaz@csielectric.com <mailto:natalia.diaz@csielectric.com> >; Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> >; Chui, Nicholas <nicholas.chui@jensenhughes.com <mailto:nicholas.chui@jensenhughes.com> >; Ohman, Katie <kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> >; Silva, Ryan@CALFIRE <Ryan.Silva@fire.ca.gov <mailto:Ryan.Silva@fire.ca.gov> >; Culley-Stahl, Michael <michael.culleystahl@jensenhughes.com <mailto:michael.culleystahl@jensenhughes.com> >; Leavitt, John <john.leavitt@sdcounty.ca.gov <mailto:john.leavitt@sdcounty.ca.gov> >
+Cc: Adam Boline <adam.boline@csielectric.com <mailto:adam.boline@csielectric.com> >; Ruth Sorto <ruth.sorto@csielectric.com <mailto:ruth.sorto@csielectric.com> >; Steven Maytorena <Steven.Maytorena@csielectric.com <mailto:Steven.Maytorena@csielectric.com> >; David Doss <david.doss@csielectric.com <mailto:david.doss@csielectric.com> >; Joseph Monobe <Joseph.Monobe@csielectric.com <mailto:Joseph.Monobe@csielectric.com> >; Adam Smith <Adam.Smith@baywa-re.com <mailto:Adam.Smith@baywa-re.com> >
+Subject: RE: JVR, TO #3, Review of ERP Rev. 5.0
+
+ 
+
+@Ohman, Katie <mailto:kohman@jensenhughes.com>  and @Nissen, Dave <mailto:Dave.Nissen@sdcounty.ca.gov> ,
+
+ 
+
+As Dave previously mentioned, we are almost there. I wanted to reiterate how much we appreciate the County’s continued support and patience as we have worked through the remaining outstanding items. The County has been a fantastic partner throughout a challenging project, and we truly appreciate your efforts in helping us get these critical items across the finish line.
+
+ 
+
+From a timing perspective, we are ready to begin commissioning both the PV array and the batteries. HMA approval is one of the last major outstanding items preventing us from moving into this critical phase of the project and ultimately taking a significant step closer to achieving commercial operation.
+
+ 
+
+I know we may sound like a broken record, but given the significance of this approval to our project schedule, we would greatly appreciate any efforts to expedite the remaining review and approval process. We recognize the County has been working hard alongside us, and we sincerely appreciate your continued partnership in getting this across the finish line.
+
+ 
+
+Thank you!!
+
+ 
+
+Sam Chapman, PE | Project Manager | T +1 949-633-4121 | sam.chapman@baywa-re.com <mailto:sam.chapman@baywa-re.com> 
+
+ 
+
+From: Kyle Huitt <kyle.huitt@csielectric.com <mailto:kyle.huitt@csielectric.com> > 
+Sent: Thursday, October 29, 2026 3:57 PM
+To: Natalia Diaz <natalia.diaz@csielectric.com <mailto:natalia.diaz@csielectric.com> >; Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> >; Chui, Nicholas <nicholas.chui@jensenhughes.com <mailto:nicholas.chui@jensenhughes.com> >; Ohman, Katie <kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> >; Silva, Ryan@CALFIRE <Ryan.Silva@fire.ca.gov <mailto:Ryan.Silva@fire.ca.gov> >; Culley-Stahl, Michael <michael.culleystahl@jensenhughes.com <mailto:michael.culleystahl@jensenhughes.com> >; Leavitt, John <john.leavitt@sdcounty.ca.gov <mailto:john.leavitt@sdcounty.ca.gov> >
+Cc: Adam Boline <adam.boline@csielectric.com <mailto:adam.boline@csielectric.com> >; Ruth Sorto <ruth.sorto@csielectric.com <mailto:ruth.sorto@csielectric.com> >; Steven Maytorena <Steven.Maytorena@csielectric.com <mailto:Steven.Maytorena@csielectric.com> >; David Doss <david.doss@csielectric.com <mailto:david.doss@csielectric.com> >; Joseph Monobe <Joseph.Monobe@csielectric.com <mailto:Joseph.Monobe@csielectric.com> >; Sam Chapman <sam.chapman@baywa-re.com <mailto:sam.chapman@baywa-re.com> >; Adam Smith <Adam.Smith@baywa-re.com <mailto:Adam.Smith@baywa-re.com> >
+Subject: RE: JVR, TO #3, Review of ERP Rev. 5.0
+
+ 
+
++BayWa Team
+
+ 
+
+Kyle Huitt
+
+,
+
+EPC Project Manager
+
+|
+
+CSI Electrical Contractors, Inc.
+
+?????
+
+P: 562-946-0700 <tel:562-946-0700> 
+
+Ext: 370
+
+|
+
+F: 562-946-0701
+
+|
+
+M: 562-233-0331 <tel:562-233-0331> 
+
+ <https://www.re-plus.com/> 
+
+ 
+
+From: Natalia Diaz <natalia.diaz@csielectric.com <mailto:natalia.diaz@csielectric.com> > 
+Sent: Thursday, October 29, 2026 3:07 PM
+To: Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> >; Chui, Nicholas <nicholas.chui@jensenhughes.com <mailto:nicholas.chui@jensenhughes.com> >; Ohman, Katie <kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> >; Silva, Ryan@CALFIRE <Ryan.Silva@fire.ca.gov <mailto:Ryan.Silva@fire.ca.gov> >; Culley-Stahl, Michael <michael.culleystahl@jensenhughes.com <mailto:michael.culleystahl@jensenhughes.com> >; Leavitt, John <john.leavitt@sdcounty.ca.gov <mailto:john.leavitt@sdcounty.ca.gov> >
+Cc: Kyle Huitt <kyle.huitt@csielectric.com <mailto:kyle.huitt@csielectric.com> >; Adam Boline <adam.boline@csielectric.com <mailto:adam.boline@csielectric.com> >; Ruth Sorto <ruth.sorto@csielectric.com <mailto:ruth.sorto@csielectric.com> >; Steven Maytorena <Steven.Maytorena@csielectric.com <mailto:Steven.Maytorena@csielectric.com> >; David Doss <david.doss@csielectric.com <mailto:david.doss@csielectric.com> >; Joseph Monobe <Joseph.Monobe@csielectric.com <mailto:Joseph.Monobe@csielectric.com> >
+Subject: RE: JVR, TO #3, Review of ERP Rev. 5.0
+
+ 
+
+Good afternoon Katie & Dave, 
+
+ 
+
+We have received the remaining documentation required per the letter received on 10/15. Could you please review the attachments and confirm if this documentation is acceptable to close out the remaining comments? Please feel free to reach out if you have any questions or require any additional information.
+
+ 
+
+Comments per letter “JVR Letter_10-15-2026.pdf”
+
+1.	The ERP remains in a draft state; however, the document (Rev. 5.0, September 2026) will be acceptable upon finalization.
+2.	Most previous items regarding an Operations and Maintenance (O&M) Manual submission were provided.  However, the submission provided the listing document for the H2 detector but did not provide the detector O&M-related documentation.
+
+	a.	Please see the attached “User Manual for R-Gas-Flammable_V49.pdf”
+
+3.	The September 21, 2026 email correspondence notes that “Baywa to provide a commissioning plan for the hydrogen detectors – include a review of test and inspection reports” under bullet point 4. This updated commissioning plan has not been received. The previous comment is repeated below. The updated Commissioning Plan documentation contains FACP integration with BESS components. Specifically, verification in accordance with Section 3.4 plans to verify the functionality of safety systems (F-Stop, Fire System) and Section 4.7 verifies the fire system commissioning reports to ensure proper operation and communication. It is recommended that a review of the test and inspection reports for H2 and Heat/Smoke/CO detectors and notification equipment (alarms, strobes, etc.) be included in the Commissioning Plan. This ensures that all points in the system are tested. This will meet the CFC requirement for integrated testing for all fire and safety systems under CFC §1207.2.1.
+
+	a.	Please see the attached commissioning plan “H2 Commissioning plan_10.29.26.pdf”
+
+ 
+
+Thanks, 
+
+Natalia Diaz
+
+,
+
+EPC Project Field Engineer
+
+|
+
+CSI Electrical Contractors
+
+?????
+
+P: 562-946-0700 <tel:562-946-0700> 
+
+|
+
+F: 562-946-0701
+
+|
+
+M: 562-670-9399 <tel:562-670-9399> 
+
+ <https://www.re-plus.com/> 
+
+ 
+
+From: Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> > 
+Sent: Thursday, October 15, 2026 1:51 PM
+To: Natalia Diaz <natalia.diaz@csielectric.com <mailto:natalia.diaz@csielectric.com> >
+Cc: Silva, Ryan@CALFIRE <Ryan.Silva@fire.ca.gov <mailto:Ryan.Silva@fire.ca.gov> >
+Subject: Fw: JVR, TO #3, Review of ERP Rev. 5.0
+
+ 
+
+Almost there please see attached final comment.
+
+ 
+
+ 
+
+ 
+
+Dave Nissen, Deputy Chief
+
+Community Risk Reduction
+San Diego County Fire Protection District
+
+Phone Number 619-701-0701
+
+SanDiegoCounty.gov <https://www.sandiegocounty.gov/>  | News Updates <https://www.countynewscenter.com/>  | Engage <https://www.sandiegocounty.gov/content/sdc/engagement/home.html>  
+
+ <https://www.facebook.com/sandiegocounty/>   <https://www.instagram.com/CountyofSanDiego/>   <https://twitter.com/SanDiegoCounty>   <https://www.youtube.com/countysandiego>  
+
+ 
+
+ 
+
+________________________________
+
+From: Ohman, Katie <kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> >
+Sent: Thursday, October 15, 2026 1:42 PM
+To: Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> >
+Cc: Culley-Stahl, Michael <michael.culleystahl@jensenhughes.com <mailto:michael.culleystahl@jensenhughes.com> >
+Subject: [External] JVR, TO #3, Review of ERP Rev. 5.0 
+
+ 
+
+Chief Nissen,
+
+ 
+
+We reviewed JVR’s latest ERP resubmittal.  Our comments are attached.  These were discussed in our meeting this morning, but if there are any remaining questions, please feel free to reach out.
+
+ 
+
+Best regards,
+
+ 
+
+KATIE OHMAN
+
+Manager, Energy + Utilities
+
+ O: +1 920-283-2814  C: +1 920-257-7599
+
+kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> 
+
+ jensenhughes.com <http://www.jensenhughes.com/> 
+
+ 
+
+From: Natalia Diaz <natalia.diaz@csielectric.com <mailto:natalia.diaz@csielectric.com> > 
+Sent: Monday, September 21, 2026 2:51 PM
+To: Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> >; Leavitt, John <John.Leavitt@sdcounty.ca.gov <mailto:John.Leavitt@sdcounty.ca.gov> >; Ohman, Katie <kohman@jensenhughes.com <mailto:kohman@jensenhughes.com> >; Chui, Nicholas <nicholas.chui@jensenhughes.com <mailto:nicholas.chui@jensenhughes.com> >; Culley-Stahl, Michael <michael.culleystahl@jensenhughes.com <mailto:michael.culleystahl@jensenhughes.com> >
+Cc: Kyle Huitt <kyle.huitt@csielectric.com <mailto:kyle.huitt@csielectric.com> >; Adam Boline <adam.boline@csielectric.com <mailto:adam.boline@csielectric.com> >; Ruth Sorto <ruth.sorto@csielectric.com <mailto:ruth.sorto@csielectric.com> >; Steven Maytorena <Steven.Maytorena@csielectric.com <mailto:Steven.Maytorena@csielectric.com> >
+Subject: RE: JVR PV Fire Approval PDS2022-COMALT-000236
+
+ 
+
+[CAUTION - EXTERNAL SENDER] Warning this email comes from an external source.
+
+ 
+
+________________________________
+
+Good afternoon Dave & Katie,
+
+ 
+
+Please see the attached updated ERP, updates were made and notes in purple per the meeting notes referenced below. Unfortunately, the Zip File containing all O&M documentation was too large to send as one and even multiple zip files. I have updated the link below that should provide your team access to download all files. Please let me know if your team has any issues downloading the documentation.
+
+ 
+
+ 
+
+ 
+
+Black: Comments from Jensen Hughes 
+
+Red: Action Items noted by CSI
+
+Blue: Baywa Comment Responses
+
+Purple: Revisions per meeting 9/11
+
+ 
+
+ 
+
+1.	Jensen Hughes Comment: The ERP contains general information regarding required signage but does not contain the specific signage to be applied and the locations they are required.  
+
+a.      The format of the example placard for ESS in the ERP is correct, but the information must be updated prior to commissioning. This sign must be placed “in approved locations on outdoor ESS that are not enclosed in occupiable containers or otherwise enclosed.” It is recommended that a sign is placed on the front doors of the ESS containers, or as desired by the Applicant and approved by the AHJ. 
+
+*       Baywa to provide names and phone numbers for the SMEs
+
+o   The final owner would likely dictate this information but for now this should either be the CSI fire expert or ESRG. 
+
+o   Please see sheet 3 of the ERP for SME’s
+
+Baywa to provide the updated emergency placard with updated information requested
+
+o   This remains the same as the initial draft. Nothing has been changed. 
+
+*       ESRG to add updated Placard & SME information to ERP
+
+
+*       This placard has been added to sheet 18 of the ERP
+
+o   Jensen Huges Confirmation (from meeting): BayWa O&M team member/Project LLC to be used as SME information.
+
+b.       A permanent plaque or directory denoting the location of the disconnecting means for all ESS on or in the premises shall be installed at each service equipment location and at the location(s) of the system disconnect(s) for all ESS capable of being interconnected.
+
+*       ESRG to include the site placard that is called out in the Electrical Drawings.
+
+
+*       Map has been provided on sheet 19 of the ERP
+
+ 
+
+o   Jensen Huges Confirmation (from meeting): Each entrance will have a placard for disconnecting means. CSI to create block map for FD.
+
+ 
+
+2.	Jensen Hughes Comment: The ERP remains in a draft state and has placeholder information for contact information, emergency signage, and site layout (Appendix D). The site layout should include a location of evacuation points, fire apparatus access points, and water supplies. The layout should include a BESS yard plan with the layout diagram of enclosures, size of units, and distance between units to fully satisfy SDCBESS requirements. Although the location of water supplies is in the Fire Protection Plan submitted by Dudek (July 2025), it should also be included in the ERP. 
+
+                                                              i.            ESRG to implement the site layout that is in the Fire Protection plan submitted by Dudek 
+
+
+*       Map has been provided on sheet 35
+
+o   Jensen Huges Confirmation (from meeting): Site water tank layout provided by Dudek is sufficient.
+
+It is recommended that a description of yard visual and audible alarms, the location and actions taken for any manual alarm actuation device (if provided), and the locations and types of portable fire extinguishers (if provided). These additions and finalized information will satisfy the requirements for a Fire Safety and Evacuation Plan. 
+
+*       Baywa to confirm the below (according to the Fluence Fire Alarm System Description - UL Standard document, the following actions will occur if a manual pull station is pulled) so that ESRG can incorporate into the ERP:
+
+o   Activate Control Panel – Alarm
+
+*  This is noted in Section 5.1
+
+o   Activate Exterior Audible and visual devices.
+
+*  This is noted in Section 8.2.
+
+o   Transmit Alarm signal to Central Station via DAS.
+
+*  This is noted in Section D.1.6
+
+o   Is there anything else the manual pull station will do?
+
+*  Nothing of note of a manual pull station but this is a very vague comment and needs clarification.
+
+ 
+
+*  Jensen Huges Confirmation (from meeting): JH to review sections called out by BayWa.
+
+ 
+
+During final updates, it is recommended that any references to a setback distance are noted as being for explosion/deflagration hazards, to make clear that this setback distance is different from the health risk distances identified in the Hazard Dynamics Plume Study.
+
+*       ESRG to identify the correct hazard for each set back on ERP
+
+o   Jensen Huges Confirmation (from meeting): ESRG to provide an update.
+
+o   The Health Risk distance from the Plume Study to section 8.3 of the ERP
+
+ 
+
+3.	Jensen Hughes Comment: An Operations and Maintenance (O&M) Manual submission was provided by Fluence which covered enclosure components under their purview and provided a maintenance frequency for critical components. The Battery Pack O&M was submitted to address concerns that all OEM components be addressed. However, an O&M manual is required to include materials for the entire ESS, or for each component of the system requiring maintenance, that clearly identify the routine maintenance actions.  
+
+*       BayWa to confirm that the 0PLM-MAN-BSC-00-005, Gridstack Pro 2000 Core and Enclosure Operations and Maintenance Manual is the latest.
+
+o   Please see Manual “0PLM-MAN-BSC-00-005-Core-and-Enclosure-Operations-and-Maintenance-Manual---Gridstack-Pro-2000-Series-(2) “ in the Link below
+
+*       BayWa to confirm that the 00SY-MAN-BSC-00-002, Fluence Battery Pack Operations and Maintenance Manual is the latest.
+
+o   Please see Manual “00SY-MAN-BSC-00-002-Fluence-Battery-Pack-for-Gridstack-Pro-2000-Operations-and-Maintenance-Manual” in the below link
+
+*       Baywa to provide O&M manual for EATON-MAN-30-001, 9PX1000IRT2U Eaton UPS O&M Manual 
+
+o   Please see Manual “EATON-MAN-30-001-9PX-Eaton-UPS-Installation-and-User-Manual-(3) “ in the Link below
+
+*       BayWa to provide 0PLM-MAN-BSC-00-003, CSE Operation and Maintenance Manual 
+
+o   Please see Manual “0PLM-MAN-BSC-00-003-Core-Support-Enclosure-Operation-and-Maintenance-Manual “ in the Link below
+
+*       Baywa to provide O&M manual for 0000-ENVICOOL-MAN-003, Envicool 2kW HVAC User Manual_EC20HDNC1E
+
+o   Please see Manual “ 0000-ENVICOOL-MAN-003-Envicool-2kW-HVAC-EC20HDNC1E-User-Manual-(2) “ in the Link below 
+
+*       Baywa to provide O&M manual ENVICOOL-MAN-68-001, Envicool Chiller Operation Manual for EMW300HCNC1A
+
+o   Please see Manual “ ENVICOOL-MAN-68-001-30kW-Envicool-Chiller-User-Manual “ in the Link below
+
+*       BayWa to provide BERGSTROM-MAN-68-001, Bergstrom Chiller Operation Manual for L15TE-H00 
+
+o   Please see Manual “BERGSTROM-MAN-68-001-GSP-15kW-Chiller-Operation-Manual “ in the Link below
+
+*       Baywa to provide H2 Detector O&M documentation 
+
+o   Please see “106527086EDM-001a Infrasensing UL 2075 H2 (2)” provided in the link below
+
+*       BayWa to provide any additional information which is required to properly maintain and test alarm and detection equipment.
+
+ 
+
+Please see the below Link to access all O&M Manuals 
+
+https://csielectric.box.com/s/j4c5vtgqo6d9f6a13ek14l3hmj6u74so
+
+ 
+
+ 
+
+*	Jensen Huges Confirmation (from meeting): CSI to send a zip file of all documents provided. 
+
+4.	The updated Commissioning Plan documentation contains FACP integration with BESS components. Specifically, verification in accordance with Section 3.4 plans to verify the functionality of safety systems (F-Stop,Fire System) and Section 4.7 verifies the fire system commissioning reports to ensure proper operation and communication. It is recommended that a review of the test and inspection reports for H2 and Heat/Smoke/CO detectors and notification equipment (alarms, strobes, etc.) be included in the Commissioning Plan. This ensures that all points in the system are tested. This will meet the CFC requirement for integrated testing for all fire and safety systems under CFC §1207.2.1.
+
+*       Baywa to provide a commissioning plan for the hydrogen detectors – include a review of test and inspection reports.
+
+*       Baywa to provide a service log form for all maintenance actions for the whole BESS/Fluence system.
+
+o   Please see “106527086EDM-001a Infrasensing UL 2075 H2 (2)” provided in the link above 
+
+ 
+
+o   Jensen Huges Confirmation (from meeting): CSI to send a zip file of all documents provided.
+
+ 
+
+ 
+
+Thanks, 
+
+ 
+
+ 
+
+Natalia Diaz
+
+,
+
+EPC Project Field Engineer
+
+|
+
+CSI Electrical Contractors
+
+?????
+
+P: 562-946-0700 <tel:562-946-0700> 
+
+|
+
+F: 562-946-0701
+
+|
+
+M: 562-670-9399 <tel:562-670-9399> 
+
+ <https://csielectric.com/> 
+
+ 
+
+From: Nissen, Dave <Dave.Nissen@sdcounty.ca.gov <mailto:Dave.Nissen@sdcounty.ca.gov> > 
+Sent: Wednesday, August 5, 2026 11:32 AM
+To: Natalia Diaz <natalia.diaz@csielectric.com <mailto:natalia.diaz@csielectric.com> >
+Cc: Leavitt, John <John.Leavitt@sdcounty.ca.gov <mailto:John.Leavitt@sdcounty.ca.gov> >
+Subject: JVR
+
+ 
+
+Hi Natalia,
+
+ 
+
+Please see the attached letter.  In addition, we have added responses to the following remarks:
+
+ 
+
+*	Verify listing certificates (if not submitted)
+
+	*	Please see document “8.02 UL 9540” Confirmed, close-out comment
+
+*	Verify code required fire-rating of enclosure (or confirm JVR wants to request relief using LSFT as justification)
+
+	*	Request relief using LSFT Acceptable, close-out comment
+
+*	Verifying finalized ERP
+
+	*	Please see document “CSI-JVR-Energy-Park-Preliminary-Draft-ERP-Rev-3.1” Still require SMEs to be identified, among other items as addressed in the letter. 
+
+*	Verifying finalized O&M including information for all critical components
+
+	*	Please see the document “7.07 Battery Pack Operations and Maintenance Manual” Please provide operation and maintenance manuals/documentation for all critical components. A list is provided in the letter, and the majority should be available from Fluence. These forms do not have to be integrated into one document if they are all available. This will fully satisfy the CFC requirement to include materials for the entire ESS, or for each component of the system requiring maintenance, that clearly identify the routine maintenance actions.
+		
+		Please include a service log form for all maintenance actions. This does not need to be integrated into Fluence documentation.
+
+*	Verifying SDCBESS code compliance report is updated to match recent changes
+
+	*	Please see attached “JVR-Energy-Park---Code-Compliance-Review-with-San-Diego-County-Interium-Guidelines-Rev-3.1” Confirmed, close-out comment
+
+*	Verifying plan for integrated FACP testing in the commissioning plan
+
+	*	Please see document “JVR – Commissioning Plan” Please provide information on verifying detector (H2, Heat/Smoke/CO) commissioning tests/inspections and any notification equipment which will be verified. This will fully satisfy the CFC requirement to discuss an integrated plan for testing all fire and safety systems.
+
+ 
+
+ 
+
+Please let me know if you have any questions.
+
+ 
+
+Best regards,
+
+ 
+
+ 
+
+ 
+
+ 
+
+Dave Nissen, Deputy Chief
+
+Community Risk Reduction
+San Diego County Fire Protection District
+
+Phone Number 619-701-0701
+
+SanDiegoCounty.gov <https://www.sandiegocounty.gov/>  | News Updates <https://www.countynewscenter.com/>  | Engage <https://www.sandiegocounty.gov/content/sdc/engagement/home.html>  
+
+ <https://www.facebook.com/sandiegocounty/>   <https://www.instagram.com/CountyofSanDiego/>   <https://twitter.com/SanDiegoCounty>   <https://www.youtube.com/countysandiego>  
+
+ 
+
+ 
+
+	CAUTION: This email originated from outside the organization. Do not click links or open attachments unless you recognize the sender and know the content is safe.
